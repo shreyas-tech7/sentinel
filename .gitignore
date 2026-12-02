@@ -56,3 +56,7 @@ desktop.ini
 bench/targets/
 results/*.json
 results/*.md
+
+# Local tool settings
+settings.local.json
+.ruff_cache/
