@@ -4,7 +4,6 @@ import unittest
 
 from sentinel.taint import (
     build_context,
-    in_string_context,
     in_string_context as isc,
     taint_vars_in,
 )

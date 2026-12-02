@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, asdict
 
 SEVERITIES = ["critical", "high", "medium", "low"]
 _SEV_RANK = {s: i for i, s in enumerate(SEVERITIES)}
