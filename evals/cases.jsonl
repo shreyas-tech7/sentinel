@@ -1,0 +1,10 @@
+{"id": "sqli-php-mysqli", "input": "bench/corpus/sql_injection/sqli_php_mysqli_01.php", "expect_classes": ["sql_injection"], "why": "Request data concatenated into a mysqli query string."}
+{"id": "xss-react", "input": "bench/corpus/xss/xss_js_react_03.jsx", "expect_classes": ["xss"], "why": "User input reaches dangerouslySetInnerHTML."}
+{"id": "cmdi-php-plus-xss", "input": "bench/corpus/command_injection/cmdi_php_01.php", "expect_classes": ["command_injection", "xss"], "why": "Shell call with request data, and the output is echoed back raw."}
+{"id": "path-py-open", "input": "bench/corpus/path_traversal/path_py_open_04.py", "expect_classes": ["path_traversal"], "why": "A request parameter becomes a file path with no base check."}
+{"id": "deser-py-pickle", "input": "bench/corpus/insecure_deserialization/deser_py_pickle_01.py", "expect_classes": ["insecure_deserialization"], "why": "pickle.loads on data from the request."}
+{"id": "secret-go", "input": "bench/corpus/hardcoded_secrets/secret_go_05.go", "expect_classes": ["hardcoded_secrets"], "why": "A credential shaped literal in source instead of an env lookup."}
+{"id": "ssrf-js-fetch", "input": "bench/corpus/ssrf/ssrf_js_fetch_01.js", "expect_classes": ["ssrf"], "why": "fetch to a URL taken from the request."}
+{"id": "clean-php-prepared", "input": "bench/corpus/clean/clean_php_01.php", "expect_classes": [], "why": "Defended code must not be flagged."}
+{"id": "clean-js", "input": "bench/corpus/clean/clean_js_01.js", "expect_classes": [], "why": "Defended code must not be flagged."}
+{"id": "clean-go", "input": "bench/corpus/clean/clean_go_01.go", "expect_classes": [], "why": "Defended code must not be flagged."}

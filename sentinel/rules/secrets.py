@@ -18,7 +18,7 @@ import re
 
 from ..model import Finding
 from ..taint import FileContext, strip_comments
-from .base import Rule, make_finding, sink_pattern
+from .base import Rule, make_finding
 
 SECRET_NAME = re.compile(
     r"(?i)[\"']?(?:password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|"

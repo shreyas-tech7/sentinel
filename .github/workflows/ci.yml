@@ -30,9 +30,44 @@ jobs:
       - name: Check repository invariants
         run: python scripts/check_repo.py
 
+  tests:
+    name: Tests and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Required files
+        run: |
+          missing=0
+          for f in AGENTS.md CLAUDE.md README.md .env.example .gitignore SCOPE.md evals/cases.jsonl; do
+            if [ ! -f "$f" ]; then echo "Missing $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: No tracked env files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '(^|/)\.env\.example$' || true)
+          if [ -n "$bad" ]; then echo "Tracked env files:"; echo "$bad"; exit 1; fi
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Lint (pyflakes rules)
+        run: |
+          pip install ruff==0.16.9
+          ruff check --isolated --select F sentinel scripts tests
+
   secret-scan:
     name: Secret scan (full history)
     runs-on: ubuntu-latest
+    # gitleaks-action lists the commits of a pull request through the API.
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:

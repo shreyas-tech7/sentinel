@@ -17,7 +17,7 @@ allowlists, sanitizers) so it does not flag defended code, and emits
 severity-rated findings with drop-in fixes. It is standard-library Python, no
 installation, and every number it claims is produced by a script in this
 repository. Full methodology, catalog, and audit playbooks: below in
-[Methology and coverage](#methodology-and-coverage).
+[Methodology and coverage](#methodology-and-coverage).
 
 **Scope rule, up front:** SENTINEL and its benchmark tooling run only against
 code you own, or against the deliberately vulnerable practice targets this repo
@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 86 tests
+python -m unittest discover -s tests   # 88 tests
 ```
 
 ## Headline metrics
@@ -251,7 +251,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 86 tests: rules, taint, scanner, CLI, mutator
+├── tests/                 # 88 tests: rules, taint, scanner, CLI, mutator
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 └── .github/workflows/     # CI: structural integrity + secret scan
@@ -266,6 +266,14 @@ pinned commits, scanned as source, never deployed, never run as services, and
 never pointed at anything else. Every finding pairs with a fix; attack
 scenarios exist to justify severity, not to weaponize. See
 [SECURITY.md](SECURITY.md).
+
+## Status and known issues
+
+- Maintained. Version 4.1.0 on `main`. CI runs the repo checks, the unit tests, a lint pass and a full history secret scan.
+- No env vars and no secrets. See `.env.example`.
+- The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
+- Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.
+- Agent rules are in [AGENTS.md](AGENTS.md). What the skill may and may not do is in [SCOPE.md](SCOPE.md).
 
 ## Contributing
 

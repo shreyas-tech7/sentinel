@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sentinel.scanner import scan_report, scan_path, _included
+from sentinel.scanner import scan_report, _included
 from sentinel.cli import main as cli_main
 
 

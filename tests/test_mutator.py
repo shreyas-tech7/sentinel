@@ -10,8 +10,6 @@ REPO = Path(__file__).resolve().parents[1]
 from bench.gauntlet.local_mutator import (
     TECHNIQUE_FNS,
     mutate,
-    replace_outside_strings,
-    replace_word_outside_strings,
 )
 from sentinel.scanner import scan_path
 
@@ -42,9 +40,14 @@ class TestMutator(unittest.TestCase):
             fa = sorted(p.read_bytes() for p in Path(a).glob("*.*") if p.suffix != ".json")
             fb = sorted(p.read_bytes() for p in Path(b).glob("*.*") if p.suffix != ".json")
             self.assertEqual(fa, fb)
-            # different seed changes the output
-            mutate(self.SAMPLE, Path(a), 43, ["comment-noise"])
-            comments_a = [p for p in Path(a).glob("*comment-noise*") if p.suffix != ".json"]
+        # A different seed changes the output. This was computed but never asserted before.
+        with tempfile.TemporaryDirectory() as c, tempfile.TemporaryDirectory() as d:
+            mutate(self.SAMPLE, Path(c), 42, ["comment-noise"])
+            mutate(self.SAMPLE, Path(d), 43, ["comment-noise"])
+            fc = sorted(p.read_bytes() for p in Path(c).glob("*comment-noise*") if p.suffix != ".json")
+            fd = sorted(p.read_bytes() for p in Path(d).glob("*comment-noise*") if p.suffix != ".json")
+            self.assertTrue(fc, "comment-noise produced no variant")
+            self.assertNotEqual(fc, fd)
 
     def test_variant_differs_but_stays_detected(self):
         """Every produced variant must (a) differ from the source and (b) still
@@ -59,8 +62,6 @@ class TestMutator(unittest.TestCase):
                 src = REPO / "bench/corpus" / rel
                 out = Path(tmp) / Path(rel).stem
                 manifest = mutate(src, out, 42, techniques)
-                base_findings, _ = scan_path(src, ())
-                base = {f.vuln_class for f in base_findings} & set(entry["classes"])
                 for record in manifest:
                     vpath = Path(record["variant"])
                     self.assertNotEqual(vpath.read_bytes(), src.read_bytes(),
