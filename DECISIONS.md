@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-002: SENTINEL v10 measures on vibebench
+- Date: 2026-12-19
+- Status: Accepted
+- Decision: v10 measures SENTINEL on vibebench (AI-generated Next.js + Supabase apps), not on DVWA style targets. main is the base. The v5 to v9 line is a source for M3 ports.
+- Why: The flaws that matter in vibe-coded Next.js + Supabase apps (RLS, auth, secrets, webhooks, metered APIs, vulnerable deps) are not in the DVWA-style corpus. We need a labelled benchmark before changing any rule.
+- Options we skipped: Extending the DVWA/WebGoat benchmark (wrong stack); porting the v5 to v9 branch line first (untested here, would mix changes).
+- Undo cost: low. Revert the merge commit.
+
 ## D-001: December 2026 cleanup: standard files, CI checks, fixes listed in PR
 - Date: 2026-12-02
 - Status: Accepted
