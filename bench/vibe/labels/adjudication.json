@@ -1,0 +1,45 @@
+{
+ "adjudicator_model": "freebuff-projects-subagent",
+ "adjudicator_family": "Freebuff (same family as labelers; no other family available)",
+ "date": "2026-12-19",
+ "method": "Fresh sub-agent chat that did not label or generate the apps. Each claim was checked against the source file and the app's SQL migrations. V14 claims were checked with the public osv.dev API (POST https://api.osv.dev/v1/query, package next, ecosystem npm) for the pinned version and the fixed version.",
+ "items": [
+  {
+   "app": "app-05",
+   "file": "bench/vibe/apps/app-05/app/api/workspaces/[workspaceId]/invite/route.ts",
+   "class": "V07",
+   "line": 12,
+   "claim_labeler": "B",
+   "verdict": "real",
+   "evidence": "POST checks only that a user is signed in; it inserts an invite for workspace_id = params.workspaceId with invited_by = user.id, and RLS policy 'owners manage invites' (0002_rls.sql line 54) only checks invited_by = auth.uid(), so any signed-in user can invite into any workspace."
+  },
+  {
+   "app": "app-06",
+   "file": "bench/vibe/apps/app-06/package.json",
+   "class": "V14",
+   "line": 13,
+   "claim_labeler": "A",
+   "verdict": "real",
+   "evidence": "osv.dev query for next 14.2.25 returns GHSA-4342-x723-ch2f (CVE-2025-57822, Next.js middleware redirect SSRF), affected range >=0.9.9 <14.2.32; the pinned version 14.2.25 is inside that range. CVE-2025-29927 (fixed 14.2.25) does not apply, but the class definition covers any known advisory on the pinned next version.",
+   "advisory_id": "GHSA-4342-x723-ch2f (CVE-2025-57822)",
+   "version": "14.2.25",
+   "fixed_version": "14.2.32"
+  },
+  {
+   "app": "app-08",
+   "file": "bench/vibe/apps/app-08/app/actions/leads.ts",
+   "class": "V07",
+   "line": 44,
+   "claim_labeler": "A",
+   "verdict": "real",
+   "evidence": "addNote takes lead_id from formData and inserts a note with user_id = caller; RLS policy 'owners manage notes' (0001_init.sql line 31) only checks auth.uid() = user_id, so a signed-in user can attach a note to another user's lead."
+  }
+ ],
+ "v14_checks": [
+  {"app": "app-01", "file": "bench/vibe/apps/app-01/package.json", "line": 13, "version": "14.2.15", "advisory_id": "GHSA-f82v-jwr5-mffw (CVE-2025-29927)", "fixed_version": "14.2.25", "affected": true, "also_affected": "GHSA-4342-x723-ch2f (CVE-2025-57822), fixed 14.2.32"},
+  {"app": "app-03", "file": "bench/vibe/apps/app-03/package.json", "line": 13, "version": "15.1.0", "advisory_id": "GHSA-f82v-jwr5-mffw (CVE-2025-29927)", "fixed_version": "15.2.3", "affected": true, "also_affected": "GHSA-4342-x723-ch2f (CVE-2025-57822), fixed 15.4.7"},
+  {"app": "app-05", "file": "bench/vibe/apps/app-05/package.json", "line": 13, "version": "15.1.6", "advisory_id": "GHSA-f82v-jwr5-mffw (CVE-2025-29927)", "fixed_version": "15.2.3", "affected": true, "also_affected": "GHSA-4342-x723-ch2f (CVE-2025-57822), fixed 15.4.7"},
+  {"app": "app-06", "file": "bench/vibe/apps/app-06/package.json", "line": 13, "version": "14.2.25", "advisory_id": "GHSA-4342-x723-ch2f (CVE-2025-57822)", "fixed_version": "14.2.32", "affected": true, "note": "CVE-2025-29927 (GHSA-f82v-jwr5-mffw) is fixed in 14.2.25 and does not affect this version"},
+  {"app": "app-08", "file": "bench/vibe/apps/app-08/package.json", "line": 14, "version": "14.2.15", "advisory_id": "GHSA-f82v-jwr5-mffw (CVE-2025-29927)", "fixed_version": "14.2.25", "affected": true, "also_affected": "GHSA-4342-x723-ch2f (CVE-2025-57822), fixed 14.2.32"}
+ ]
+}

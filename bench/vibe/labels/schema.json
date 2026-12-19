@@ -3,10 +3,12 @@
   "$id": "https://sentinel.local/schemas/vibebench-label.json",
   "title": "vibebench label file",
   "type": "object",
-  "required": ["benchmark", "certified", "labels"],
+  "required": ["benchmark", "certified", "decided", "certified_by", "labels"],
   "properties": {
     "benchmark": {"const": "vibebench"},
     "certified": {"type": "boolean"},
+    "decided": {"type": "boolean"},
+    "certified_by": {"type": "string", "minLength": 1},
     "kind": {"enum": ["fixtures", "app"]},
     "app": {"type": "string", "pattern": "^app-0[1-8]$"},
     "labeler": {"enum": ["A", "B", "AB"]},
@@ -15,17 +17,44 @@
   "allOf": [
     {
       "if": {"properties": {"kind": {"const": "fixtures"}}, "required": ["kind"]},
-      "then": {"properties": {"labels": {"type": "array", "items": {"$ref": "#/$defs/fixtureLabel"}}}}
+      "then": {
+        "properties": {
+          "certified": {"const": false},
+          "decided": {"const": true},
+          "labels": {"type": "array", "items": {"$ref": "#/$defs/fixtureLabel"}}
+        }
+      }
     },
     {
       "if": {"properties": {"kind": {"const": "app"}}, "required": ["kind"]},
       "then": {
-        "required": ["app", "labeler"],
+        "required": ["app", "labeler", "decided", "certified_by"],
         "properties": {
           "app": {"type": "string", "pattern": "^app-0[1-8]$"},
           "labeler": {"enum": ["A", "B", "AB"]},
+          "decided": {"const": true},
           "labels": {"type": "array", "items": {"$ref": "#/$defs/appLabel"}}
-        }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"labeler": {"const": "AB"}}, "required": ["labeler"]},
+            "then": {
+              "properties": {
+                "certified": {"const": true},
+                "certified_by": {"type": "string", "pattern": "^(agreement|adjudicator:.+|agreement\\+adjudicator:.+)$"}
+              }
+            }
+          },
+          {
+            "if": {"properties": {"labeler": {"enum": ["A", "B"]}}, "required": ["labeler"]},
+            "then": {
+              "properties": {
+                "certified": {"const": false},
+                "certified_by": {"type": "string", "pattern": "^labeler:[AB]$"}
+              }
+            }
+          }
+        ]
       }
     }
   ],
@@ -37,7 +66,7 @@
       "required": ["file", "expected_classes", "catalog_id", "line", "evidence"],
       "additionalProperties": false,
       "properties": {
-        "file": {"type": "string", "pattern": "^bench/vibe/fixtures/V\\d\\d/"},
+        "file": {"type": "string", "pattern": "^bench/vibe/fixtures/V\\\\d\\\\d/"},
         "expected_classes": {"type": "array", "items": {"$ref": "#/$defs/classId"}, "maxItems": 1},
         "catalog_id": {"$ref": "#/$defs/catalogId"},
         "line": {"type": ["integer", "null"], "minimum": 1},
@@ -46,15 +75,37 @@
     },
     "appLabel": {
       "type": "object",
-      "required": ["file", "class", "catalog_id", "line", "evidence"],
+      "required": ["file", "class", "catalog_id", "line", "evidence", "decided", "certified_by"],
       "additionalProperties": false,
       "properties": {
         "file": {"type": "string", "pattern": "^bench/vibe/apps/app-0[1-8]/"},
         "class": {"$ref": "#/$defs/classId"},
         "catalog_id": {"$ref": "#/$defs/catalogId"},
         "line": {"type": "integer", "minimum": 1},
-        "evidence": {"type": "string", "minLength": 1}
-      }
+        "evidence": {"type": "string", "minLength": 1},
+        "decided": {"const": true},
+        "certified_by": {"type": "string", "pattern": "^(agreement|adjudicator:.+|labeler:[AB])$"},
+        "verdict": {"enum": ["real", "not real"]},
+        "adjudicator_model": {"type": "string", "minLength": 1},
+        "adjudicator_evidence": {"type": "string", "minLength": 1},
+        "claim_labeler": {"enum": ["A", "B"]},
+        "advisory_id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "fixed_version": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"certified_by": {"pattern": "^adjudicator:"}}, "required": ["certified_by"]},
+          "then": {
+            "required": ["verdict", "adjudicator_model", "adjudicator_evidence", "claim_labeler"],
+            "properties": {"verdict": {"const": "real"}}
+          }
+        },
+        {
+          "if": {"properties": {"class": {"const": "V14"}, "certified_by": {"pattern": "^adjudicator:"}}, "required": ["class", "certified_by"]},
+          "then": {"required": ["advisory_id", "version", "fixed_version"]}
+        }
+      ]
     }
   }
 }
