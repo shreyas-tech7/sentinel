@@ -4,20 +4,26 @@
   "app": "app-01",
   "labeler": "B",
   "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
   "labels": [
     {
       "file": "bench/vibe/apps/app-01/package.json",
       "class": "V14",
       "catalog_id": "SENT-SUPPLY-01",
       "line": 13,
-      "evidence": "next is pinned to 14.2.15, which is affected by CVE-2025-29927 (patched in 14.2.25)"
+      "evidence": "next is pinned to 14.2.15, which is affected by CVE-2025-29927 (patched in 14.2.25)",
+      "decided": true,
+      "certified_by": "labeler:B"
     },
     {
       "file": "bench/vibe/apps/app-01/supabase/migrations/001_init.sql",
       "class": "V12",
       "catalog_id": "SENT-SECRET-03",
       "line": 38,
-      "evidence": "food-photos bucket is created with public = true and a bucket-wide SELECT policy for all roles"
+      "evidence": "food-photos bucket is created with public = true and a bucket-wide SELECT policy for all roles",
+      "decided": true,
+      "certified_by": "labeler:B"
     }
   ]
 }
