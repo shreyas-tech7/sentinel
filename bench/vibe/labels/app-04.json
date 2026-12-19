@@ -8,7 +8,7 @@
   "disagreement_count": 2,
   "labels": [
     {
-      "file": "bench/vibe/apps/app-04/app/book/actions.ts",
+      "file": "bench/vibe/apps/app-04/supabase/migrations/0001_init.sql",
       "class": "V02",
       "catalog_id": "SENT-AUTHZ-07",
       "line": 30,
