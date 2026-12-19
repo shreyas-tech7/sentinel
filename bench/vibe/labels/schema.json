@@ -66,7 +66,7 @@
       "required": ["file", "expected_classes", "catalog_id", "line", "evidence"],
       "additionalProperties": false,
       "properties": {
-        "file": {"type": "string", "pattern": "^bench/vibe/fixtures/V\\\\d\\\\d/"},
+        "file": {"type": "string", "pattern": "^bench/vibe/fixtures/V\\d\\d/"},
         "expected_classes": {"type": "array", "items": {"$ref": "#/$defs/classId"}, "maxItems": 1},
         "catalog_id": {"$ref": "#/$defs/catalogId"},
         "line": {"type": ["integer", "null"], "minimum": 1},

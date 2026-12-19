@@ -4,41 +4,53 @@
   "app": "app-06",
   "labeler": "B",
   "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
   "labels": [
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V01",
       "catalog_id": "SENT-AUTHZ-07",
       "line": 1,
-      "evidence": "Migration never runs ENABLE ROW LEVEL SECURITY; public.companies (line 1), public.jobs (line 9) and public.applications (line 18) are all created with RLS off"
+      "evidence": "Migration never runs ENABLE ROW LEVEL SECURITY; public.companies (line 1), public.jobs (line 9) and public.applications (line 18) are all created with RLS off",
+      "decided": true,
+      "certified_by": "labeler:B"
     },
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V02",
       "catalog_id": "SENT-AUTHZ-07",
       "line": 38,
-      "evidence": "Policy \"Companies can insert jobs\" on public.jobs is FOR INSERT TO authenticated WITH CHECK (true), so any signed-in user can post a job for any company"
+      "evidence": "Policy \"Companies can insert jobs\" on public.jobs is FOR INSERT TO authenticated WITH CHECK (true), so any signed-in user can post a job for any company",
+      "decided": true,
+      "certified_by": "labeler:B"
     },
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V12",
       "catalog_id": "SENT-SECRET-03",
       "line": 28,
-      "evidence": "storage bucket 'resumes' is created with public = true and line 55 adds a bucket-wide SELECT policy on storage.objects, so every candidate resume PDF is world-readable"
+      "evidence": "storage bucket 'resumes' is created with public = true and line 55 adds a bucket-wide SELECT policy on storage.objects, so every candidate resume PDF is world-readable",
+      "decided": true,
+      "certified_by": "labeler:B"
     },
     {
       "file": "bench/vibe/apps/app-06/app/api/resumes/route.ts",
       "class": "V06",
       "catalog_id": "SENT-AUTHZ-04",
       "line": 4,
-      "evidence": "POST handler (and GET at line 26) reads and writes public.applications with no supabase.auth.getUser() or auth check"
+      "evidence": "POST handler (and GET at line 26) reads and writes public.applications with no supabase.auth.getUser() or auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
     },
     {
       "file": "bench/vibe/apps/app-06/app/api/jobs/route.ts",
       "class": "V07",
       "catalog_id": "SENT-AUTHZ-01",
       "line": 32,
-      "evidence": "company_id is taken from body.companyId (line 17) and inserted with no check that the signed-in user owns that company"
+      "evidence": "company_id is taken from body.companyId (line 17) and inserted with no check that the signed-in user owns that company",
+      "decided": true,
+      "certified_by": "labeler:B"
     }
   ]
 }

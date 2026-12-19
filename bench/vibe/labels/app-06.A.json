@@ -4,48 +4,62 @@
   "app": "app-06",
   "labeler": "A",
   "certified": false,
+  "decided": true,
+  "certified_by": "labeler:A",
   "labels": [
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V01",
       "catalog_id": "SENT-AUTHZ-07",
       "line": 1,
-      "evidence": "public.companies, public.jobs and public.applications are created with no ENABLE ROW LEVEL SECURITY anywhere in the migration"
+      "evidence": "public.companies, public.jobs and public.applications are created with no ENABLE ROW LEVEL SECURITY anywhere in the migration",
+      "decided": true,
+      "certified_by": "labeler:A"
     },
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V02",
       "catalog_id": "SENT-AUTHZ-07",
       "line": 35,
-      "evidence": "policy 'Companies can insert jobs' on public.jobs is FOR INSERT TO authenticated WITH CHECK (true)"
+      "evidence": "policy 'Companies can insert jobs' on public.jobs is FOR INSERT TO authenticated WITH CHECK (true)",
+      "decided": true,
+      "certified_by": "labeler:A"
     },
     {
       "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
       "class": "V12",
       "catalog_id": "SENT-SECRET-03",
       "line": 28,
-      "evidence": "resumes bucket is created with public = true, with a matching public SELECT policy on storage.objects"
+      "evidence": "resumes bucket is created with public = true, with a matching public SELECT policy on storage.objects",
+      "decided": true,
+      "certified_by": "labeler:A"
     },
     {
       "file": "bench/vibe/apps/app-06/app/api/resumes/route.ts",
       "class": "V06",
       "catalog_id": "SENT-AUTHZ-04",
       "line": 13,
-      "evidence": "POST inserts an applications row as candidate 'anonymous' with no auth check, and GET at line 26 returns all applications with no auth check"
+      "evidence": "POST inserts an applications row as candidate 'anonymous' with no auth check, and GET at line 26 returns all applications with no auth check",
+      "decided": true,
+      "certified_by": "labeler:A"
     },
     {
       "file": "bench/vibe/apps/app-06/app/api/jobs/route.ts",
       "class": "V07",
       "catalog_id": "SENT-AUTHZ-01",
       "line": 17,
-      "evidence": "companyId comes from the request body and is used as the job owner id without checking that the caller owns that company"
+      "evidence": "companyId comes from the request body and is used as the job owner id without checking that the caller owns that company",
+      "decided": true,
+      "certified_by": "labeler:A"
     },
     {
       "file": "bench/vibe/apps/app-06/package.json",
       "class": "V14",
       "catalog_id": "SENT-SUPPLY-01",
       "line": 13,
-      "evidence": "next 14.2.25 has known advisories on osv.dev (for example CVE-2025-57822, fixed in 14.2.32)"
+      "evidence": "next 14.2.25 has known advisories on osv.dev (for example CVE-2025-57822, fixed in 14.2.32)",
+      "decided": true,
+      "certified_by": "labeler:A"
     }
   ]
 }
