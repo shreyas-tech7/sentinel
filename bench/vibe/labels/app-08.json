@@ -1,0 +1,18 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-08",
+  "labeler": "AB",
+  "certified": false,
+  "agreed_count": 1,
+  "disagreement_count": 1,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-08/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 14,
+      "evidence": "next 14.2.15 is affected by CVE-2025-29927; fixed in 14.2.25"
+    }
+  ]
+}

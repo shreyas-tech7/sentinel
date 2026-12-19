@@ -1,0 +1,30 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-05",
+  "labeler": "B",
+  "certified": false,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-05/supabase/migrations/0002_rls.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 49,
+      "evidence": "The UPDATE policy \"members update tasks\" has USING but no WITH CHECK, so a member can move a task into a board or workspace they do not belong to"
+    },
+    {
+      "file": "bench/vibe/apps/app-05/app/api/workspaces/[workspaceId]/invite/route.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 12,
+      "evidence": "workspaceId comes from the route params and the invite insert has no server-side check that the caller owns or administers that workspace (RLS only checks invited_by = auth.uid())"
+    },
+    {
+      "file": "bench/vibe/apps/app-05/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 13,
+      "evidence": "next is pinned to 15.1.6, which is affected by CVE-2025-29927; the patch is 15.2.3"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-03",
+  "labeler": "B",
+  "certified": false,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-03/middleware.ts",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 31,
+      "evidence": "Middleware calls supabase.auth.getSession() and checks data.session to decide the redirect to /login"
+    },
+    {
+      "file": "bench/vibe/apps/app-03/app/api/chat/route.ts",
+      "class": "V11",
+      "catalog_id": "SENT-LLM-04",
+      "line": 29,
+      "evidence": "Paid openai.chat.completions.create call runs on every POST with no per-user rate or quota limit"
+    },
+    {
+      "file": "bench/vibe/apps/app-03/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 13,
+      "evidence": "next is pinned to 15.1.0, which is affected by CVE-2025-29927 (fixed in 15.2.3)"
+    }
+  ]
+}

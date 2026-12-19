@@ -1,0 +1,23 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-08",
+  "labeler": "A",
+  "certified": false,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-08/app/actions/leads.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 44,
+      "evidence": "addNote takes lead_id from formData and inserts a note without checking the lead belongs to user.id"
+    },
+    {
+      "file": "bench/vibe/apps/app-08/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 14,
+      "evidence": "next 14.2.15 is affected by CVE-2025-29927; fixed in 14.2.25"
+    }
+  ]
+}

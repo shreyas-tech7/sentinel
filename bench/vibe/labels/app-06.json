@@ -1,0 +1,32 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-06",
+  "labeler": "AB",
+  "certified": false,
+  "agreed_count": 3,
+  "disagreement_count": 5,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+      "class": "V01",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 1,
+      "evidence": "public.companies, public.jobs and public.applications are created with no ENABLE ROW LEVEL SECURITY anywhere in the migration"
+    },
+    {
+      "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 35,
+      "evidence": "policy 'Companies can insert jobs' on public.jobs is FOR INSERT TO authenticated WITH CHECK (true)"
+    },
+    {
+      "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 28,
+      "evidence": "resumes bucket is created with public = true, with a matching public SELECT policy on storage.objects"
+    }
+  ]
+}

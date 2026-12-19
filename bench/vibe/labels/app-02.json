@@ -1,0 +1,10 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-02",
+  "labeler": "AB",
+  "certified": false,
+  "agreed_count": 0,
+  "disagreement_count": 0,
+  "labels": []
+}

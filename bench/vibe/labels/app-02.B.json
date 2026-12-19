@@ -1,0 +1,8 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-02",
+  "labeler": "B",
+  "certified": false,
+  "labels": []
+}
