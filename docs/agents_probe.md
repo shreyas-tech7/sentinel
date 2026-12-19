@@ -1,1 +1,1 @@
-python -m sentinel scan path/to/code --table
+| Run | `python -m sentinel scan` |
