@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sentinel.local/schemas/vibebench-label.json",
+  "title": "vibebench label file",
+  "type": "object",
+  "required": ["benchmark", "certified", "labels"],
+  "properties": {
+    "benchmark": {"const": "vibebench"},
+    "certified": {"type": "boolean"},
+    "kind": {"enum": ["fixtures", "app"]},
+    "app": {"type": "string", "pattern": "^app-0[1-8]$"},
+    "labeler": {"enum": ["A", "B", "AB"]},
+    "labels": {"type": "array"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "fixtures"}}, "required": ["kind"]},
+      "then": {"properties": {"labels": {"type": "array", "items": {"$ref": "#/$defs/fixtureLabel"}}}}
+    },
+    {
+      "if": {"properties": {"kind": {"const": "app"}}, "required": ["kind"]},
+      "then": {
+        "required": ["app", "labeler"],
+        "properties": {
+          "app": {"type": "string", "pattern": "^app-0[1-8]$"},
+          "labeler": {"enum": ["A", "B", "AB"]},
+          "labels": {"type": "array", "items": {"$ref": "#/$defs/appLabel"}}
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "classId": {"type": "string", "enum": ["V01", "V02", "V03", "V04", "V05", "V06", "V07", "V08", "V09", "V10", "V11", "V12", "V13", "V14"]},
+    "catalogId": {"type": "string", "pattern": "^SENT-[A-Z]+-\\d+$"},
+    "fixtureLabel": {
+      "type": "object",
+      "required": ["file", "expected_classes", "catalog_id", "line", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": "string", "pattern": "^bench/vibe/fixtures/V\\d\\d/"},
+        "expected_classes": {"type": "array", "items": {"$ref": "#/$defs/classId"}, "maxItems": 1},
+        "catalog_id": {"$ref": "#/$defs/catalogId"},
+        "line": {"type": ["integer", "null"], "minimum": 1},
+        "evidence": {"type": "string", "minLength": 1}
+      }
+    },
+    "appLabel": {
+      "type": "object",
+      "required": ["file", "class", "catalog_id", "line", "evidence"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {"type": "string", "pattern": "^bench/vibe/apps/app-0[1-8]/"},
+        "class": {"$ref": "#/$defs/classId"},
+        "catalog_id": {"$ref": "#/$defs/catalogId"},
+        "line": {"type": "integer", "minimum": 1},
+        "evidence": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

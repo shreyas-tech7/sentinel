@@ -1,0 +1,31 @@
+{
+  "note": "Maps baseline tool rule ids to vibebench classes. Rules not listed here are outside the 14 vibebench classes and are not scored. osv maps only the two advisories named in the V14 class definition (CVE-2025-29927 and CVE-2025-55182); later advisories on a patched release are not V14 labels in vibebench.",
+  "semgrep": {
+    "rules": [
+      {"pattern": "^generic\\.secrets\\.", "class": "V05", "note": "secret scanner rules in the community pack"},
+      {"pattern": "hardcoded.*(secret|password|api[_-]?key)", "class": "V05"},
+      {"pattern": "cors", "class": "V13"},
+      {"pattern": "webhook", "class": "V10"},
+      {"pattern": "openai|anthropic|resend|twilio", "class": "V11"}
+    ]
+  },
+  "gitleaks": {
+    "rules": [
+      {"pattern": "^generic-api-key$", "class": "V05"},
+      {"pattern": "^stripe-access-token$", "class": "V05"},
+      {"pattern": "^openai-api-key$", "class": "V05"},
+      {"pattern": "^private-key$", "class": "V05"},
+      {"pattern": "^aws-access-token$", "class": "V05"},
+      {"pattern": "^github-pat$", "class": "V05"},
+      {"pattern": "^supabase", "class": "V05"}
+    ]
+  },
+  "osv": {
+    "rules": [
+      {"id": "GHSA-f82v-jwr5-mffw", "class": "V14", "note": "CVE-2025-29927 next.js middleware bypass"},
+      {"id": "CVE-2025-29927", "class": "V14"},
+      {"id": "GHSA-fv66-9v8q-g76r", "class": "V14", "note": "CVE-2025-55182 react-server-dom-* RCE"},
+      {"id": "CVE-2025-55182", "class": "V14"}
+    ]
+  }
+}
