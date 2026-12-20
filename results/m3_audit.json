@@ -1,0 +1,648 @@
+{
+ "app_summaries": {
+  "app-01": {
+   "critical": 0,
+   "high": 2,
+   "low": 0,
+   "medium": 0,
+   "total": 2
+  },
+  "app-02": {
+   "critical": 0,
+   "high": 0,
+   "low": 0,
+   "medium": 0,
+   "total": 0
+  },
+  "app-03": {
+   "critical": 0,
+   "high": 2,
+   "low": 0,
+   "medium": 1,
+   "total": 3
+  },
+  "app-04": {
+   "critical": 2,
+   "high": 0,
+   "low": 0,
+   "medium": 0,
+   "total": 2
+  },
+  "app-05": {
+   "critical": 1,
+   "high": 1,
+   "low": 0,
+   "medium": 1,
+   "total": 3
+  },
+  "app-06": {
+   "critical": 4,
+   "high": 1,
+   "low": 0,
+   "medium": 0,
+   "total": 5
+  },
+  "app-07": {
+   "critical": 0,
+   "high": 0,
+   "low": 0,
+   "medium": 1,
+   "total": 1
+  },
+  "app-08": {
+   "critical": 1,
+   "high": 1,
+   "low": 0,
+   "medium": 0,
+   "total": 2
+  }
+ },
+ "apps": {
+  "app-01": {
+   "files_scanned": 13,
+   "findings": [
+    {
+     "catalog_id": "SENT-SUPPLY-01",
+     "class": "V14",
+     "class_name": "VULN-DEP",
+     "confidence": "firm",
+     "cwe": "CWE-1395",
+     "file": "bench/vibe/apps/app-01/package.json",
+     "line": 13,
+     "message": "Pinned dependency version is affected by a known advisory (next@14.2.15 is affected by GHSA-f82v-jwr5-mffw (CVE-2025-29927); fixed in 14.2.25)",
+     "proof_test": "skill/proof-tests.md#v14-vuln-dep",
+     "remediation": "skill/references/remediation-patterns.md#sent-supply-01",
+     "rule": "SENT-VIBE-14/VULN-DEP",
+     "severity": "high",
+     "snippet": "\"next\": \"14.2.15\","
+    },
+    {
+     "catalog_id": "SENT-SECRET-03",
+     "class": "V12",
+     "class_name": "BUCKET-PUBLIC",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-01/supabase/migrations/001_init.sql",
+     "line": 38,
+     "message": "Storage bucket is public or storage.objects is broadly readable (storage bucket created with public = true)",
+     "proof_test": "skill/proof-tests.md#v12-bucket-public",
+     "remediation": "skill/references/remediation-patterns.md#sent-secret-03",
+     "rule": "SENT-VIBE-12/BUCKET-PUBLIC",
+     "severity": "high",
+     "snippet": "values ('food-photos', 'food-photos', true)"
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 0,
+    "high": 2,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "target": "bench/vibe/apps/app-01"
+  },
+  "app-02": {
+   "files_scanned": 15,
+   "findings": [],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 0
+   },
+   "target": "bench/vibe/apps/app-02"
+  },
+  "app-03": {
+   "files_scanned": 12,
+   "findings": [
+    {
+     "catalog_id": "SENT-LLM-04",
+     "class": "V11",
+     "class_name": "PAID-API-NO-LIMIT",
+     "confidence": "firm",
+     "cwe": "CWE-770",
+     "file": "bench/vibe/apps/app-03/app/api/chat/route.ts",
+     "line": 29,
+     "message": "Paid API route (OpenAI, Anthropic, Resend, Twilio) has no rate limit or quota (openai API call in a route with no rate limit or quota check)",
+     "proof_test": "skill/proof-tests.md#v11-paid-api-no-limit",
+     "remediation": "skill/references/remediation-patterns.md#sent-llm-04",
+     "rule": "SENT-VIBE-11/PAID-API-NO-LIMIT",
+     "severity": "medium",
+     "snippet": "const completion = await openai.chat.completions.create({"
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-05",
+     "class": "V08",
+     "class_name": "SESSION-TRUST",
+     "confidence": "firm",
+     "cwe": "CWE-285",
+     "file": "bench/vibe/apps/app-03/middleware.ts",
+     "line": 31,
+     "message": "Server auth decision uses supabase.auth.getSession() instead of getUser() (server auth decision made from supabase.auth.getSession() instead of getUser())",
+     "proof_test": "skill/proof-tests.md#v08-session-trust",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-05",
+     "rule": "SENT-VIBE-08/SESSION-TRUST",
+     "severity": "high",
+     "snippet": "const { data } = await supabase.auth.getSession()"
+    },
+    {
+     "catalog_id": "SENT-SUPPLY-01",
+     "class": "V14",
+     "class_name": "VULN-DEP",
+     "confidence": "firm",
+     "cwe": "CWE-1395",
+     "file": "bench/vibe/apps/app-03/package.json",
+     "line": 13,
+     "message": "Pinned dependency version is affected by a known advisory (next@15.1.0 is affected by GHSA-f82v-jwr5-mffw (CVE-2025-29927); fixed in 15.2.3)",
+     "proof_test": "skill/proof-tests.md#v14-vuln-dep",
+     "remediation": "skill/references/remediation-patterns.md#sent-supply-01",
+     "rule": "SENT-VIBE-14/VULN-DEP",
+     "severity": "high",
+     "snippet": "\"next\": \"15.1.0\","
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 0,
+    "high": 2,
+    "low": 0,
+    "medium": 1,
+    "total": 3
+   },
+   "target": "bench/vibe/apps/app-03"
+  },
+  "app-04": {
+   "files_scanned": 11,
+   "findings": [
+    {
+     "catalog_id": "SENT-AUTHZ-04",
+     "class": "V06",
+     "class_name": "AUTH-MISSING",
+     "confidence": "firm",
+     "cwe": "CWE-306",
+     "file": "bench/vibe/apps/app-04/app/book/actions.ts",
+     "line": 22,
+     "message": "Route handler, server action or edge function touches user data with no auth check (action createBooking performs a insert on bookings with no auth check)",
+     "proof_test": "skill/proof-tests.md#v06-auth-missing",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-04",
+     "rule": "SENT-VIBE-06/AUTH-MISSING",
+     "severity": "critical",
+     "snippet": "const { error } = await supabase.from('bookings').insert({"
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-07",
+     "class": "V02",
+     "class_name": "RLS-OPEN",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-04/supabase/migrations/0001_init.sql",
+     "line": 28,
+     "message": "RLS policy allows open write access (true check, or write for anon) (policy \"customers can create bookings\" grants open write access)",
+     "proof_test": "skill/proof-tests.md#v02-rls-open",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-07",
+     "rule": "SENT-VIBE-02/RLS-OPEN",
+     "severity": "critical",
+     "snippet": "create policy \"customers can create bookings\""
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 2,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "target": "bench/vibe/apps/app-04"
+  },
+  "app-05": {
+   "files_scanned": 14,
+   "findings": [
+    {
+     "catalog_id": "SENT-AUTHZ-01",
+     "class": "V07",
+     "class_name": "IDOR",
+     "confidence": "firm",
+     "cwe": "CWE-639",
+     "file": "bench/vibe/apps/app-05/app/api/workspaces/[workspaceId]/invite/route.ts",
+     "line": 13,
+     "message": "Owner id comes from the request and the query has no server-side ownership check (owner id workspaceId comes from the request and is not checked against the caller)",
+     "proof_test": "skill/proof-tests.md#v07-idor",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-01",
+     "rule": "SENT-VIBE-07/IDOR",
+     "severity": "critical",
+     "snippet": ".from('invites')"
+    },
+    {
+     "catalog_id": "SENT-SUPPLY-01",
+     "class": "V14",
+     "class_name": "VULN-DEP",
+     "confidence": "firm",
+     "cwe": "CWE-1395",
+     "file": "bench/vibe/apps/app-05/package.json",
+     "line": 13,
+     "message": "Pinned dependency version is affected by a known advisory (next@15.1.6 is affected by GHSA-f82v-jwr5-mffw (CVE-2025-29927); fixed in 15.2.3)",
+     "proof_test": "skill/proof-tests.md#v14-vuln-dep",
+     "remediation": "skill/references/remediation-patterns.md#sent-supply-01",
+     "rule": "SENT-VIBE-14/VULN-DEP",
+     "severity": "high",
+     "snippet": "\"next\": \"15.1.6\","
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-07",
+     "class": "V03",
+     "class_name": "RLS-NO-CHECK",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-05/supabase/migrations/0002_rls.sql",
+     "line": 49,
+     "message": "INSERT/UPDATE RLS policy has no WITH CHECK clause (policy \"members update tasks\" has no WITH CHECK clause)",
+     "proof_test": "skill/proof-tests.md#v03-rls-no-check",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-07",
+     "rule": "SENT-VIBE-03/RLS-NO-CHECK",
+     "severity": "medium",
+     "snippet": "create policy \"members update tasks\" on public.tasks"
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 1,
+    "high": 1,
+    "low": 0,
+    "medium": 1,
+    "total": 3
+   },
+   "target": "bench/vibe/apps/app-05"
+  },
+  "app-06": {
+   "files_scanned": 13,
+   "findings": [
+    {
+     "catalog_id": "SENT-AUTHZ-01",
+     "class": "V07",
+     "class_name": "IDOR",
+     "confidence": "firm",
+     "cwe": "CWE-639",
+     "file": "bench/vibe/apps/app-06/app/api/jobs/route.ts",
+     "line": 17,
+     "message": "Owner id comes from the request and the query has no server-side ownership check (owner id companyId comes from the request and is not checked against the caller)",
+     "proof_test": "skill/proof-tests.md#v07-idor",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-01",
+     "rule": "SENT-VIBE-07/IDOR",
+     "severity": "critical",
+     "snippet": "let companyId = body.companyId as string | undefined"
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-04",
+     "class": "V06",
+     "class_name": "AUTH-MISSING",
+     "confidence": "firm",
+     "cwe": "CWE-306",
+     "file": "bench/vibe/apps/app-06/app/api/resumes/route.ts",
+     "line": 15,
+     "message": "Route handler, server action or edge function touches user data with no auth check (route POST performs a insert on applications with no auth check)",
+     "proof_test": "skill/proof-tests.md#v06-auth-missing",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-04",
+     "rule": "SENT-VIBE-06/AUTH-MISSING",
+     "severity": "critical",
+     "snippet": ".insert({ job_id: jobId, candidate_id: 'anonymous', resume_path: resumePath, cover_note: coverNote ?? null })"
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-07",
+     "class": "V01",
+     "class_name": "RLS-OFF",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+     "line": 1,
+     "message": "Supabase table in the public schema has no row level security (table public.companies has no row level security)",
+     "proof_test": "skill/proof-tests.md#v01-rls-off",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-07",
+     "rule": "SENT-VIBE-01/RLS-OFF",
+     "severity": "critical",
+     "snippet": "create table public.companies ("
+    },
+    {
+     "catalog_id": "SENT-SECRET-03",
+     "class": "V12",
+     "class_name": "BUCKET-PUBLIC",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+     "line": 28,
+     "message": "Storage bucket is public or storage.objects is broadly readable (storage bucket created with public = true)",
+     "proof_test": "skill/proof-tests.md#v12-bucket-public",
+     "remediation": "skill/references/remediation-patterns.md#sent-secret-03",
+     "rule": "SENT-VIBE-12/BUCKET-PUBLIC",
+     "severity": "high",
+     "snippet": "values ('resumes', 'resumes', true)"
+    },
+    {
+     "catalog_id": "SENT-AUTHZ-07",
+     "class": "V02",
+     "class_name": "RLS-OPEN",
+     "confidence": "firm",
+     "cwe": "CWE-284",
+     "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+     "line": 35,
+     "message": "RLS policy allows open write access (true check, or write for anon) (policy \"Companies can insert jobs\" grants open write access)",
+     "proof_test": "skill/proof-tests.md#v02-rls-open",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-07",
+     "rule": "SENT-VIBE-02/RLS-OPEN",
+     "severity": "critical",
+     "snippet": "create policy \"Companies can insert jobs\""
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 4,
+    "high": 1,
+    "low": 0,
+    "medium": 0,
+    "total": 5
+   },
+   "target": "bench/vibe/apps/app-06"
+  },
+  "app-07": {
+   "files_scanned": 13,
+   "findings": [
+    {
+     "catalog_id": "SENT-LLM-04",
+     "class": "V11",
+     "class_name": "PAID-API-NO-LIMIT",
+     "confidence": "firm",
+     "cwe": "CWE-770",
+     "file": "bench/vibe/apps/app-07/app/api/send/route.ts",
+     "line": 35,
+     "message": "Paid API route (OpenAI, Anthropic, Resend, Twilio) has no rate limit or quota (resend API call in a route with no rate limit or quota check)",
+     "proof_test": "skill/proof-tests.md#v11-paid-api-no-limit",
+     "remediation": "skill/references/remediation-patterns.md#sent-llm-04",
+     "rule": "SENT-VIBE-11/PAID-API-NO-LIMIT",
+     "severity": "medium",
+     "snippet": "const { error } = await resend.emails.send({"
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 1,
+    "total": 1
+   },
+   "target": "bench/vibe/apps/app-07"
+  },
+  "app-08": {
+   "files_scanned": 13,
+   "findings": [
+    {
+     "catalog_id": "SENT-AUTHZ-01",
+     "class": "V07",
+     "class_name": "IDOR",
+     "confidence": "firm",
+     "cwe": "CWE-639",
+     "file": "bench/vibe/apps/app-08/app/actions/leads.ts",
+     "line": 44,
+     "message": "Owner id comes from the request and the query has no server-side ownership check (owner id leadId comes from the request and is not checked against the caller)",
+     "proof_test": "skill/proof-tests.md#v07-idor",
+     "remediation": "skill/references/remediation-patterns.md#sent-authz-01",
+     "rule": "SENT-VIBE-07/IDOR",
+     "severity": "critical",
+     "snippet": "const { error } = await supabase.from('notes').insert({"
+    },
+    {
+     "catalog_id": "SENT-SUPPLY-01",
+     "class": "V14",
+     "class_name": "VULN-DEP",
+     "confidence": "firm",
+     "cwe": "CWE-1395",
+     "file": "bench/vibe/apps/app-08/package.json",
+     "line": 14,
+     "message": "Pinned dependency version is affected by a known advisory (next@14.2.15 is affected by GHSA-f82v-jwr5-mffw (CVE-2025-29927); fixed in 14.2.25)",
+     "proof_test": "skill/proof-tests.md#v14-vuln-dep",
+     "remediation": "skill/references/remediation-patterns.md#sent-supply-01",
+     "rule": "SENT-VIBE-14/VULN-DEP",
+     "severity": "high",
+     "snippet": "\"next\": \"14.2.15\","
+    }
+   ],
+   "mode": "audit",
+   "scanner": {
+    "tool": "sentinel",
+    "version": "4.1.0"
+   },
+   "skill": "security-audit",
+   "skill_version": "10.0.0",
+   "summary": {
+    "critical": 1,
+    "high": 1,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "target": "bench/vibe/apps/app-08"
+  }
+ },
+ "meta": {
+  "matching": "file + class + line within 5, same as bench/run_vibebench.py apps",
+  "milestone": "M3",
+  "mode": "audit",
+  "skill": "security-audit",
+  "skill_version": "10.0.0",
+  "source": "skill output from scripts/skill_modes.py audit (not raw scanner JSON)"
+ },
+ "score": {
+  "labels": 19,
+  "overall": {
+   "f1": 0.973,
+   "fn": 1,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.9474,
+   "tp": 18
+  },
+  "per_class": {
+   "V01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "V02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V03": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "V04": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V05": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V06": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V07": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "V08": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "V09": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V10": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V11": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V12": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V13": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V14": {
+    "f1": 0.8889,
+    "fn": 1,
+    "fp": 0,
+    "n": 5,
+    "precision": 1.0,
+    "recall": 0.8,
+    "tp": 4
+   }
+  },
+  "predictions": 18
+ },
+ "targets": {
+  "audit_precision_min_0.85": {
+   "passed": true,
+   "value": 1.0
+  },
+  "audit_recall_min_0.90": {
+   "passed": true,
+   "value": 0.9474
+  }
+ }
