@@ -195,36 +195,92 @@ def _fix_v14(text: str, finding: dict) -> tuple[str, str]:
 
 def _fix_v08(text: str, finding: dict) -> tuple[str, str]:
     pat = re.compile(
-        r"const\s*\{\s*data\s*\}\s*=\s*await\s+supabase\.auth\.getSession\(\)\s*\n(\s*)if\s*\(!data\.session\)"
+        r"const\s*\{\s*data(?:\s*:\s*\{\s*(\w+)\s*\})?\s*\}\s*=\s*await\s+supabase\.auth\.getSession\(\)\s*;?"
+        r"\n(\s*)if\s*\(\s*!\s*(?:data\.session|\w+)\s*\)"
     )
-    if not pat.search(text):
-        raise FixError("getSession pattern not found")
-    new = (
-        "const { data: { user } } = await supabase.auth.getUser()\n"
-        r"\1if (!user)"
+    if pat.search(text):
+        def repl(m: re.Match) -> str:
+            return (
+                "const { data: { user } } = await supabase.auth.getUser();\n"
+                f"{m.group(2)}if (!user)"
+            )
+        new = pat.sub(repl, text)
+        return new, "replace auth.getSession() with auth.getUser() for the auth decision"
+    simple = re.compile(
+        r"const\s*\{\s*data\s*:\s*\{\s*session\s*\}\s*\}\s*=\s*await\s+supabase\.auth\.getSession\(\)"
     )
-    return pat.sub(new, text, count=1), "replace auth.getSession() with auth.getUser() for the auth decision"
+    if simple.search(text):
+        new = simple.sub("const { data: { user: session } } = await supabase.auth.getUser()", text)
+        return new, "replace auth.getSession() with auth.getUser() for the auth decision"
+    raise FixError("getSession pattern not found")
+
+
+def _js_units(text: str) -> list[tuple[int, int, str]]:
+    lines = text.splitlines()
+    starts: list[int] = []
+    for i, line in enumerate(lines):
+        if re.match(r"^(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+\w+", line):
+            starts.append(i)
+    units: list[tuple[int, int, str]] = []
+    for k, s in enumerate(starts):
+        e = len(lines) - 1
+        for j in range(s + 1, len(lines)):
+            if lines[j].startswith("}"):
+                e = j
+                break
+        units.append((s, e, "\n".join(lines[s:e + 1])))
+    return units
 
 
 def _fix_v06(text: str, finding: dict) -> tuple[str, str]:
-    if "auth.getUser(" in text:
-        raise FixError("file already checks auth.getUser()")
-    anchor_line = "const supabase = await createClient()"
-    if anchor_line not in text:
-        raise FixError("createClient() anchor not found")
-    check = (
-        anchor_line
-        + "\n  const { data: { user } } = await supabase.auth.getUser()"
-        + "\n  if (!user) throw new Error('Unauthorized')"
-    )
-    new = text.replace(anchor_line, check, 1)
+    lines = text.splitlines()
+    changed = False
+    # Work from the bottom up so inserted lines do not shift earlier units.
+    for s, e, unit in reversed(_js_units(text)):
+        if not re.search(r"\.(?:insert|update|upsert|delete)\s*\(", unit):
+            continue
+        if re.search(r"auth\.getUser\s*\(|auth\.getSession\s*\(|auth\.uid\s*\(", unit):
+            continue
+        anchor = None
+        for i in range(s, e + 1):
+            if re.search(r"\bconst\s+supabase\s*=\s*(?:await\s+)?(?:createClient|createServerClient)\s*\(", lines[i]):
+                j = i
+                while j <= e and not re.search(r"\)\s*;", lines[j]):
+                    j += 1
+                if j <= e:
+                    anchor = j
+                break
+        if anchor is None:
+            continue
+        is_route = bool(re.search(r"NextResponse|NextRequest|request:\s*Request", unit))
+        indent = "  "
+        m = re.match(r"(\s*)", lines[anchor])
+        if m:
+            indent = m.group(1) or "  "
+        if is_route:
+            check = [
+                f"{indent}const {{ data: {{ user }} }} = await supabase.auth.getUser();",
+                f"{indent}if (!user) {{",
+                f"{indent}  return NextResponse.json({{ error: 'Unauthorized' }}, {{ status: 401 }});",
+                f"{indent}}}",
+            ]
+        else:
+            check = [
+                f"{indent}const {{ data: {{ user }} }} = await supabase.auth.getUser();",
+                f"{indent}if (!user) throw new Error('Unauthorized');",
+            ]
+        lines[anchor + 1:anchor + 1] = check
+        changed = True
+    if not changed:
+        raise FixError("no unauthenticated write unit with a createClient anchor found")
+    new = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
     # A booking insert must name the owner the new policy checks.
     new = new.replace(
         "insert({\n    customer_name: customerName,",
         "insert({\n    customer_id: user.id,\n    customer_name: customerName,",
         1,
     )
-    return new, "require auth.getUser() in the server action and record the owner id"
+    return new, "require auth.getUser() in every unauthenticated write handler in the file"
 
 
 def _owner_column(table: str, text: str) -> tuple[str, str]:
@@ -240,14 +296,18 @@ def _owner_column(table: str, text: str) -> tuple[str, str]:
 
 def _fix_v02(text: str, finding: dict) -> tuple[str, str]:
     policy = re.compile(
-        r'create policy "([^"]+)"\s+on public\.(\w+)\s+for\s+(insert|update)\b([^;]*);', re.S
+        r'create policy "([^"]+)"\s+on public\.(\w+)\s+for\s+(insert|update|all)\b([^;]*);', re.S
     )
     changes = 0
 
     def rewrite(m: re.Match) -> str:
         nonlocal text, changes
         name, table, cmd, body = m.group(1), m.group(2), m.group(3), m.group(4)
-        if "true" not in body and "with check" in body:
+        lower = body.lower()
+        is_write = cmd in ("insert", "update") or (
+            cmd == "all" and ("true" in lower or " for " in f" {lower} ")
+        )
+        if not is_write or ("true" not in lower and "anon" not in lower):
             return m.group(0)
         col, text = _owner_column(table, text)
         changes += 1
@@ -255,6 +315,12 @@ def _fix_v02(text: str, finding: dict) -> tuple[str, str]:
             return (
                 f'create policy "{name}" on public.{table} for insert\n'
                 f"  to authenticated\n  with check (auth.uid() = {col});"
+            )
+        if cmd == "all":
+            return (
+                f'create policy "{name}" on public.{table} for all\n'
+                f"  to authenticated\n  using (auth.uid() = {col})\n"
+                f"  with check (auth.uid() = {col});"
             )
         return (
             f'create policy "{name}" on public.{table} for update\n'
@@ -274,7 +340,7 @@ def _fix_v12(text: str, finding: dict) -> tuple[str, str]:
     if bucket.search(text):
         text = bucket.sub(lambda m: m.group(1) + "false", text, count=1)
         changes += 1
-    policy = re.compile(r'create policy "([^"]+)" on storage\.objects\s*\n\s*for select\b([^;]*);', re.S)
+    policy = re.compile(r'create policy "([^"]+)"\s+on storage\.objects\s+for select\b([^;]*);', re.S)
 
     def rewrite(m: re.Match) -> str:
         nonlocal changes
@@ -297,9 +363,9 @@ def _fix_v12(text: str, finding: dict) -> tuple[str, str]:
 
 
 def _fix_v07(text: str, finding: dict) -> tuple[str, str]:
-    """Add an ownership pre-check inside the same function as the flagged insert."""
+    """Bind the request-sourced owner id to the signed-in user, or add an ownership pre-check."""
     inserts = list(re.finditer(
-        r"await supabase(?:\.from\('(\w+)'\))?\.insert\(\{(.*?)\n\s*\}\)", text, re.S))
+        r"await\s+supabase(?:\s*\.\s*from\(\s*['\"](\w+)['\"]\s*\))?\s*\.insert\(\{(.*?)\n\s*\}\)", text, re.S))
     if not inserts:
         raise FixError("tainted owner-key insert pattern not found")
     # Pick the insert on (or closest to) the flagged line.
@@ -311,26 +377,84 @@ def _fix_v07(text: str, finding: dict) -> tuple[str, str]:
     tainted = [(k, v) for k, v in fields if v != "user" and v != "user.id"]
     if not tainted:
         raise FixError("no request-sourced owner key in the insert")
+    mm = re.search(r"owner id (\w+) comes", finding.get("message", ""))
+    if mm and any(v == mm.group(1) for _k, v in tainted):
+        tainted = [(k, v) for k, v in tainted if v == mm.group(1)]
     key, var = tainted[0]
-    parent = key[: -len("_id")]
-    parent_table = parent if parent.endswith("s") else parent + "s"
-    guard = (
-        "  const { data: owned } = await supabase\n"
-        f"    .from('{parent_table}')\n"
-        "    .select('id')\n"
-        f"    .eq('id', {var})\n"
-        "    .eq('user_id', user.id)\n"
-        "    .single()\n"
-        "  if (!owned) throw new Error('Not found')\n\n"
-    )
-    line_start = text.rfind("\n", 0, m.start()) + 1
-    if "const { data: owned }" in text:
-        raise FixError("ownership guard already present")
-    new_text = text[:line_start] + guard + text[line_start:]
-    return new_text, f"verify the referenced {parent_table} row belongs to user.id before the insert"
+    # Prefer the explicit ownership pre-check for the M1/M3 pattern.
+    if "'" in m.group(0) and re.search(r"\buser\b", text) and key != "user_id":
+        parent = key[: -len("_id")]
+        parent_table = parent if parent.endswith("s") else parent + "s"
+        guard = (
+            "  const { data: owned } = await supabase\n"
+            f"    .from('{parent_table}')\n"
+            "    .select('id')\n"
+            f"    .eq('id', {var})\n"
+            "    .eq('user_id', user.id)\n"
+            "    .single()\n"
+            "  if (!owned) throw new Error('Not found')\n\n"
+        )
+        line_start = text.rfind("\n", 0, m.start()) + 1
+        if "const { data: owned }" not in text:
+            return text[:line_start] + guard + text[line_start:], f"verify the referenced {parent_table} row belongs to user.id before the insert"
+    # Fallback: force the owner column to the signed-in user id.
+    pat = re.compile(r"(" + re.escape(key) + r":\s*)" + re.escape(var) + r"\b")
+    if not pat.search(m.group(0)):
+        raise FixError(f"owner key {key} pattern not found in the insert")
+    new_insert = pat.sub(lambda x: x.group(1) + "user.id", m.group(0), count=1)
+    return text[:m.start()] + new_insert + text[m.end():], f"bind {key} to user.id instead of the request value"
 
 
-FIXERS = {"V14": _fix_v14, "V08": _fix_v08, "V06": _fix_v06, "V02": _fix_v02, "V12": _fix_v12, "V07": _fix_v07}
+def _fix_v01(text: str, finding: dict) -> tuple[str, str]:
+    m = re.search(r"table public\.(\w+) has no row level security", finding["message"])
+    if not m:
+        raise FixError("cannot read the unprotected table name from the finding")
+    table = m.group(1)
+    if re.search(r"alter table public\." + re.escape(table) + r"\s+enable row level security", text, re.I):
+        raise FixError(f"RLS already enabled on public.{table}")
+    cm = re.search(r"create table public\." + re.escape(table) + r"\s*\([^;]*\);", text, re.S | re.I)
+    if not cm:
+        raise FixError(f"create table public.{table} not found")
+    stmt = f"\nalter table public.{table} enable row level security;"
+    return text[: cm.end()] + stmt + text[cm.end():], f"enable row level security on public.{table}"
+
+
+def _fix_v05(text: str, finding: dict) -> tuple[str, str]:
+    m = re.search(r"public env var ([A-Z0-9_]+) carries a server secret", finding["message"])
+    if m:
+        public = m.group(1)
+        server = public.replace("NEXT_PUBLIC_", "").replace("VITE_", "").replace("EXPO_PUBLIC_", "")
+        if public not in text:
+            raise FixError(f"env var {public} not found")
+        return text.replace(public, server), f"stop exposing {public}; use server-only {server}"
+    raise FixError("unsupported V05 pattern (only public env vars have a deterministic fixer)")
+
+
+_V09_ALLOWLISTS = {
+    "visits": ["pet_id", "customer_id", "visit_date", "reason", "notes"],
+    "tickets": ["ticket_number", "customer_name", "bike_model", "problem", "status"],
+}
+
+
+def _fix_v09(text: str, finding: dict) -> tuple[str, str]:
+    m = re.search(r"straight to (?:insert|update|upsert) on (\w+)", finding["message"])
+    table = m.group(1) if m else ""
+    fields = _V09_ALLOWLISTS.get(table)
+    if not fields:
+        raise FixError(f"no field allowlist for table {table or '(unknown)'}")
+    body = "{\n" + ",".join(f"      {f}: body.{f}" for f in fields) + ",\n    }"
+    direct = re.compile(r"\.insert\(\s*body\s*\)")
+    if direct.search(text):
+        return direct.sub(f".insert({body})", text, count=1), f"insert only allowlisted fields of body into {table}"
+    spread = re.compile(r"\.\.\.\s*body\b")
+    if spread.search(text):
+        repl = ",\n".join(f"      {f}: body.{f}" for f in fields)
+        return spread.sub(repl, text, count=1), f"replace the body spread with allowlisted fields of {table}"
+    raise FixError("request body insert pattern not found")
+
+
+FIXERS = {"V14": _fix_v14, "V08": _fix_v08, "V06": _fix_v06, "V02": _fix_v02, "V12": _fix_v12, "V07": _fix_v07,
+          "V01": _fix_v01, "V05": _fix_v05, "V09": _fix_v09}
 
 
 def _proof_test(target: Path, rel_file: str, cls: str, before_text: str, after_text: str) -> dict:

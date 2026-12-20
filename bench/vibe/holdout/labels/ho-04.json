@@ -1,0 +1,113 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-04",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 6,
+  "adjudicated_count": 3,
+  "disagreement_count": 3,
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 28,
+      "evidence": "POST inserts into public.tickets with no auth check, and GET at line 4 reads tickets with no auth check",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "POST inserts into public.tickets with no auth check; GET at line 4 also reads tickets with no auth check.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V09",
+      "catalog_id": "SENT-INJ-03",
+      "line": 28,
+      "evidence": "request JSON body is inserted directly into public.tickets with no field allowlist",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "POST passes the raw request JSON body straight to .insert(body) with no field allowlist.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/[id]/page.tsx",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 7,
+      "evidence": "page uses supabase.auth.getSession() to decide what to show",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 14,
+      "evidence": "server action createTicket writes tickets with no auth check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 34,
+      "evidence": "updateTicketStatus updates any ticket_id from formData with no ownership check",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "updateTicketStatus updates any ticket id taken from formData with no ownership check, and the RLS policy 'staff can update tickets' uses (true) with no owner or role restriction.",
+      "claim_labeler": "A"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 8,
+      "evidence": "next pinned to 14.2.15, affected by CVE-2025-29927",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 27,
+      "evidence": "policy anyone can create a ticket is FOR INSERT WITH CHECK (true)",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 35,
+      "evidence": "policy staff can update tickets is FOR UPDATE USING (true) with no WITH CHECK",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 48,
+      "evidence": "damage-photos bucket is public=true with a bucket-wide SELECT policy",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}

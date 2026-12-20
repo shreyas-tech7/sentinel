@@ -1,10 +1,10 @@
 # SENTINEL
 
-**A static vulnerability scanner with a published benchmark: precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth, and 99% detection retention against adversarial code variants.**
+**A static vulnerability scanner with a published benchmark: recall 0.94, precision 1.00 (F1 0.97) on a blind holdout of 33 certified labels in 4 fresh AI-generated apps; precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth; and 99% detection retention against adversarial code variants.**
 
 [![ci](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-4.1.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-10.0.0-informational.svg)](CHANGELOG.md)
 [![Use: defensive only](https://img.shields.io/badge/use-defensive%20only-important.svg)](SECURITY.md)
 
 SENTINEL scans source code for seven classes of injection and exposure flaws —
@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 88 tests
+python -m unittest discover -s tests   # 152 tests
 ```
 
 ## Headline metrics
@@ -97,6 +97,21 @@ taint routed through temporaries, dead interludes, identifier renames,
 comment noise): **155/157 still detected (99% retention)**. The two misses are
 one NoSQL-injection sample whose request reference was routed through a
 temporary — a documented gap, not a patched one.
+
+**Blind holdout (M4, frozen scanner at tag `v10-rules-frozen`)** — four fresh Next.js + Supabase apps from new founder prompts, 33 certified labels (two independent labelers, fresh adjudicator for disagreements), measured with `bench/run_holdout.py`:
+
+- Holdout apps: 4
+- Holdout certified labels: 33
+- SENTINEL holdout TP/FP/FN: 31 / 0 / 2
+- SENTINEL holdout precision / recall / F1: 1.00 / 0.94 / 0.97
+- Semgrep holdout recall / precision: 0.00 / 0.00
+- Gitleaks holdout recall / precision: 0.00 / 0.00
+- osv-scanner holdout recall / precision: 0.12 / 1.00
+- Combined tools holdout recall / precision: 0.12 / 1.00
+- SENTINEL recall / combined tools recall: 0.9394 / 0.1212 (7.75x)
+- Fix mode holdout: 30/30 Critical/High fixed, fail-then-pass 30/30 (1.00), 0 new findings, 4/4 apps passed
+
+The two holdout misses are listed in [BENCHMARKS.md](BENCHMARKS.md). Release gate: `python scripts/finish_check.py`.
 
 ## Architecture: SENTINEL + Gauntlet
 
@@ -251,7 +266,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 88 tests: rules, taint, scanner, CLI, mutator
+├── tests/                 # 152 tests: rules, taint, scanner, CLI, mutator, v10 skill/vibe
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 └── .github/workflows/     # CI: structural integrity + secret scan
@@ -269,7 +284,7 @@ scenarios exist to justify severity, not to weaponize. See
 
 ## Status and known issues
 
-- Maintained. Version 4.1.0 on `main`. CI runs the repo checks, the unit tests, a lint pass and a full history secret scan.
+- Maintained. Release version 10.0.0. The frozen scanner package still reports `sentinel.__version__` 4.1.0 (tag `v10-rules-frozen`); CI runs the repo checks, the finish check, the unit tests, a lint pass and a full history secret scan.
 - No env vars and no secrets. See `.env.example`.
 - The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
 - Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.

@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-007: M4 blind holdout scope and freeze-respecting label lines
+- Date: 2026-12-20
+- Status: Accepted
+- Decision: The M4 holdout uses the first batch of 4 fresh apps (ho-01..ho-04) because it already produced 33 certified labels, above the 30-label stop point and below the 16-app maximum. Labels are certified by two independent labelers and a fresh adjudicator; stored label lines point at the flawed query line (not the function declaration) while agreement still uses the same function/SQL unit rule. The frozen scanner is measured unchanged.
+- Why: The instruction says add batches of four until at least 30 certified labels, with a maximum of 16 apps. Fix mode on holdout apps required deterministic fixers for V01, V05 and V09 and broader handling of file variants; these are in scripts/skill_modes.py (skill layer, not sentinel/).
+- Options we skipped: Changing sentinel/ rules to catch the 2 holdout misses (forbidden by the v10 freeze); adding more apps after 33 labels were reached (extra scope, not needed).
+- Undo cost: low. Remove bench/vibe/holdout, bench/run_holdout.py, scripts/finish_check.py and the holdout result files.
+
 ## D-006: Both SkillSpector modes report 0 high; defensive examples moved out of the skill package
 - Date: 2026-12-20
 - Status: Accepted

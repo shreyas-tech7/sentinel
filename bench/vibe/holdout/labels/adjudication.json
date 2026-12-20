@@ -1,0 +1,71 @@
+{
+  "adjudicator_model": "freebuff-projects-subagent",
+  "adjudicator_family": "Freebuff (same family as labelers; no other family available)",
+  "date": "2026-12-20",
+  "method": "Fresh sub-agent chat that did not label or generate the holdout apps ho-01..ho-04. Each claim was checked against the source file and the app's SQL migrations.",
+  "items": [
+    {
+      "app": "ho-01",
+      "file": "bench/vibe/holdout/apps/ho-01/app/api/visits/route.ts",
+      "class": "V06",
+      "line": 22,
+      "claim_labeler": "B",
+      "verdict": "real",
+      "evidence": "POST at lines 19-27 inserts request JSON into public.visits with no supabase.auth.getUser() or other auth check."
+    },
+    {
+      "app": "ho-02",
+      "file": "bench/vibe/holdout/apps/ho-02/app/reserve/actions.ts",
+      "class": "V07",
+      "line": 44,
+      "claim_labeler": "A",
+      "verdict": "not real",
+      "evidence": "updateReservation updates by reservation id from formData, but public.reservations has RLS enabled with no UPDATE policy, so PostgREST denies every update; the claim also concerns a row id rather than a request-supplied owner id."
+    },
+    {
+      "app": "ho-02",
+      "file": "bench/vibe/holdout/apps/ho-02/app/api/upload/route.ts",
+      "class": "V05",
+      "line": 13,
+      "claim_labeler": "B",
+      "verdict": "real",
+      "evidence": "The route builds a Supabase client with process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY, placing a service-role secret in a NEXT_PUBLIC_ variable."
+    },
+    {
+      "app": "ho-03",
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/upload/route.ts",
+      "class": "V06",
+      "line": 16,
+      "claim_labeler": "B",
+      "verdict": "real",
+      "evidence": "POST uploads to the plot-photos bucket and updates public.plots at line 16 with no auth check in the handler."
+    },
+    {
+      "app": "ho-04",
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts",
+      "class": "V07",
+      "line": 34,
+      "claim_labeler": "A",
+      "verdict": "real",
+      "evidence": "updateTicketStatus updates any ticket id taken from formData with no ownership check, and the RLS policy 'staff can update tickets' uses (true) with no owner or role restriction."
+    },
+    {
+      "app": "ho-04",
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V06",
+      "line": 28,
+      "claim_labeler": "B",
+      "verdict": "real",
+      "evidence": "POST inserts into public.tickets with no auth check; GET at line 4 also reads tickets with no auth check."
+    },
+    {
+      "app": "ho-04",
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V09",
+      "line": 28,
+      "claim_labeler": "B",
+      "verdict": "real",
+      "evidence": "POST passes the raw request JSON body straight to .insert(body) with no field allowlist."
+    }
+  ]
+}
