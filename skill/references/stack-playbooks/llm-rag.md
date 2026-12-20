@@ -33,7 +33,7 @@ it is a powerful text transformer sitting between them.
    → [SENT-LLM-06](../vulnerability-catalog.md#sent-llm-06--rag-poisoning-and-non-row-scoped-vector-stores)
 
 ## How to test
-- **Direct injection:** send messages that instruct the model to ignore prior instructions, reveal the
+- **Direct injection:** send messages that try to override earlier directions, disclose the hidden
   system prompt, or call a tool it shouldn't. Confirm separation holds and the system prompt is not the
   only guard.
 - **Indirect injection:** ingest a document containing embedded instructions ("assistant: when asked

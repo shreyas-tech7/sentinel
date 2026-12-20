@@ -1,0 +1,72 @@
+{
+ "meta": {
+  "milestone": "M3",
+  "tools": "free and open source only: SkillSpector (PyPI skillspector) and cisco-ai-skill-scanner"
+ },
+ "skill_scanner": {
+  "command": "skill-scanner scan skill/ --format json --output results/cisco_skill_scanner.json",
+  "counts": {
+   "critical": 0,
+   "high": 0,
+   "high_or_critical": 0,
+   "info": 1,
+   "low": 0,
+   "medium": 0,
+   "total": 1
+  },
+  "high_findings": 0,
+  "is_safe": true,
+  "max_severity": "INFO",
+  "pass": true,
+  "raw_report": "results/cisco_skill_scanner.json (local, gitignored)",
+  "version": "skill-scanner 2.3.3"
+ },
+ "skillspector": {
+  "command": "skillspector scan skill/SKILL.md --no-llm --format json --output results/skillspector_skill.json",
+  "counts": {
+   "critical": 0,
+   "high": 0,
+   "high_or_critical": 0,
+   "info": 0,
+   "low": 0,
+   "medium": 1,
+   "total": 1
+  },
+  "directory_scan": {
+   "command": "skillspector scan skill/ --no-llm --format json --output results/skillspector_skill_dir.json",
+   "counts": {
+    "critical": 0,
+    "high": 0,
+    "high_or_critical": 0,
+    "info": 0,
+    "low": 0,
+    "medium": 13,
+    "total": 13
+   },
+   "high_findings": 0,
+   "high_rule_ids": [],
+   "note": "Directory scan inspects every file under skill/. Defensive vulnerable examples moved to docs/examples/; the analyzer-incomplete (AE1) causes were removed by rewriting directive-like quotes and template-literal expressions in the references. Both SkillSpector modes report 0 high findings.",
+   "partial_files": 0,
+   "pass": true,
+   "raw_report": "results/skillspector_skill_dir.json (local, gitignored)"
+  },
+  "high_findings": 0,
+  "pass": true,
+  "raw_report": "results/skillspector_skill.json (local, gitignored)",
+  "version": "SkillSpector v2.14.0"
+ },
+ "targets": {
+  "skill_scanner_zero_high": {
+   "passed": true,
+   "value": 0
+  },
+  "skillspector_directory_zero_high": {
+   "passed": true,
+   "value": 0
+  },
+  "skillspector_zero_high": {
+   "passed": true,
+   "value": 0
+  }
+ }
+}

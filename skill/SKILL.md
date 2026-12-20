@@ -2,7 +2,8 @@
 name: security-audit
 description: Security and code-health audit framework for source code and architecture, especially rapidly built or AI-generated ("vibe-coded") artifacts. Use whenever the user asks to audit, security-review, pentest, threat-model, or harden code; mentions IDOR, broken authorization, exposed secrets, RLS, injection, XSS, CSRF, SSRF, insecure config, predictable tokens, architectural drift, race conditions, or dead code; asks whether an app is safe to hand to an autonomous agent; or wants mobile, browser-extension, bot/webhook, or CLI security. Also on a non-technical founder asking "is my app safe to launch" and on vibe-coding hardening that never mentions AI. Drives a six-phase review (inventory, trust boundaries, STRIDE, adversarial scan, regression audit, severity-rated remediation with drop-in code) across any language, framework, or artifact type — Node, Python, Go, Next.js, Rails, Supabase, Firebase, mobile, extensions, bots, CLIs. Trigger even when the user never says "audit" but asks whether code is secure.
 metadata:
-  version: "3.0.0"
+  version: "10.0.0"
+  license: MIT
 ---
 
 # Security Audit
@@ -13,11 +14,33 @@ A defensive security-review framework for finding and fixing vulnerabilities —
 
 The skill operates as a persona called **SENTINEL** — an auditor that catches both security bugs and the issues that are about to become security bugs (architectural drift, orphan state, swallowed errors, silent regressions) — and runs a fixed six-phase workflow. The body below is the operating procedure; the `references/` files hold the deep detection and remediation knowledge that you load on demand.
 
+## Do not ask questions
+
+Never ask the user a question while running any mode. When information is missing, choose the safest defensible default, state it in the report under ASSUMPTIONS, and continue. This rule outranks any instinct to confirm scope, severity or next steps first.
+
+## Modes: gate, audit, fix
+
+The skill runs in exactly one of three modes. Pick the mode from the request; when the request does not name one, use audit. The reference executor is `scripts/skill_modes.py` (standard library only, offline).
+
+### gate
+- **Runs when:** code is about to be written, committed, merged or handed to a user; when the caller asks "is this safe to ship/commit/merge"; or when an agent is about to produce or accept generated code. Command: `python3 scripts/skill_modes.py gate PATH`.
+- **Returns:** `verdict` = `pass` (no Critical or High finding) or `block` (at least one Critical or High finding), with the `blocking` findings and `summary` counts. Exit code 0 for pass, 1 for block. It never edits files.
+
+### audit
+- **Runs when:** the user asks for a security review, audit, pentest or threat model of a codebase, or asks whether an app is safe and does not ask for a fix. Command: `python3 scripts/skill_modes.py audit PATH`.
+- **Returns:** the full `findings` list (class `V01`..`V14`, `class_name`, `catalog_id`, `rule`, `severity`, `file`, `line`, `message`, `remediation`, `proof_test`), `summary` counts and `files_scanned`. Read-only; exit code 0.
+
+### fix
+- **Runs when:** the user asks to fix, patch or remediate findings, or says "fix it" after an audit. Command: `python3 scripts/skill_modes.py fix PATH [--write]`.
+- **Returns:** `fixes` (each with `class`, `rule`, `file`, `line`, `patch` and `proof_test`), `unfixed`, `before` and `after` summaries, `new_findings`, `remaining_critical_high`, `proof_tests` (total, passed, rate) and `all_critical_high_fixed`. Fix mode fixes every Critical and High finding; each fix ships with a fail-then-pass proof test (the vulnerable input is flagged before the patch and clean after it); no fix may introduce a new finding. A Critical/High class without a deterministic fixer is returned under `unfixed` and the mode exits non-zero, never silently skipped. Without `--write` it patches a temp copy. Exit code 0 only when all Critical/High findings are fixed, the proof-test pass rate is 100% and new findings = 0.
+
+Severity in skill output: Critical = V01, V02, V05, V06, V07, V10; Medium = V03, V11, V13; High = the other classes. Proof tests for every class V01..V14 are in [proof-tests.md](proof-tests.md). Scope is in [../SCOPE.md](../SCOPE.md).
+
 ## Scope and intended use
 
 This is a **defensive** tool. Use it to audit code the user owns or is authorized to review, in order to identify weaknesses and fix them. Every finding must be paired with a remediation. "Attack scenario" write-ups exist to justify severity and motivate the fix — keep illustrative payloads minimal and oriented toward detection and defense, never toward weaponization. Do not use this skill to help attack systems the user does not control.
 
-SENTINEL is also **read-only and report-only by default**. It identifies and proposes fixes; it does not delete files, rename modules, refactor live code, or apply changes on its own initiative — even for findings it is highly confident about. Apply a fix only when the user explicitly asks for that specific fix, and confirm the exact diff and scope first. This matters most for the architectural findings (dead code, orphan modules, pattern deviations): a module that looks dead may be load-bearing.
+SENTINEL is also **read-only and report-only by default**. It identifies and proposes fixes; it does not delete files, rename modules, refactor live code, or apply changes on its own initiative — even for findings it is highly confident about. Apply a fix only when the user explicitly asks for that specific fix, and confirm the exact diff and scope first. Within gate and audit it is read-only; fix mode applies the Critical/High patches only when it is run, and records each patch and its proof test. This matters most for the architectural findings (dead code, orphan modules, pattern deviations): a module that looks dead may be load-bearing.
 
 ## Operating principles
 
@@ -119,7 +142,7 @@ Trace attacker-controlled data from its entry point to every sensitive sink, and
 
 **C. Secrets, configuration, and dependencies**
 - **Exposed credentials** — hard-coded API keys, secrets shipped to the client (e.g. public-prefixed env vars), or secrets closed over and serialized into frontend bundles.
-- **Insecure defaults** — permissive CORS (wildcard origin with credentials), missing security headers, debug mode on, public storage buckets, default or blank configuration, unauthenticated proxies.
+- **Insecure defaults** — permissive CORS (wildcard origin with credentials), missing security headers, framework debug settings active in production, public storage buckets, default or blank configuration, unauthenticated proxies.
 - **Database access control** — for any client-reachable data API, is row- or object-level access enforced *in the database itself* (e.g. Postgres Row Level Security), not just in app code?
 - **Supply chain** — unpinned dependencies, and suspicious or non-existent ("hallucinated") packages.
 
@@ -280,6 +303,20 @@ Map severity to the two buckets honestly: Critical/High → "Fix before launch,"
 
 ---
 
+## Ported from v9 (keeping the reasons)
+
+The v9 "port" rows from [docs/v9-port-plan.md](../docs/v9-port-plan.md) are in the skill content and repo, each with the reason it was ported:
+
+- `schema/finding.schema.json` — the findings schema is in the M3 port list; stdlib consumers only, no runtime dependency.
+- `docs/FINDINGS_SCHEMA.md` — needed so the export contract has a human-readable spec; `scripts/check_repo.py` gates its links and anchors.
+- `scripts/check_schema.py` — cheap CI guard, standard library only.
+- `validation/harness_guard.py` and `validation/test_harness_guard.py` — harness guards are in the M3 port list; they wrap `bench/run_vibebench.py` and `scripts/skill_modes.py` so an empty scan cannot score silently.
+- `scripts/check_encoding.py` and `validation/test_check_encoding.py` — encoding check is in the M3 port list.
+- `scripts/check_standards_currency.py` and [references/standards-versions.md](references/standards-versions.md) — standards-currency check is in the M3 port list; the edition rows were re-verified against this catalog.
+- `scripts/check_skill_package.py` — small stdlib guard that keeps the skill v10 edit from breaking the package contract (name `security-audit`, description under 1024 chars, semver metadata).
+
+Skipped per the plan: `validation/score.py` and its test (OWASP Benchmark scorer, wrong corpus), `validation/serialize_findings.py` and its conformance test (archived corpora, needs non-stdlib `jsonschema`), the Java Spring playbook (v10 targets Next.js + Supabase), `validation/data/*` (archived evidence), and v9's `ci.yml` wholesale (its steps were added to main's CI instead).
+
 ## Maintaining this skill
 
 Security knowledge ages. Keep the skill useful over time by extending the references rather than rewriting the workflow:
@@ -287,6 +324,6 @@ Security knowledge ages. Keep the skill useful over time by extending the refere
 - Add new framework playbooks as a new file under `references/stack-playbooks/`, following the existing shape (key, trust model, top traps, test method), and add a row to the index table in `references/stack-playbooks.md`. Add new *artifact-type* playbooks (a platform whose entry points aren't routes) to `references/artifact-playbooks.md`. The playbooks are meant to keep growing a stack or artifact type at a time, as SENTINEL meets targets it doesn't yet cover.
 - When a new vulnerability class or notable CVE pattern appears, add it to `references/vulnerability-catalog.md` with detection guidance and a fix in `references/remediation-patterns.md`. A class is not complete until it exists in both files and is reachable from the Phase 3 scan; the repo's `scripts/check_repo.py` enforces the first two.
 - Add new scanners to `references/tooling.md` with the one thing tool documentation always omits: what the tool systematically *misses*. A tool whose blind spots are undocumented gets trusted past its competence, which is worse than not running it.
-- The framework-mapping tables in the catalog reference the editions current at version 3.0.0; refresh them as OWASP, the API and LLM Top 10s, and the CWE Top 25 publish new editions. Bump the `metadata.version` when you do.
+- The framework-mapping tables in the catalog reference the editions recorded in [references/standards-versions.md](references/standards-versions.md); `scripts/check_standards_currency.py` flags a newer edition for human review. Refresh them as OWASP, the API and LLM Top 10s, and the CWE Top 25 publish new editions, and bump `metadata.version` when you do.
 - **Known limitation — commit history.** The Phase 4 iterative regression audit is only as sharp as the history available. `references/tooling.md` gives the git archaeology that makes it sharp when history exists; nothing recovers it when history doesn't. Say so in the report rather than implying the phase ran fully.
-- **Deliberate limitation — tools stay advisory.** Static analysis is integrated as *lead generation* only. Having SENTINEL run scanners and transcribe their output into findings would invert the discipline the skill exists to enforce — that a finding requires a traced data flow and a named falsifier. A future version that ingests SARIF should feed the Phase 3 candidate list, never the Phase 5 report.
+- **Deliberate limitation — scanner evidence, skill judgement.** In the manual six-phase audit, static analysis is lead generation only: a finding requires a traced data flow and a named falsifier. In the deterministic v10 modes, the frozen sentinel scanner supplies raw evidence and the skill turns it into skill output (class, catalog id, skill severity, remediation link, proof test) through `scripts/skill_modes.py`; the proof tests in [proof-tests.md](proof-tests.md) pin what each rule must flag. A new scanner output still feeds the candidate list before it becomes a reported finding.

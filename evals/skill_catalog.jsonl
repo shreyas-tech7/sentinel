@@ -1,0 +1,14 @@
+{"class":"V01","name":"RLS-OFF","catalog_id":"SENT-AUTHZ-07"}
+{"class":"V02","name":"RLS-OPEN","catalog_id":"SENT-AUTHZ-07"}
+{"class":"V03","name":"RLS-NO-CHECK","catalog_id":"SENT-AUTHZ-07"}
+{"class":"V04","name":"RLS-METADATA","catalog_id":"SENT-AUTHZ-05"}
+{"class":"V05","name":"SECRET-CLIENT","catalog_id":"SENT-SECRET-01"}
+{"class":"V06","name":"AUTH-MISSING","catalog_id":"SENT-AUTHZ-04"}
+{"class":"V07","name":"IDOR","catalog_id":"SENT-AUTHZ-01"}
+{"class":"V08","name":"SESSION-TRUST","catalog_id":"SENT-AUTHZ-05"}
+{"class":"V09","name":"MASS-ASSIGN","catalog_id":"SENT-INJ-03"}
+{"class":"V10","name":"WEBHOOK-UNSIGNED","catalog_id":"SENT-SECRET-04"}
+{"class":"V11","name":"PAID-API-NO-LIMIT","catalog_id":"SENT-LLM-04"}
+{"class":"V12","name":"BUCKET-PUBLIC","catalog_id":"SENT-SECRET-03"}
+{"class":"V13","name":"CORS-OPEN","catalog_id":"SENT-SECRET-02"}
+{"class":"V14","name":"VULN-DEP","catalog_id":"SENT-SUPPLY-01"}

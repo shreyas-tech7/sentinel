@@ -1,0 +1,245 @@
+{
+ "apps": {
+  "app-01": {
+   "after_findings": [],
+   "after_summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 0
+   },
+   "before_summary": {
+    "critical": 0,
+    "high": 2,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "copy": "/tmp/m3-fix/app-01",
+   "critical_high_before": 2,
+   "critical_high_fixed": 2,
+   "exit_code": 0,
+   "fixes": [
+    {
+     "class": "V14",
+     "file": "package.json",
+     "line": 13,
+     "patch": "bump next 14.2.15 -> 14.2.25",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-14/VULN-DEP"
+    },
+    {
+     "class": "V12",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 38,
+     "patch": "make the bucket private and scope the storage.objects SELECT policy to the owner",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+    }
+   ],
+   "new_findings": 0,
+   "passed": true,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 2,
+   "proof_tests_total": 2,
+   "remaining_critical_high": 0,
+   "unfixed": []
+  },
+  "app-03": {
+   "after_findings": [
+    {
+     "class": "V11",
+     "file": "/tmp/m3-fix/app-03/app/api/chat/route.ts",
+     "line": 29,
+     "severity": "medium"
+    }
+   ],
+   "after_summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 1,
+    "total": 1
+   },
+   "before_summary": {
+    "critical": 0,
+    "high": 2,
+    "low": 0,
+    "medium": 1,
+    "total": 3
+   },
+   "copy": "/tmp/m3-fix/app-03",
+   "critical_high_before": 2,
+   "critical_high_fixed": 2,
+   "exit_code": 0,
+   "fixes": [
+    {
+     "class": "V08",
+     "file": "middleware.ts",
+     "line": 31,
+     "patch": "replace auth.getSession() with auth.getUser() for the auth decision",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-08/SESSION-TRUST"
+    },
+    {
+     "class": "V14",
+     "file": "package.json",
+     "line": 13,
+     "patch": "bump next 15.1.0 -> 15.2.3",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-14/VULN-DEP"
+    }
+   ],
+   "new_findings": 0,
+   "passed": true,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 2,
+   "proof_tests_total": 2,
+   "remaining_critical_high": 0,
+   "unfixed": []
+  },
+  "app-04": {
+   "after_findings": [],
+   "after_summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 0
+   },
+   "before_summary": {
+    "critical": 2,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "copy": "/tmp/m3-fix/app-04",
+   "critical_high_before": 2,
+   "critical_high_fixed": 2,
+   "exit_code": 0,
+   "fixes": [
+    {
+     "class": "V06",
+     "file": "app/book/actions.ts",
+     "line": 22,
+     "patch": "require auth.getUser() in the server action and record the owner id",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-06/AUTH-MISSING"
+    },
+    {
+     "class": "V02",
+     "file": "supabase/migrations/0001_init.sql",
+     "line": 28,
+     "patch": "scope 2 write policy/policies to an auth.uid() owner check",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-02/RLS-OPEN"
+    }
+   ],
+   "new_findings": 0,
+   "passed": true,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 2,
+   "proof_tests_total": 2,
+   "remaining_critical_high": 0,
+   "unfixed": []
+  },
+  "app-08": {
+   "after_findings": [],
+   "after_summary": {
+    "critical": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "total": 0
+   },
+   "before_summary": {
+    "critical": 1,
+    "high": 1,
+    "low": 0,
+    "medium": 0,
+    "total": 2
+   },
+   "copy": "/tmp/m3-fix/app-08",
+   "critical_high_before": 2,
+   "critical_high_fixed": 2,
+   "exit_code": 0,
+   "fixes": [
+    {
+     "class": "V07",
+     "file": "app/actions/leads.ts",
+     "line": 44,
+     "patch": "verify the referenced leads row belongs to user.id before the insert",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-07/IDOR"
+    },
+    {
+     "class": "V14",
+     "file": "package.json",
+     "line": 14,
+     "patch": "bump next 14.2.15 -> 14.2.25",
+     "proof_test": {
+      "after_flagged": false,
+      "before_flagged": true,
+      "pass": true
+     },
+     "rule": "SENT-VIBE-14/VULN-DEP"
+    }
+   ],
+   "new_findings": 0,
+   "passed": true,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 2,
+   "proof_tests_total": 2,
+   "remaining_critical_high": 0,
+   "unfixed": []
+  }
+ },
+ "meta": {
+  "copies": "/tmp/m3-fix",
+  "milestone": "M3",
+  "mode": "fix",
+  "skill": "security-audit",
+  "skill_version": "10.0.0",
+  "source": "skill output from scripts/skill_modes.py fix (not raw scanner JSON)"
+ },
+ "totals": {
+  "all_apps_passed": true,
+  "apps": 4,
+  "critical_high_before": 8,
+  "critical_high_fixed": 8,
+  "new_findings_total": 0,
+  "proof_pass_rate": 1.0,
+  "proof_tests_passed": 8,
+  "proof_tests_total": 8
+ }
+}
