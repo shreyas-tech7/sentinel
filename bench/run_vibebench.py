@@ -42,6 +42,9 @@ APPS = VIBE / "apps"
 LABELS = VIBE / "labels"
 TOOLS_EXTRA_DIR = Path(os.environ.get("VIBEBENCH_TOOLS_DIR", "/tmp/tools"))
 
+sys.path.insert(0, str(ROOT / "validation"))
+from harness_guard import CaseCountMismatch, require_clean_names, require_count  # noqa: E402
+
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -141,8 +144,17 @@ def run_sentinel(target_rel: str) -> list[dict]:
         if proc.returncode != 0:
             raise RuntimeError(f"sentinel scan failed on {target_rel}: {proc.stderr.strip()}")
         data = load_json(report)
+    stats = data.get("stats", {})
+    findings = data.get("findings", [])
+    # A short count means cases were skipped, not that they were clean.
+    if int(stats.get("files_scanned", 0)) <= 0:
+        raise CaseCountMismatch(f"sentinel scan of {target_rel} opened no files")
+    require_count(len(findings), int(stats.get("findings", -1)),
+                  f"sentinel scan of {target_rel}")
+    require_clean_names([str(f.get("file", "")) for f in findings],
+                        f"sentinel scan of {target_rel}")
     cmap = sentinel_class_map()
-    for f in data["findings"]:
+    for f in findings:
         classes = cmap.get(f["vuln_class"], [])
         for cls in classes:
             out.append({
@@ -423,6 +435,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="comma-separated baseline tools to run: semgrep,gitleaks,osv")
     ap.add_argument("--only", default="fixtures,apps", metavar="LIST",
                     help="comma-separated suite subset (fixtures,apps)")
+    ap.add_argument("--findings", type=Path, metavar="FILE",
+                    help="write every SENTINEL finding to FILE as stable JSON (does not change scoring)")
     args = ap.parse_args(argv)
 
     classes = vibe_classes()
@@ -505,6 +519,33 @@ def main(argv: list[str] | None = None) -> int:
         for tool, suites in results["tools"].items():
             for line in fmt_table(suites[suite], classes, f"{tool} — {suite}"):
                 print(line)
+
+    if args.findings is not None:
+        targets = {"fixtures": "bench/vibe/fixtures", "apps": "bench/vibe/apps"}
+        flat = []
+        for suite in only:
+            if suite not in targets:
+                continue
+            for p in run_sentinel(targets[suite]):
+                flat.append({
+                    "file": p["file"],
+                    "line": int(p["line"]),
+                    "class": p["class"],
+                    "rule": p["rule"],
+                    "raw_class": p.get("raw_class", ""),
+                })
+        flat.sort(key=lambda x: (x["file"], x["line"], x["class"], x["rule"], x["raw_class"]))
+        payload = {
+            "tool": "sentinel",
+            "version": "4.1.0",
+            "format": "sentinel-findings-v1",
+            "suites": [s for s in only if s in targets],
+            "classes": classes,
+            "findings": flat,
+        }
+        args.findings.parent.mkdir(parents=True, exist_ok=True)
+        args.findings.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        print(f"wrote {args.findings}", file=sys.stderr)
 
     if args.json_out:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
