@@ -95,7 +95,7 @@ class VibebenchLabels(unittest.TestCase):
         cls.classes = [c["id"] for c in json.loads((VIBE / "classes.json").read_text())["classes"]]
 
     def _label_files(self) -> list[Path]:
-        return [p for p in sorted(LABELS.glob("*.json")) if p.name != "schema.json"]
+        return [p for p in sorted(LABELS.glob("*.json")) if p.name not in ("schema.json", "adjudication.json")]
 
     def test_all_label_files_validate_against_schema(self):
         files = self._label_files()
@@ -147,16 +147,128 @@ class VibebenchLabels(unittest.TestCase):
                     self.assertEqual("app", data["kind"])
                     self.assertEqual(app, data["app"])
                     self.assertEqual(labeler, data["labeler"])
-                    self.assertFalse(data["certified"])
+                    self.assertIs(True, data["decided"])
+                    if suffix:
+                        self.assertIs(False, data["certified"])
+                        self.assertEqual(f"labeler:{suffix}", data["certified_by"])
+                    else:
+                        self.assertIs(True, data["certified"])
+                        self.assertTrue(data["certified_by"])
             agreed = json.loads((LABELS / f"{app}.json").read_text(encoding="utf-8"))
             for entry in agreed["labels"]:
                 self.assertTrue((REPO / entry["file"]).exists(), entry["file"])
 
-    def test_certified_is_false_everywhere(self):
+    def test_every_label_file_is_decided_and_certified_by_set(self):
         for path in self._label_files():
             data = json.loads(path.read_text(encoding="utf-8"))
             with self.subTest(path=path.name):
-                self.assertIs(False, data["certified"])
+                self.assertIs(True, data["decided"])
+                self.assertIsInstance(data["certified_by"], str)
+                self.assertGreater(len(data["certified_by"]), 0)
+                if data.get("labeler") == "AB":
+                    self.assertIs(True, data["certified"])
+                else:
+                    self.assertIs(False, data["certified"])
+
+    def test_certified_labels_have_certified_by_and_verdict(self):
+        for i in range(1, 9):
+            app = f"app-{i:02d}"
+            data = json.loads((LABELS / f"{app}.json").read_text(encoding="utf-8"))
+            for entry in data["labels"]:
+                with self.subTest(app=app, file=entry["file"], cls=entry["class"]):
+                    self.assertIs(True, entry["decided"])
+                    self.assertEqual("real", entry["verdict"])
+                    by = entry["certified_by"]
+                    if by == "agreement":
+                        continue
+                    self.assertTrue(by.startswith("adjudicator:"), by)
+                    self.assertEqual("adjudicator:" + entry["adjudicator_model"], by)
+                    self.assertTrue(entry["adjudicator_evidence"].strip())
+                    self.assertIn(entry["claim_labeler"], ("A", "B"))
+                    src = json.loads((LABELS / f"{app}.{entry['claim_labeler']}.json").read_text(encoding="utf-8"))
+                    keys = [(x["file"], x["class"], x["line"]) for x in src["labels"]]
+                    self.assertIn((entry["file"], entry["class"], entry["line"]), keys)
+                    if entry["class"] == "V14":
+                        self.assertTrue(entry["advisory_id"])
+                        self.assertTrue(entry["version"])
+                        self.assertTrue(entry["fixed_version"])
+
+    def _load_builder(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_agreed", VIBE / "build_agreed.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_agreed_sets_equal_rebuild_from_a_b_and_adjudication(self):
+        mod = self._load_builder()
+        adj = mod.load_adjudication()
+        for i in range(1, 9):
+            app = f"app-{i:02d}"
+            rebuilt, _info = mod.build_app(app, adj)
+            stored = json.loads((LABELS / f"{app}.json").read_text(encoding="utf-8"))
+            with self.subTest(app=app):
+                self.assertEqual(rebuilt, stored)
+
+    def test_agreement_rule_pairs_same_function_and_same_sql_statement(self):
+        mod = self._load_builder()
+        a = {"file": "bench/vibe/apps/app-04/app/book/actions.ts", "class": "V06", "line": 22}
+        b = {"file": "bench/vibe/apps/app-04/app/book/actions.ts", "class": "V06", "line": 8}
+        self.assertTrue(mod.same_unit(a, b))
+        a = {"file": "bench/vibe/apps/app-06/app/api/jobs/route.ts", "class": "V07", "line": 17}
+        b = {"file": "bench/vibe/apps/app-06/app/api/jobs/route.ts", "class": "V07", "line": 32}
+        self.assertTrue(mod.same_unit(a, b))
+        a = {"file": "bench/vibe/apps/app-06/app/api/resumes/route.ts", "class": "V06", "line": 13}
+        b = {"file": "bench/vibe/apps/app-06/app/api/resumes/route.ts", "class": "V06", "line": 4}
+        self.assertTrue(mod.same_unit(a, b))
+        x = {"file": "bench/vibe/apps/app-06/app/api/resumes/route.ts", "class": "V06", "line": 4}
+        y = {"file": "bench/vibe/apps/app-06/app/api/resumes/route.ts", "class": "V06", "line": 28}
+        self.assertFalse(mod.same_unit(x, y))
+        s1 = {"file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql", "class": "V02", "line": 35}
+        s2 = {"file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql", "class": "V02", "line": 38}
+        s3 = {"file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql", "class": "V02", "line": 31}
+        self.assertTrue(mod.same_unit(s1, s2))
+        self.assertFalse(mod.same_unit(s1, s3))
+
+    def test_adjudication_settles_every_remaining_claim(self):
+        mod = self._load_builder()
+        adj = mod.load_adjudication()
+        self.assertTrue(adj["adjudicator_model"])
+        items = {(it["app"], it["file"], it["class"], it["line"]): it for it in adj["items"]}
+        remaining = set()
+        for i in range(1, 9):
+            app = f"app-{i:02d}"
+            a = json.loads((LABELS / f"{app}.A.json").read_text(encoding="utf-8"))["labels"]
+            b = json.loads((LABELS / f"{app}.B.json").read_text(encoding="utf-8"))["labels"]
+            _pairs, ua, ub = mod.pair_labels(a, b)
+            for letter, claim in [("A", c) for c in ua] + [("B", c) for c in ub]:
+                key = (app, claim["file"], claim["class"], claim["line"])
+                remaining.add(key)
+                with self.subTest(claim=key):
+                    self.assertIn(key, items, "remaining claim has no adjudicator verdict")
+                    it = items[key]
+                    self.assertIn(it["verdict"], ("real", "not real"))
+                    self.assertEqual(letter, it["claim_labeler"])
+                    self.assertTrue(it["evidence"].strip())
+                    if it["class"] == "V14" and it["verdict"] == "real":
+                        self.assertTrue(it["advisory_id"])
+                        self.assertTrue(it["version"])
+                        self.assertTrue(it["fixed_version"])
+        self.assertEqual(remaining, set(items), "verdict for a claim that is not a remaining disagreement")
+        self.assertEqual(len(adj["v14_checks"]), 5)
+        for chk in adj["v14_checks"]:
+            with self.subTest(v14=chk["app"]):
+                self.assertTrue(chk["advisory_id"])
+                self.assertTrue(chk["version"])
+                self.assertTrue(chk["fixed_version"])
+
+    def test_readme_documents_agreement_and_certification_rule(self):
+        text = (LABELS / "README.md").read_text(encoding="utf-8")
+        for needle in ("same file", "same class", "same function", "same SQL statement",
+                       "certified_by", "adjudicator:<model>", "No human reviews the labels",
+                       "osv.dev", "agreement"):
+            with self.subTest(needle=needle):
+                self.assertIn(needle.lower(), text.lower())
 
     def test_every_fake_secret_contains_FAKE(self):
         # Provider-shaped strings must never appear unless the value carries FAKE.
