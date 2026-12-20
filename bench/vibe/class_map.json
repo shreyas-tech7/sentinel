@@ -1,5 +1,5 @@
 {
-  "note": "Maps the 7 SENTINEL 4.1.0 scanner classes (vuln_class) to vibebench classes. SENTINEL 4.1.0 has a rule for hardcoded secrets only among the 14 vibebench classes; the rest have no SENTINEL 4.1.0 rule and score recall 0. M2 adds the vibe rule pack.",
+  "note": "Maps the SENTINEL vuln_class values to vibebench classes. The seven original scanner classes keep their old (empty) mapping; the M2 vibe rule pack adds one rule per vibebench class V01 to V14 (SENT-VIBE-01 .. SENT-VIBE-14).",
   "sentinel_to_vibe": {
     "sql_injection": [],
     "xss": [],
@@ -7,6 +7,20 @@
     "path_traversal": [],
     "insecure_deserialization": [],
     "hardcoded_secrets": ["V05"],
-    "ssrf": []
+    "ssrf": [],
+    "vibe_rls_off": ["V01"],
+    "vibe_rls_open": ["V02"],
+    "vibe_rls_no_check": ["V03"],
+    "vibe_rls_metadata": ["V04"],
+    "vibe_secret_client": ["V05"],
+    "vibe_auth_missing": ["V06"],
+    "vibe_idor": ["V07"],
+    "vibe_session_trust": ["V08"],
+    "vibe_mass_assign": ["V09"],
+    "vibe_webhook_unsigned": ["V10"],
+    "vibe_paid_api_no_limit": ["V11"],
+    "vibe_bucket_public": ["V12"],
+    "vibe_cors_open": ["V13"],
+    "vibe_vuln_dep": ["V14"]
   }
 }
