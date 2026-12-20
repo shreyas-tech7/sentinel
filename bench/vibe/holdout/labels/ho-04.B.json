@@ -1,0 +1,83 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-04",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 8,
+      "evidence": "next is pinned to 14.2.15, which is affected by CVE-2025-29927 (fixed in 14.2.25)",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 27,
+      "evidence": "policy \"anyone can create a ticket\" is FOR INSERT WITH CHECK (true); line 35 also has an UPDATE policy USING (true)",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 35,
+      "evidence": "policy \"staff can update tickets\" is FOR UPDATE with USING only and no WITH CHECK clause",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 48,
+      "evidence": "damage-photos bucket is created with public = true and line 51 adds a bucket-wide SELECT policy on storage.objects",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 28,
+      "evidence": "POST inserts into public.tickets with no auth check, and GET at line 4 reads tickets with no auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/api/tickets/route.ts",
+      "class": "V09",
+      "catalog_id": "SENT-INJ-03",
+      "line": 28,
+      "evidence": "request JSON body is inserted directly into public.tickets with no field allowlist",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/[id]/page.tsx",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 7,
+      "evidence": "TicketPage reads the auth session from supabase.auth.getSession() on the server and uses it to decide whether to show staff uploads",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 14,
+      "evidence": "createTicket (line 6), updateTicketStatus (line 29) and attachDamagePhoto (line 43) write tickets/ticket_photos with no auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}
