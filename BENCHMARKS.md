@@ -209,3 +209,20 @@ transforms cannot express.
   WebGoat were labeled after detection runs and are out-of-sample. That is why
   the aggregate headline uses the two complete-ground-truth targets rather
   than the corpus alone.
+
+## 7. Blind holdout (M4)
+
+The M4 holdout is 4 fresh Next.js + Supabase apps (`ho-01` .. `ho-04`) generated in fresh sub-chats from new founder prompts (`bench/vibe/holdout/PROMPTS.md`), with 33 certified labels produced by two independent labelers (27 agreed, 6 adjudicated real by a fresh adjudicator; see `bench/vibe/holdout/labels/` and `adjudication.json`). The scanner was frozen at tag `v10-rules-frozen` before the holdout existed. Run `python bench/run_holdout.py` to regenerate `results/vibebench_holdout.json` and `results/headtohead_holdout.json`.
+
+- SENTINEL: 31 TP, 0 FP, 2 FN; precision 1.00, recall 0.94, F1 0.97.
+- Combined free tools (semgrep + gitleaks + osv-scanner, union): 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12. SENTINEL recall is 7.75x the combined tool recall.
+- Fix mode on copies: 30/30 Critical/High fixed, fail-then-pass 30/30, 0 new findings, 4/4 apps passed.
+
+**Holdout misses (2)**
+
+| app | class | file | why it is missed |
+|---|---|---|---|
+| ho-04 | V07 | `bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts` line 34 | `updateTicketStatus` takes `ticket_id` from form data and updates the ticket by id without an ownership check. The frozen V07 rule only checks a fixed owner-column prefix list (user, owner, company, customer, lead, workspace, account, organization, tenant, client), which excludes `ticket`, and it does not flag an unscoped UPDATE by request id. |
+| ho-04 | V03 | `bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql` line 35 | The policy `staff can update tickets` is `FOR UPDATE USING (true)` with no `WITH CHECK`. The frozen SQL analyzer reports the open INSERT policy (V02) but does not flag this UPDATE policy as V03. |
+
+These two are left as misses; changing them needs a scanner rule change, which is out of scope for M4 because the scanner stays frozen at `v10-rules-frozen`.
