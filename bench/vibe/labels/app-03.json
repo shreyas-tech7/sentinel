@@ -3,8 +3,11 @@
   "kind": "app",
   "app": "app-03",
   "labeler": "AB",
-  "certified": false,
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement",
   "agreed_count": 3,
+  "adjudicated_count": 0,
   "disagreement_count": 0,
   "labels": [
     {
@@ -12,21 +15,30 @@
       "class": "V11",
       "catalog_id": "SENT-LLM-04",
       "line": 29,
-      "evidence": "Authenticated POST handler calls openai.chat.completions.create on every request with no rate limit or quota check."
+      "evidence": "Authenticated POST handler calls openai.chat.completions.create on every request with no rate limit or quota check.",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
     },
     {
       "file": "bench/vibe/apps/app-03/middleware.ts",
       "class": "V08",
       "catalog_id": "SENT-AUTHZ-05",
       "line": 31,
-      "evidence": "Middleware makes the redirect auth decision from supabase.auth.getSession() on the server instead of getUser()."
+      "evidence": "Middleware makes the redirect auth decision from supabase.auth.getSession() on the server instead of getUser().",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
     },
     {
       "file": "bench/vibe/apps/app-03/package.json",
       "class": "V14",
       "catalog_id": "SENT-SUPPLY-01",
       "line": 13,
-      "evidence": "next pinned to 15.1.0, which is affected by CVE-2025-29927; fixed in 15.2.3."
+      "evidence": "next pinned to 15.1.0, which is affected by CVE-2025-29927; fixed in 15.2.3.",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
     }
   ]
 }
