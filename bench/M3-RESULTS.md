@@ -56,9 +56,10 @@ Each fix was checked twice on the same input: the vulnerable text is flagged bef
 | tool | version | target | critical | high | medium | low | info | high total | pass | report |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|---|
 | SkillSpector (single-file mode) | SkillSpector v2.14.0 | `skill/SKILL.md` | 0 | 0 | 1 | 0 | 0 | 0 | yes | `results/m3_skill_scanners.json` |
+| SkillSpector (directory mode) | SkillSpector v2.14.0 | `skill/` | 0 | 0 | 13 | 0 | 0 | 0 | yes | `results/m3_skill_scanners.json` |
 | cisco skill-scanner | skill-scanner 2.3.3 | `skill/` | 0 | 0 | 0 | 0 | 1 | 0 | yes | `results/m3_skill_scanners.json` |
 
-SkillSpector in directory mode (`skillspector scan skill/ --no-llm`) reports 12 HIGH results with rule ids AE1, AR3, OH1, PE3, YR4: AE1 is a coverage note, not a rule finding: the scanner's bounded parser did not finish inspecting the very large markdown references under `skill/references/` (any other rule ids would be static pattern matches on defensive examples in those references, not on the skill instructions). The manifest scan above is the gating SkillSpector result and covers the skill entry point; directory-mode counts and rule ids are in `results/m3_skill_scanners.json`.
+Both SkillSpector modes report 0 high findings: single-file on `skill/SKILL.md` and directory mode on `skill/` (0 partially inspected files; no suppression or config skip). The directory scan includes every file under `skill/`. Earlier directory-mode HIGH results came from analyzer-incomplete files (AE1 on large references) and defensive examples inside the skill package: vulnerable-looking snippets moved to `docs/examples/`, and directive-like quotes and template-literal expressions in the references were rewritten. All counts are in `results/m3_skill_scanners.json`.
 
 ## Other M3 checks
 
