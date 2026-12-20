@@ -18,13 +18,14 @@ SENTINEL is a defensive static vulnerability scanner and a Claude Skill. It find
 
 ## Current state (2026-12-20)
 
-- Maintained. Version 4.1.0. M1 (vibebench and baseline) is merged; M2 (vibe rule pack) is on branch v10/m2-vibe-rules.
-- 138 unit tests pass. Repo checks pass. gitleaks finds nothing outside the allowlisted fixtures.
-- M2 results: fixtures P/R 1.00/1.00; dev apps P/R 1.00/0.95; old corpus 1.00/1.00 unchanged; DVWA unchanged (18 TP, 0 FP, 5 FN); Gauntlet-vibe retention 1.00; one app scan about 0.04 s. See bench/vibe/M2-RESULTS.md and bench/vibe/BASELINE.md.
+- Maintained. Release version 10.0.0. M1, M2 and M3 are merged on main; M4 (blind holdout, release prep) is on branch v10/m4-release. `sentinel/` stays frozen at tag `v10-rules-frozen` and reports __version__ 4.1.0.
+- 152 unit tests and 18 validation tests pass. Repo checks pass. gitleaks finds nothing outside the allowlisted fixtures.
+- M2 dev results: fixtures P/R 1.00/1.00; dev apps P/R 1.00/0.95. M3 skill: audit recall 0.9474, precision 1.0000; fix 8/8 on four dev apps.
+- M4 blind holdout: 4 fresh apps, 33 certified labels, sha256 manifest; SENTINEL precision 1.00, recall 0.94 (31 TP, 0 FP, 2 FN); combined semgrep+gitleaks+osv-scanner recall 0.12 (4 TP, 0 FP, 29 FN), SENTINEL 7.75x; fix mode 30/30 Critical/High fixed, fail-then-pass 30/30, 0 new findings. Results: results/vibebench_holdout.json and results/headtohead_holdout.json. Gate: python scripts/finish_check.py.
 - A July 2026 line of work (v5 to v9) sits on claude/sentinel-v* branches and never merged.
 - The Netlify site sentinel-x-security is a July 2026 hand upload, not built from this repo.
 
 ## Next work
 
-1. M3: build skill v10 (gate, audit and fix modes, no questions, scanner evidence first, v9 ports). Check: audit mode recall >= 0.90 on dev apps, fix mode fail-then-pass rate 100%, 0 new findings after fixes.
-2. M4: blind holdout and release. Check: 4 new apps made after the tag v10-rules-frozen, finish_check.py exits 0.
+1. Merge PR v10/m4-release after CI is green, then publish the 10.0.0 release (not done in M4).
+2. Scanner rule gaps found by the blind holdout (V07 ticket id, V03 UPDATE policy without WITH CHECK) are recorded in BENCHMARKS.md and FOOTGUNS.md for a future scanner version; sentinel/ is frozen for v10.
