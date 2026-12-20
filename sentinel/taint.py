@@ -39,6 +39,8 @@ LANG_BY_EXT = {
     ".py": "py",
     ".java": "java",
     ".go": "go",
+    ".sql": "sql",
+    ".json": "json",
 }
 
 SIGIL_LANGS = {"php"}   # variables carry `$` and bare words are never variables
@@ -55,6 +57,7 @@ TAINT_SOURCES: dict[str, list[re.Pattern]] = {
     ],
     "js": [
         re.compile(r"\breq(uest)?\.(query|body|params|headers|cookies|files)\b"),
+        re.compile(r"\bcookies\(\)\s*\.\s*get\b"),          # Next.js cookies().get(...)
         re.compile(r"\b(?:params|query)\.[A-Za-z_]\w*"),   # express destructuring: ({ params }) => params.file
         re.compile(r"\bqueryParams?(?:Map)?\.[A-Za-z_]\w*"),  # angular route queries
         re.compile(r"\blocation\.(?:search|href)\b|\bdocument\.(?:URL|location)\b|\bwindow\.location\.(?:search|href)\b"),
@@ -80,6 +83,9 @@ TAINT_SOURCES: dict[str, list[re.Pattern]] = {
         re.compile(r"\br\.Header\.Get\b"),
         re.compile(r"\bos\.Args\b"),
     ],
+    # SQL migrations and package manifests carry no taint; the vibe rules read them whole-file.
+    "sql": [],
+    "json": [],
 }
 
 # ---------------------------------------------------------------------------
@@ -283,6 +289,7 @@ class FileContext:
     escaped_vars: set[str] = field(default_factory=set)     # weak-escaped on final path
     var_kinds: dict[str, str] = field(default_factory=dict)  # var -> source|string|string_quoted
     has_allowlist_guard: bool = False                        # file contains allowlist/containment check
+    rls_enabled: set[str] = field(default_factory=set)       # tables with RLS enabled anywhere in the scanned tree
 
     def line(self, index0: int) -> str:
         if 0 <= index0 < len(self.lines):
@@ -290,10 +297,13 @@ class FileContext:
         return ""
 
 
-def build_context(path: str, language: str, text: str) -> FileContext:
+def build_context(path: str, language: str, text: str,
+                  rls_enabled: set[str] | None = None) -> FileContext:
     lines = [l[:_MAX_LINE_LEN] for l in text.splitlines()]
-    ctx = FileContext(path=path, language=language, lines=lines)
-    _propagate_taint(ctx)
+    ctx = FileContext(path=path, language=language, lines=lines,
+                      rls_enabled=set(rls_enabled or ()))
+    if language in TAINT_SOURCES:
+        _propagate_taint(ctx)
     return ctx
 
 

@@ -1,0 +1,15 @@
+{
+  "note": "Auth API calls the vibe rule pack reasons about, as bench data. tests/test_vibe_rules.py checks that the scanner treats these shapes as described. V06 accepts any listed auth check; V08 flags getSession on the server.",
+  "v06_auth_checks": [
+    {"api": "supabase.auth.getUser()", "pattern": "auth\\.getUser\\s*\\(", "trusted_on_server": true, "why": "asks the Supabase Auth server whether the JWT is valid"},
+    {"api": "supabase.auth.getSession()", "pattern": "auth\\.getSession\\s*\\(", "trusted_on_server": false, "why": "reads the cookie only; see V08"}
+  ],
+  "v08_server_session_calls": [
+    {"api": "supabase.auth.getSession()", "pattern": "\\.auth\\.getSession\\s*\\(", "why": "a server auth decision must use getUser(), not the unverified session cookie"}
+  ],
+  "v07_ownership_checks": [
+    {"shape": ".eq('user_id', user.id)", "why": "the query is scoped to the signed-in user"},
+    {"shape": "lookup on the request id followed by .eq('user_id', user.id)", "why": "the row is loaded for the caller before it is used"}
+  ],
+  "sources_expected_in_taint_model": ["$_COOKIE", "req.cookies", "cookies().get"]
+}

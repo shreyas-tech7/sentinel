@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-004: M2 vibe rule pack in its own registry, scoped to the two named V14 advisories
+- Date: 2026-12-20
+- Status: Accepted
+- Decision: The 14 new rules SENT-VIBE-01 .. SENT-VIBE-14 live in `sentinel/rules/vibe.py` as `VIBE_RULES`, next to the seven original rules in `ALL_RULES`; `rules_for_language()` returns both. Whole-file rules use a new `Rule.file_check` hook. The scanner now reads `.sql` and `.json` files. V14 uses an offline osv.dev snapshot (`sentinel/data/advisories.json`, refreshed by `scripts/refresh_advisories.py`) of the two advisories named in the V14 class definition: CVE-2025-29927 (next) and CVE-2025-55182 (react-server-dom-*). Rules see RLS enabled in a sibling migration of the same project (the `migrations` folder), not in other fixtures.
+- Why: `tests/test_rules.py` pins `ALL_RULES` at 7; keeping the core list unchanged keeps the old corpus and that test intact. next 14.2.25 is clean for the two named advisories (`v14_clean_next_14_2_25` requires that), so the rule does not flag it; the app-06 V14 label rests on CVE-2025-57822 (fixed 14.2.32) and stays a recall miss (18/19 = 0.95, above the 0.80 target).
+- Options we skipped: adding the 14 rules to `ALL_RULES` (breaks the pinned-7 test); flagging any advisory osv.dev reports on the pinned version (would flag clean fixtures and app-02, which pins next 14.2.25 with no V14 label); a per-app project index in the scanner (a `migrations` folder scope is enough for V01).
+- Undo cost: low. Remove `sentinel/rules/vibe.py` and `sentinel/vibe/`, revert the scanner/taint/registry edits and `class_map.json`.
+
 ## D-003: vibebench app label agreement rule and adjudicator certification
 - Date: 2026-12-19
 - Status: Accepted

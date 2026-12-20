@@ -59,7 +59,7 @@ def build_markdown(base: dict, h2h: dict) -> str:
         f"- Labels: {base['meta']['labels']['fixtures']} vulnerable fixture labels (14 classes x 3) and 28 clean fixtures; "
         f"{base['meta']['labels']['apps']} certified app labels (8 apps; labelers A and B, agreement rule and adjudicator verdicts)",
         "- Matching: fixtures on file + class; apps on file + class and line within 5",
-        "- A class that SENTINEL 4.1.0 cannot report (no rule maps to it) is shown and scores recall 0.00",
+        "- The seven original scanner rules are unchanged; the M2 vibe rule pack (SENT-VIBE-01 .. SENT-VIBE-14) adds one rule per vibebench class. See M2-RESULTS.md",
         "",
         "## SENTINEL 4.1.0 on fixtures",
         "",

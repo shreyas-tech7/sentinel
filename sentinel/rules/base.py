@@ -35,6 +35,8 @@ class Rule:
     languages: tuple[str, ...]
     check: Callable[[FileContext, int, str], Optional[Finding]]
     """check(ctx, line_index0, line) -> Finding | None"""
+    file_check: Optional[Callable[[FileContext], list[Finding]]] = None
+    """Whole-file rules (the vibe pack) set this; the scanner calls it once per file"""
 
 
 def make_finding(rule: Rule, ctx: FileContext, line_index0: int, detail: str) -> Finding:
