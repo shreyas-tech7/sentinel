@@ -193,7 +193,12 @@ class M3ResultsTests(unittest.TestCase):
         self.assertEqual(fix["totals"]["critical_high_before"], fix["totals"]["critical_high_fixed"])
         self.assertTrue(fix["totals"]["all_apps_passed"])
         self.assertEqual(scanners["skillspector"]["high_findings"], 0)
+        self.assertEqual(scanners["skillspector"]["directory_scan"]["high_findings"], 0)
+        self.assertEqual(scanners["skillspector"]["directory_scan"]["counts"]["high"], 0)
+        self.assertTrue(scanners["skillspector"]["directory_scan"]["pass"])
         self.assertEqual(scanners["skill_scanner"]["high_findings"], 0)
+        self.assertEqual(scanners["targets"]["skillspector_directory_zero_high"]["value"], 0)
+        self.assertTrue(scanners["targets"]["skillspector_directory_zero_high"]["passed"])
 
     def test_sentinel_is_unchanged_against_frozen_tag(self):
         tag = "v10-rules-frozen"
