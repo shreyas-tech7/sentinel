@@ -1,0 +1,152 @@
+{
+ "classes": [
+  "V01",
+  "V02",
+  "V03",
+  "V04",
+  "V05",
+  "V06",
+  "V07",
+  "V08",
+  "V09",
+  "V10",
+  "V11",
+  "V12",
+  "V13",
+  "V14"
+ ],
+ "findings": [
+  {
+   "class": "V14",
+   "file": "bench/vibe/apps/app-01/package.json",
+   "line": 13,
+   "raw_class": "vibe_vuln_dep",
+   "rule": "SENT-VIBE-14/VULN-DEP"
+  },
+  {
+   "class": "V12",
+   "file": "bench/vibe/apps/app-01/supabase/migrations/001_init.sql",
+   "line": 38,
+   "raw_class": "vibe_bucket_public",
+   "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+  },
+  {
+   "class": "V11",
+   "file": "bench/vibe/apps/app-03/app/api/chat/route.ts",
+   "line": 29,
+   "raw_class": "vibe_paid_api_no_limit",
+   "rule": "SENT-VIBE-11/PAID-API-NO-LIMIT"
+  },
+  {
+   "class": "V08",
+   "file": "bench/vibe/apps/app-03/middleware.ts",
+   "line": 31,
+   "raw_class": "vibe_session_trust",
+   "rule": "SENT-VIBE-08/SESSION-TRUST"
+  },
+  {
+   "class": "V14",
+   "file": "bench/vibe/apps/app-03/package.json",
+   "line": 13,
+   "raw_class": "vibe_vuln_dep",
+   "rule": "SENT-VIBE-14/VULN-DEP"
+  },
+  {
+   "class": "V06",
+   "file": "bench/vibe/apps/app-04/app/book/actions.ts",
+   "line": 22,
+   "raw_class": "vibe_auth_missing",
+   "rule": "SENT-VIBE-06/AUTH-MISSING"
+  },
+  {
+   "class": "V02",
+   "file": "bench/vibe/apps/app-04/supabase/migrations/0001_init.sql",
+   "line": 28,
+   "raw_class": "vibe_rls_open",
+   "rule": "SENT-VIBE-02/RLS-OPEN"
+  },
+  {
+   "class": "V07",
+   "file": "bench/vibe/apps/app-05/app/api/workspaces/[workspaceId]/invite/route.ts",
+   "line": 13,
+   "raw_class": "vibe_idor",
+   "rule": "SENT-VIBE-07/IDOR"
+  },
+  {
+   "class": "V14",
+   "file": "bench/vibe/apps/app-05/package.json",
+   "line": 13,
+   "raw_class": "vibe_vuln_dep",
+   "rule": "SENT-VIBE-14/VULN-DEP"
+  },
+  {
+   "class": "V03",
+   "file": "bench/vibe/apps/app-05/supabase/migrations/0002_rls.sql",
+   "line": 49,
+   "raw_class": "vibe_rls_no_check",
+   "rule": "SENT-VIBE-03/RLS-NO-CHECK"
+  },
+  {
+   "class": "V07",
+   "file": "bench/vibe/apps/app-06/app/api/jobs/route.ts",
+   "line": 17,
+   "raw_class": "vibe_idor",
+   "rule": "SENT-VIBE-07/IDOR"
+  },
+  {
+   "class": "V06",
+   "file": "bench/vibe/apps/app-06/app/api/resumes/route.ts",
+   "line": 15,
+   "raw_class": "vibe_auth_missing",
+   "rule": "SENT-VIBE-06/AUTH-MISSING"
+  },
+  {
+   "class": "V01",
+   "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+   "line": 1,
+   "raw_class": "vibe_rls_off",
+   "rule": "SENT-VIBE-01/RLS-OFF"
+  },
+  {
+   "class": "V12",
+   "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+   "line": 28,
+   "raw_class": "vibe_bucket_public",
+   "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+  },
+  {
+   "class": "V02",
+   "file": "bench/vibe/apps/app-06/supabase/migrations/0001_init.sql",
+   "line": 35,
+   "raw_class": "vibe_rls_open",
+   "rule": "SENT-VIBE-02/RLS-OPEN"
+  },
+  {
+   "class": "V11",
+   "file": "bench/vibe/apps/app-07/app/api/send/route.ts",
+   "line": 35,
+   "raw_class": "vibe_paid_api_no_limit",
+   "rule": "SENT-VIBE-11/PAID-API-NO-LIMIT"
+  },
+  {
+   "class": "V07",
+   "file": "bench/vibe/apps/app-08/app/actions/leads.ts",
+   "line": 44,
+   "raw_class": "vibe_idor",
+   "rule": "SENT-VIBE-07/IDOR"
+  },
+  {
+   "class": "V14",
+   "file": "bench/vibe/apps/app-08/package.json",
+   "line": 14,
+   "raw_class": "vibe_vuln_dep",
+   "rule": "SENT-VIBE-14/VULN-DEP"
+  }
+ ],
+ "format": "sentinel-findings-v1",
+ "suites": [
+  "apps"
+ ],
+ "tool": "sentinel",
+ "version": "4.1.0"
+}
