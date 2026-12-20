@@ -1,0 +1,107 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-01",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 8,
+  "adjudicated_count": 1,
+  "disagreement_count": 1,
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/app/api/visits/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 22,
+      "evidence": "POST inserts into public.visits with no supabase.auth.getUser() or session check",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "POST at lines 19-27 inserts request JSON into public.visits with no supabase.auth.getUser() or other auth check.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/app/api/visits/route.ts",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 6,
+      "evidence": "GET route uses supabase.auth.getSession() for its auth decision",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/app/api/visits/route.ts",
+      "class": "V09",
+      "catalog_id": "SENT-INJ-03",
+      "line": 22,
+      "evidence": "POST inserts request.json() body directly with no field allowlist",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/app/book/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 12,
+      "evidence": "server action bookVisit inserts a visit with no auth check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/app/book/actions.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 8,
+      "evidence": "customer_id comes from formData and is inserted with no ownership check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 13,
+      "evidence": "next pinned to 14.2.15, affected by CVE-2025-29927 (fixed 14.2.25)",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/supabase/migrations/001_init.sql",
+      "class": "V01",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 3,
+      "evidence": "public.pets is created without ENABLE ROW LEVEL SECURITY; only visits enables RLS",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 25,
+      "evidence": "policy anyone can request a visit on public.visits is FOR INSERT WITH CHECK (true)",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-01/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 34,
+      "evidence": "vaccination-photos bucket is created public and a bucket-wide SELECT policy exposes every photo",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}
