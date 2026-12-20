@@ -25,6 +25,6 @@ SENTINEL is a defensive static vulnerability scanner and a Claude Skill. It find
 
 ## Next work
 
-1. Decide whether the v5 to v9 branch line should be merged, cherry picked or closed.
-2. Remove the per file full corpus scan in bench/run_robustness.py (its result is never used).
-3. Decide whether the Netlify page stays, and if so build it from this repo.
+1. M2: add the v10 vibe rule pack to the scanner. Check: fixtures precision and recall >= 0.95, dev apps recall >= 0.80, Gauntlet-vibe retention >= 0.90, tag v10-rules-frozen.
+2. M3: build skill v10 (gate, audit and fix modes, no questions, scanner evidence first, v9 ports). Check: audit mode recall >= 0.90 on dev apps, fix mode fail-then-pass rate 100%, 0 new findings after fixes.
+3. M4: blind holdout and release. Check: 4 new apps made after the tag v10-rules-frozen, finish_check.py exits 0.

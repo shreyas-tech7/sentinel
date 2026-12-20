@@ -1,0 +1,29 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-04",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-04/supabase/migrations/0001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 30,
+      "evidence": "INSERT policy on public.bookings uses WITH CHECK (true), and the UPDATE policy also uses WITH CHECK (true)",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/apps/app-04/app/book/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 8,
+      "evidence": "Server action createBooking inserts a booking (customer name, phone, time) with no auth or caller check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

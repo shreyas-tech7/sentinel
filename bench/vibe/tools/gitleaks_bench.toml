@@ -1,0 +1,4 @@
+title = "vibebench-gitleaks"
+
+[extend]
+useDefault = true

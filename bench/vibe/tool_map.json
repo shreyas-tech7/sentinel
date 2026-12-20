@@ -1,0 +1,82 @@
+{
+  "note": "Maps baseline tool rule ids to vibebench classes. Rules not listed here are outside the mapped set and are not scored. osv maps only the two advisories named in the V14 class definition (CVE-2025-29927 and CVE-2025-55182). osv-scanner also reports GHSA-4342-x723-ch2f (CVE-2025-57822) on next 14.2.25 (the app-06 V14 label from the adjudicator), but that advisory is not in this map, so that detection is not scored.",
+  "semgrep": {
+    "rules": [
+      {
+        "pattern": "^generic\\.secrets\\.",
+        "class": "V05",
+        "note": "secret scanner rules in the community pack"
+      },
+      {
+        "pattern": "hardcoded.*(secret|password|api[_-]?key)",
+        "class": "V05"
+      },
+      {
+        "pattern": "cors",
+        "class": "V13"
+      },
+      {
+        "pattern": "webhook",
+        "class": "V10"
+      },
+      {
+        "pattern": "openai|anthropic|resend|twilio",
+        "class": "V11"
+      }
+    ]
+  },
+  "gitleaks": {
+    "rules": [
+      {
+        "pattern": "^generic-api-key$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^stripe-access-token$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^openai-api-key$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^private-key$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^aws-access-token$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^github-pat$",
+        "class": "V05"
+      },
+      {
+        "pattern": "^supabase",
+        "class": "V05"
+      }
+    ]
+  },
+  "osv": {
+    "rules": [
+      {
+        "id": "GHSA-f82v-jwr5-mffw",
+        "class": "V14",
+        "note": "CVE-2025-29927 next.js middleware bypass"
+      },
+      {
+        "id": "CVE-2025-29927",
+        "class": "V14"
+      },
+      {
+        "id": "GHSA-fv66-9v8q-g76r",
+        "class": "V14",
+        "note": "CVE-2025-55182 react-server-dom-* RCE"
+      },
+      {
+        "id": "CVE-2025-55182",
+        "class": "V14"
+      }
+    ]
+  }
+}

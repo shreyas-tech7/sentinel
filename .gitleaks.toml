@@ -19,6 +19,7 @@ title = "sentinel-gitleaks-allowlist"
 description = "Deliberate fixture credentials in labeled practice samples and tests"
 paths = [
   '''(^|/)bench/corpus/''',
+  '''(^|/)bench/vibe/''',
   '''(^|/)tests/''',
   '''(^|/)results/''',
   '''(^|/)bench/gauntlet/''',

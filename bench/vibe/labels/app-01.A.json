@@ -1,0 +1,29 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-01",
+  "labeler": "A",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:A",
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-01/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 37,
+      "evidence": "storage.buckets insert sets the user-uploaded food-photos bucket to public = true, and line 41 adds a SELECT policy on storage.objects for anyone",
+      "decided": true,
+      "certified_by": "labeler:A"
+    },
+    {
+      "file": "bench/vibe/apps/app-01/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 13,
+      "evidence": "next pinned to 14.2.15, which is below the 14.2.25 fix for CVE-2025-29927",
+      "decided": true,
+      "certified_by": "labeler:A"
+    }
+  ]
+}

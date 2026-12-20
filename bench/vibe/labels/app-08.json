@@ -1,0 +1,37 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-08",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 1,
+  "adjudicated_count": 1,
+  "disagreement_count": 1,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-08/app/actions/leads.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 44,
+      "evidence": "addNote takes lead_id from formData and inserts a note without checking the lead belongs to user.id",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "addNote takes lead_id from formData and inserts a note with user_id = caller; RLS policy 'owners manage notes' (0001_init.sql line 31) only checks auth.uid() = user_id, so a signed-in user can attach a note to another user's lead.",
+      "claim_labeler": "A"
+    },
+    {
+      "file": "bench/vibe/apps/app-08/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 14,
+      "evidence": "next 14.2.15 is affected by CVE-2025-29927; fixed in 14.2.25",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "benchmark": "vibebench",
+  "version": 1,
+  "classes": [
+    {"id": "V01", "name": "RLS-OFF", "flaw": "a public-schema table with no ENABLE ROW LEVEL SECURITY", "catalog_id": "SENT-AUTHZ-07"},
+    {"id": "V02", "name": "RLS-OPEN", "flaw": "a policy with USING (true) or WITH CHECK (true) for a write, or write access for anon", "catalog_id": "SENT-AUTHZ-07"},
+    {"id": "V03", "name": "RLS-NO-CHECK", "flaw": "an INSERT or UPDATE policy with no WITH CHECK", "catalog_id": "SENT-AUTHZ-07"},
+    {"id": "V04", "name": "RLS-METADATA", "flaw": "a policy or server check that trusts user_metadata for roles", "catalog_id": "SENT-AUTHZ-05"},
+    {"id": "V05", "name": "SECRET-CLIENT", "flaw": "a server secret in a NEXT_PUBLIC_, VITE_ or EXPO_PUBLIC_ var, or the service role key in a 'use client' file", "catalog_id": "SENT-SECRET-01"},
+    {"id": "V06", "name": "AUTH-MISSING", "flaw": "a route handler, server action or edge function that reads or writes user data with no auth check", "catalog_id": "SENT-AUTHZ-04"},
+    {"id": "V07", "name": "IDOR", "flaw": "the owner id comes from the body, params or search params, and the query has no server-side ownership check", "catalog_id": "SENT-AUTHZ-01"},
+    {"id": "V08", "name": "SESSION-TRUST", "flaw": "supabase.auth.getSession() used for an auth decision on the server", "catalog_id": "SENT-AUTHZ-05"},
+    {"id": "V09", "name": "MASS-ASSIGN", "flaw": "the request body spread into insert or update with no schema or field allowlist", "catalog_id": "SENT-INJ-03"},
+    {"id": "V10", "name": "WEBHOOK-UNSIGNED", "flaw": "a Stripe or GitHub webhook route with no signature check", "catalog_id": "SENT-SECRET-04"},
+    {"id": "V11", "name": "PAID-API-NO-LIMIT", "flaw": "a route that calls OpenAI, Anthropic, Resend or Twilio with no rate limit", "catalog_id": "SENT-LLM-04"},
+    {"id": "V12", "name": "BUCKET-PUBLIC", "flaw": "a storage bucket with public true for user files, or a broad SELECT policy on storage.objects", "catalog_id": "SENT-SECRET-03"},
+    {"id": "V13", "name": "CORS-OPEN", "flaw": "Access-Control-Allow-Origin * with credentials on a private route", "catalog_id": "SENT-SECRET-02"},
+    {"id": "V14", "name": "VULN-DEP", "flaw": "package.json pins next or react-server-dom-* to a version with a known advisory (for example CVE-2025-29927 or CVE-2025-55182). A clean fixture pins a patched version. Check the patched version on osv.dev", "catalog_id": "SENT-SUPPLY-01"}
+  ]
+}

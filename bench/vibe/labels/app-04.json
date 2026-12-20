@@ -1,0 +1,34 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-04",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement",
+  "agreed_count": 2,
+  "adjudicated_count": 0,
+  "disagreement_count": 0,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-04/app/book/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 22,
+      "evidence": "createBooking server action inserts into public.bookings with no supabase.auth.getUser() auth check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/apps/app-04/supabase/migrations/0001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 30,
+      "evidence": "INSERT policy on public.bookings uses WITH CHECK (true), so any caller can insert a booking for anyone (the UPDATE policy also has WITH CHECK (true))",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}

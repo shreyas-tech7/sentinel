@@ -1,0 +1,20 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-07",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-07/app/api/send/route.ts",
+      "class": "V11",
+      "catalog_id": "SENT-LLM-04",
+      "line": 35,
+      "evidence": "Authenticated POST calls resend.emails.send on every request with no rate or quota limit",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

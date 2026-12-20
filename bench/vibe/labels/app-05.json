@@ -1,0 +1,47 @@
+{
+  "benchmark": "vibebench",
+  "kind": "app",
+  "app": "app-05",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 2,
+  "adjudicated_count": 1,
+  "disagreement_count": 1,
+  "labels": [
+    {
+      "file": "bench/vibe/apps/app-05/app/api/workspaces/[workspaceId]/invite/route.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 12,
+      "evidence": "workspaceId comes from the route params and the invite insert has no server-side check that the caller owns or administers that workspace (RLS only checks invited_by = auth.uid())",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "POST checks only that a user is signed in; it inserts an invite for workspace_id = params.workspaceId with invited_by = user.id, and RLS policy 'owners manage invites' (0002_rls.sql line 54) only checks invited_by = auth.uid(), so any signed-in user can invite into any workspace.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/apps/app-05/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 13,
+      "evidence": "next pinned to 15.1.6, affected by CVE-2025-29927 (fixed in 15.2.3)",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/apps/app-05/supabase/migrations/0002_rls.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 49,
+      "evidence": "UPDATE policy \"members update tasks\" has USING only and no WITH CHECK clause",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}

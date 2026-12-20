@@ -1,0 +1,12 @@
+{
+  "note": "Maps the 7 SENTINEL 4.1.0 scanner classes (vuln_class) to vibebench classes. SENTINEL 4.1.0 has a rule for hardcoded secrets only among the 14 vibebench classes; the rest have no SENTINEL 4.1.0 rule and score recall 0. M2 adds the vibe rule pack.",
+  "sentinel_to_vibe": {
+    "sql_injection": [],
+    "xss": [],
+    "command_injection": [],
+    "path_traversal": [],
+    "insecure_deserialization": [],
+    "hardcoded_secrets": ["V05"],
+    "ssrf": []
+  }
+}
