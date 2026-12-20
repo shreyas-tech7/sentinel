@@ -1,1 +1,1 @@
-probe
+"""Shared rule plumbing."""
