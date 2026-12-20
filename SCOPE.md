@@ -1,30 +1,63 @@
 # SCOPE
 
-What SENTINEL (the skill and the scanner) may do, what it must never do, and which steps need a human yes.
+What SENTINEL is, what it covers and what it does not. Read this with
+[skill/SKILL.md](skill/SKILL.md) (version 10.0.0) and [GOAL.md](GOAL.md).
 
-## May do
+## What this repo is
 
-- Read source files the user owns, or the pinned practice targets, and report findings with fixes.
-- Write a JSON or table report to a path the user gives.
-- Generate code variants from the labeled corpus into a temporary folder, score them, then delete them.
+SENTINEL is a defensive security review skill (`skill/`) plus a small reference scanner
+(`sentinel/`, frozen at tag `v10-rules-frozen`) and the harnesses that measure the skill on
+vibebench: `bench/run_vibebench.py` and `scripts/skill_modes.py`.
 
-## Must never do
+The skill has three modes (see `skill/SKILL.md`):
 
-- Scan, probe or send requests to a system the user does not own or is not authorized to test.
-- Run, serve or deploy a practice target. Targets are read as files only.
-- Edit the user's code on its own. It proposes fixes. The user applies them.
-- Print a real secret it finds. Report the location and the rule, and mask the value.
-- Weaponize a finding (build a working exploit for a third party system).
+- **gate** — runs before code is written, committed, merged or handed over. Returns `pass` or
+  `block` and the blocking Critical/High findings.
+- **audit** — runs for a security review request. Returns the classified findings.
+- **fix** — runs when the user asks to fix findings. Fixes every Critical and High finding,
+  with one fail-then-pass proof test per fix, and must introduce no new finding.
 
-## Needs a human yes
+## What the skill covers
 
-| Step | Why |
-|---|---|
-| Scanning a repo the user did not name | Scope must come from the owner |
-| Applying a proposed fix | Code changes are the owner's call |
-| Fetching practice targets (`bench/fetch_targets.sh`) | It clones third party repos onto the machine |
-| Publishing benchmark numbers | Every claim must be reproduced from results/ first |
+- The 14 vibe classes in `bench/vibe/classes.json` (V01..V14), each mapped to a catalog
+  entry in `skill/references/vulnerability-catalog.md` and a remediation in
+  `skill/references/remediation-patterns.md`: RLS off, RLS open, RLS missing WITH CHECK,
+  RLS trusting user metadata, server secret in a public env var, missing auth, IDOR,
+  session trust, mass assignment, unsigned webhooks, paid API with no limit, public storage
+  bucket, open CORS with credentials, vulnerable Next.js / react-server-dom pins.
+- One small proof test per class in `skill/proof-tests.md`: input, rule id, expected finding.
+- The six-phase manual audit (inventory, trust boundaries, STRIDE, adversarial scan,
+  regression audit, remediation) for any language, framework or artifact type, backed by
+  the playbooks, catalog, remediation patterns and tooling references under `skill/references/`.
+- Findings export contract: `schema/finding.schema.json` and `docs/FINDINGS_SCHEMA.md`.
+- The repo's own quality gates: link/anchor check, schema smoke check, skill package check,
+  encoding check, standards currency manifest, harness guards.
 
-## Proof
+## What the skill does not cover
 
-evals/cases.jsonl lists corpus files and the exact classes SENTINEL must report. tests/test_evals.py checks every case.
+- Runtime testing, exploitation, fuzzing or live dynamic analysis of a running app.
+- Reviewing code the user is not authorized to test or change.
+- The Java Spring playbook, OWASP Benchmark scoring and archived v6..v9 corpora (skipped in
+  docs/v9-port-plan.md).
+- Fix mode for Critical/High classes without a deterministic fixer in
+  `scripts/skill_modes.py`; those are returned under `unfixed` rather than silently skipped.
+- A guarantee that an app is safe. Gate `pass` means no Critical or High finding from the
+  covered classes; residual risk is always reported.
+
+## Tools and environment
+
+- **Free tools only.** Sentinel is in this repo; the baseline tools used for comparison
+  (`semgrep`, `gitleaks`, `osv-scanner`) are free and open source. Skill scanner checks use
+  the free open-source tools SkillSpector and cisco-ai-skill-scanner. No paid service is
+  called by any mode.
+- **Offline standard library only.** `sentinel/`, `scripts/skill_modes.py`, the eval tests,
+  the benchmark scorers and the quality checks run on the Python standard library alone and
+  make no network calls. The refresh scripts that read osv.dev are the only network-using
+  helpers and are not part of gate, audit or fix. `scripts/skill_modes.py` runs the scanner
+  offline with its bundled advisory snapshot.
+
+## Scope of a run
+
+- `gate`/`audit` read the target and never edit it; `fix` edits only when `--write` is passed.
+- Never ask the user questions during a run: pick the safest default, state it under
+  ASSUMPTIONS, and continue.
