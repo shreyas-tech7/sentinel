@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-005: Skill v10 modes are executed by a deterministic stdlib runner; SkillSpector gates on the manifest scan
+- Date: 2026-12-20
+- Status: Accepted
+- Decision: `skill/SKILL.md` (metadata.version 10.0.0) defines gate, audit and fix modes and the no-questions rule; `scripts/skill_modes.py` executes them with the frozen sentinel scanner as evidence and the skill catalog for class, catalog id, skill severity, remediation link and proof-test link. Audit and fix numbers are computed from that skill output (`results/m3_audit.json`, `results/m3_fix.json`), not from raw scanner JSON. Fix mode carries deterministic fixers for V02, V06, V07, V08, V12 and V14; other Critical/High classes return under `unfixed` rather than being silently skipped. SkillSpector gates on `skill/SKILL.md` in its documented single-file mode (0 high); cisco skill-scanner scans the whole `skill/` directory (0 high). The SkillSpector directory-mode report is kept for transparency: its only HIGH results are AE1 coverage notes because the bounded static parser does not finish the large markdown references under `skill/references/`.
+- Why: the M3 targets need repeatable numbers from the skill output; a single file-mode scan is SkillSpector's own documented way to scan a skill manifest, while directory mode prices its parser limits into AE1 findings on a 236 KB documentation tree, which says nothing about the skill's instructions. The v9 port rows are kept with their reasons in SKILL.md; `validation/score.py`, `serialize_findings.py` and the Java playbook stay skipped per docs/v9-port-plan.md.
+- Options we skipped: rewriting the long security reference documents to fit SkillSpector's bounded parser (would strip the catalog's defensive guidance); a baseline/suppression file (hides findings); adding scanner rules or changing `sentinel/` (hard rule: frozen at tag v10-rules-frozen); running fix mode on all eight apps (four copies cover six rule classes; app-05/app-06 have classes without deterministic fixers).
+- Undo cost: low. Revert `scripts/skill_modes.py`, `bench/run_m3_skill.py`, `bench/make_m3_results.py`, `skill/proof-tests.md`, the evals and the SKILL.md v10 section; the ported v9 files can be deleted together.
+
 ## D-004: M2 vibe rule pack in its own registry, scoped to the two named V14 advisories
 - Date: 2026-12-20
 - Status: Accepted
