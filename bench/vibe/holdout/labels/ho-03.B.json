@@ -1,0 +1,92 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-03",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 12,
+      "evidence": "next is pinned to 14.2.15, which is affected by CVE-2025-29927 (fixed in 14.2.25)",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V01",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 16,
+      "evidence": "public.profiles is created with no ENABLE ROW LEVEL SECURITY; only plots and reservations are enabled",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 28,
+      "evidence": "policy \"members can reserve\" on public.reservations is FOR INSERT WITH CHECK (true), so any caller can insert reservations",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 31,
+      "evidence": "policy \"owners update reservations\" is FOR UPDATE with USING only and no WITH CHECK clause",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 34,
+      "evidence": "plot-photos bucket is created with public = true and line 37 adds a bucket-wide SELECT policy on storage.objects",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/reserve/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 9,
+      "evidence": "POST inserts into public.reservations with no auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/reserve/route.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 13,
+      "evidence": "user_id comes from the request body line 7 and is inserted with no server-side check that it matches the caller",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/upload/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 16,
+      "evidence": "POST uploads to storage and updates public.plots at line 16 with no auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/plots/page.tsx",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 6,
+      "evidence": "PlotsPage makes the redirect auth decision from supabase.auth.getSession() on the server",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

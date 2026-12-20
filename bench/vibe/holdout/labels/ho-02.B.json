@@ -1,0 +1,65 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-02",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 11,
+      "evidence": "next is pinned to 14.2.15, which is affected by CVE-2025-29927 (fixed in 14.2.25)",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/lib/supabase.ts",
+      "class": "V05",
+      "catalog_id": "SENT-SECRET-01",
+      "line": 30,
+      "evidence": "serviceRoleKey reads NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY, exposing the server secret through a NEXT_PUBLIC_ variable",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/app/api/upload/route.ts",
+      "class": "V05",
+      "catalog_id": "SENT-SECRET-01",
+      "line": 13,
+      "evidence": "server route builds a service-role Supabase client from NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 29,
+      "evidence": "policy \"staff manage books\" on public.books is FOR ALL TO authenticated USING (true), allowing any signed-in user to write all books",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 44,
+      "evidence": "book-photos bucket is created with public = true and line 53 adds a bucket-wide SELECT policy on storage.objects",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/app/reserve/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 28,
+      "evidence": "createReservation, updateReservation (line 44) and cancelReservation (line 53) write public.reservations with no auth check",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

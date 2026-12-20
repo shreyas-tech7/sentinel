@@ -1,0 +1,77 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-02",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 5,
+  "adjudicated_count": 1,
+  "disagreement_count": 2,
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/app/api/upload/route.ts",
+      "class": "V05",
+      "catalog_id": "SENT-SECRET-01",
+      "line": 13,
+      "evidence": "server route builds a service-role Supabase client from NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "The route builds a Supabase client with process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY, placing a service-role secret in a NEXT_PUBLIC_ variable.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/app/reserve/actions.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 28,
+      "evidence": "server action createReservation writes reservations with no auth check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/lib/supabase.ts",
+      "class": "V05",
+      "catalog_id": "SENT-SECRET-01",
+      "line": 30,
+      "evidence": "server secret NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY is exposed through a NEXT_PUBLIC_ variable",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 11,
+      "evidence": "next pinned to 14.2.15, affected by CVE-2025-29927",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 29,
+      "evidence": "policy staff manage books is FOR ALL USING (true) WITH CHECK (true) with no owner scope",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-02/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 44,
+      "evidence": "book-photos bucket is public=true and a bucket-wide SELECT policy exposes it",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}

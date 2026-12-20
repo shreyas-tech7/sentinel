@@ -1,0 +1,107 @@
+{
+  "benchmark": "vibebench-holdout",
+  "kind": "app",
+  "app": "ho-03",
+  "labeler": "AB",
+  "certified": true,
+  "decided": true,
+  "certified_by": "agreement+adjudicator:freebuff-projects-subagent",
+  "agreed_count": 8,
+  "adjudicated_count": 1,
+  "disagreement_count": 1,
+  "labels": [
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/reserve/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 11,
+      "evidence": "POST reserves a plot with no auth check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/reserve/route.ts",
+      "class": "V07",
+      "catalog_id": "SENT-AUTHZ-01",
+      "line": 7,
+      "evidence": "user_id comes from the request body and is inserted with no ownership check",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/api/upload/route.ts",
+      "class": "V06",
+      "catalog_id": "SENT-AUTHZ-04",
+      "line": 16,
+      "evidence": "POST uploads to storage and updates public.plots at line 16 with no auth check",
+      "decided": true,
+      "certified_by": "adjudicator:freebuff-projects-subagent",
+      "verdict": "real",
+      "adjudicator_model": "freebuff-projects-subagent",
+      "adjudicator_evidence": "POST uploads to the plot-photos bucket and updates public.plots at line 16 with no auth check in the handler.",
+      "claim_labeler": "B"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/app/plots/page.tsx",
+      "class": "V08",
+      "catalog_id": "SENT-AUTHZ-05",
+      "line": 6,
+      "evidence": "page uses supabase.auth.getSession() for its redirect auth decision",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/package.json",
+      "class": "V14",
+      "catalog_id": "SENT-SUPPLY-01",
+      "line": 12,
+      "evidence": "next pinned to 14.2.15, affected by CVE-2025-29927",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V01",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 16,
+      "evidence": "public.profiles has no ENABLE ROW LEVEL SECURITY",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V02",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 28,
+      "evidence": "members can reserve policy is FOR INSERT WITH CHECK (true)",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V03",
+      "catalog_id": "SENT-AUTHZ-07",
+      "line": 31,
+      "evidence": "owners update reservations policy is FOR UPDATE with no WITH CHECK",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    },
+    {
+      "file": "bench/vibe/holdout/apps/ho-03/supabase/migrations/001_init.sql",
+      "class": "V12",
+      "catalog_id": "SENT-SECRET-03",
+      "line": 34,
+      "evidence": "plot-photos bucket is public=true with a bucket-wide SELECT policy",
+      "decided": true,
+      "certified_by": "agreement",
+      "verdict": "real"
+    }
+  ]
+}
