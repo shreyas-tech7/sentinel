@@ -62,6 +62,8 @@ COMMENT_PREFIXES = {
     "java": ("//", "/*", "*"),
     "go": ("//", "/*", "*"),
     "py": ("#",),
+    "sql": ("--", "/*", "*"),
+    "json": (),
 }
 
 
@@ -80,6 +82,8 @@ def scan_path(root: Path, include: tuple[str, ...] = ()) -> tuple[list[Finding],
     skipped: list[dict] = []
     started = time.time()
 
+    pending = []
+    project_rls: dict[str, set[str]] = {}
     for path in iter_code_files(root, include):
         rel = path.relative_to(root).as_posix() if root.is_dir() else path.name
         try:
@@ -98,13 +102,22 @@ def scan_path(root: Path, include: tuple[str, ...] = ()) -> tuple[list[Finding],
         except UnicodeDecodeError:
             text = raw.decode("utf-8", errors="replace")
             skipped.append({"file": rel, "reason": "decoded with replacement (not valid UTF-8)"})
-
         lang = LANG_BY_EXT[path.suffix.lower()]
+        pending.append((rel, lang, text))
+        if lang == "sql":
+            from .vibe.sql_policy import enabled_rls_tables, rls_scope
+            project_rls.setdefault(rls_scope(rel), set()).update(enabled_rls_tables(text))
+
+    for rel, lang, text in pending:
         lines = text.splitlines()
         files_scanned += 1
         lines_scanned += len(lines)
-        ctx = build_context(rel, lang, text)
+        from .vibe.sql_policy import rls_scope
+        ctx = build_context(rel, lang, text, rls_enabled=project_rls.get(rls_scope(rel), set()))
         for rule in rules_for_language(lang):
+            if rule.file_check is not None:
+                findings.extend(rule.file_check(ctx))
+                continue
             for i, line in enumerate(ctx.lines):
                 if _line_is_comment(line, lang):
                     continue
