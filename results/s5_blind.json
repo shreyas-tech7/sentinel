@@ -1,0 +1,909 @@
+{
+ "after": {
+  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json",
+  "raw_scan": "results/s5_after_raw.json",
+  "score": {
+   "false_positives": [],
+   "labels": 26,
+   "misses": [],
+   "overall": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 26
+   },
+   "per_app": {
+    "s5-dj-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-dj-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-go-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-ne-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-ne-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-nx-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 10
+    },
+    "s5-nx-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 10
+    },
+    "s5-php-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    }
+   },
+   "per_class": {
+    "V01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V05": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V06": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V07": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V08": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V09": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V10": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "command_injection": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "hardcoded_secrets": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "insecure_deserialization": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "path_traversal": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "sql_injection": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    },
+    "ssrf": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "xss": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    }
+   },
+   "per_stack": {
+    "go-nethttp": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "nextjs-supabase": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 20
+    },
+    "node-express": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "php-laravel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "python-django": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    }
+   },
+   "predictions": 26
+  }
+ },
+ "baseline": {
+  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
+  "raw_scan": "results/s5_baseline_raw.json",
+  "score": {
+   "false_positives": [],
+   "labels": 26,
+   "misses": [],
+   "overall": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 26
+   },
+   "per_app": {
+    "s5-dj-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-dj-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-go-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-ne-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-ne-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-nx-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 10
+    },
+    "s5-nx-02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 10
+    },
+    "s5-php-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    }
+   },
+   "per_class": {
+    "V01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V05": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V06": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V07": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V08": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V09": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V10": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "command_injection": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "hardcoded_secrets": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "insecure_deserialization": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "path_traversal": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "sql_injection": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    },
+    "ssrf": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "xss": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    }
+   },
+   "per_stack": {
+    "go-nethttp": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "nextjs-supabase": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 20
+    },
+    "node-express": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "php-laravel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "python-django": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    }
+   },
+   "predictions": 26
+  }
+ },
+ "benchmarks_block": "<!-- S5-BLIND-START -->\n**After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**\n\n- Blind holdout: 8 new apps, 5 stacks (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp), 26 labels. New stacks: node-express, python-django.\n- Labels SHA256: `de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.\n- SENTINEL after: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).\n- SENTINEL baseline: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.\n- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 3 TP, 1 FP, 23 FN; precision 0.7500, recall 0.1154. SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple (target >= 3x).\n- Per tool recall: semgrep 0.1154, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.\n- Gate on the blind holdout apps: 0.256 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).\n- Clean look-alike files: 8 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.\n\n| App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |\n|---|---|---|---|---|---|---|---|---|\n| s5-ne-01 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-ne-02 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-01 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-02 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-01 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-02 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-php-01 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-go-01 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n<!-- S5-BLIND-END -->",
+ "blind": {
+  "baseline_raw_stats": {
+   "duration_seconds": 0.027,
+   "files_scanned": 32,
+   "findings": 26,
+   "lines_scanned": 394,
+   "scanner_version": "4.1.0",
+   "skipped": []
+  },
+  "baseline_scan_command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
+  "baseline_scan_finished_utc": "2026-12-21T06:31:22Z",
+  "baseline_scan_started_utc": "2026-12-21T06:31:21Z",
+  "labels_created_after_baseline_scan": true,
+  "labels_opened_before_scan": false,
+  "labels_path": "bench/s5_blind/labels/labels.json",
+  "labels_present_before_scan": false,
+  "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
+  "statement": "Labels file did not exist when the baseline blind scan ran. I did not open labels before the scan finished."
+ },
+ "clean_lookalike_hits": [],
+ "comparison": {
+  "recall_ratio": 8.6655,
+  "sentinel_at_least_3x_tools": true,
+  "sentinel_recall": 1.0,
+  "tools_combined_recall": 0.1154
+ },
+ "frozen_rules": {
+  "changed_after_tag": [],
+  "detection_files": 19,
+  "matches_manifest": true,
+  "passed": true,
+  "tag": "v11-rules-frozen",
+  "tag_commit": "9fbb503f188aa4f0859d29f84a22cfc2695612dc",
+  "tag_found": true
+ },
+ "gate": {
+  "command": "python -m sentinel gate bench/s5_blind/apps",
+  "exit": 1,
+  "seconds": 0.256,
+  "under_10_seconds": true,
+  "verdict": "block"
+ },
+ "generated": "2026-12-21T06:39:26Z",
+ "meta": {
+  "app_ids": [
+   "s5-ne-01",
+   "s5-ne-02",
+   "s5-dj-01",
+   "s5-dj-02",
+   "s5-nx-01",
+   "s5-nx-02",
+   "s5-php-01",
+   "s5-go-01"
+  ],
+  "app_stacks": {
+   "s5-dj-01": "python-django",
+   "s5-dj-02": "python-django",
+   "s5-go-01": "go-nethttp",
+   "s5-ne-01": "node-express",
+   "s5-ne-02": "node-express",
+   "s5-nx-01": "nextjs-supabase",
+   "s5-nx-02": "nextjs-supabase",
+   "s5-php-01": "php-laravel"
+  },
+  "apps": 8,
+  "clean_lookalikes": 8,
+  "labels": 26,
+  "new_stacks": [
+   "node-express",
+   "python-django"
+  ],
+  "stack_ids": [
+   "node-express",
+   "python-django",
+   "nextjs-supabase",
+   "php-laravel",
+   "go-nethttp"
+  ],
+  "stacks": 5
+ },
+ "milestone": "S5",
+ "readme_values": {
+  "S5 SENTINEL recall / combined tools recall": "1.0000 / 0.1154 (8.67x) (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout TP/FP/FN": "26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json)",
+  "S5 blind holdout apps": "8 (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout baseline TP/FP/FN": "26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json)",
+  "S5 blind holdout gate seconds": "0.256 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)",
+  "S5 blind holdout label sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117 (command: sha256sum bench/s5_blind/labels/labels.json)",
+  "S5 blind holdout labels": "26 (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout new stacks": "node-express, python-django (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout precision / recall / F1": "1.00 / 1.00 / 1.00 (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout stacks": "5 (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp) (command: python scripts/run_s5_checks.py)",
+  "S5 combined free tools recall": "0.1154 (command: python scripts/run_s5_checks.py)"
+ },
+ "s2": {
+  "comparison": {
+   "recall_ratio": 3.7272,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.2683
+  },
+  "overall": {
+   "f1": 0.988,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9762,
+   "recall": 1.0,
+   "tp": 41
+  }
+ },
+ "s4": {
+  "fix_coverage": {
+   "classes": 21
+  },
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 8,
+   "critical_high_before": 39,
+   "critical_high_fixed": 39,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 39,
+   "proof_tests_total": 39
+  },
+  "gate_command": "python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>",
+  "gate_seconds": 0.357
+ },
+ "targets": {
+  "baseline_and_after_scores_recorded": {
+   "passed": true,
+   "value": [
+    {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 26
+    },
+    {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 26
+    }
+   ]
+  },
+  "blind_holdout_8_apps": {
+   "passed": true,
+   "value": 8
+  },
+  "blind_holdout_gate_under_10_seconds": {
+   "passed": true,
+   "value": 0.256
+  },
+  "blind_holdout_label_sha256_recorded": {
+   "passed": true,
+   "value": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117"
+  },
+  "blind_holdout_new_stacks_min_2": {
+   "passed": true,
+   "value": [
+    "node-express",
+    "python-django"
+   ]
+  },
+  "blind_holdout_precision_min_0.95": {
+   "passed": true,
+   "value": 1.0
+  },
+  "blind_holdout_recall_min_0.90": {
+   "passed": true,
+   "value": 1.0
+  },
+  "blind_holdout_sentinel_3x_combined_tools": {
+   "passed": true,
+   "value": 8.6655
+  },
+  "blind_holdout_stacks_min_5": {
+   "passed": true,
+   "value": 5
+  },
+  "clean_lookalikes_zero_findings": {
+   "passed": true,
+   "value": 0
+  },
+  "frozen_rules_no_detection_change_after_tag": {
+   "passed": true,
+   "value": []
+  }
+ },
+ "tools": {
+  "combined": {
+   "overall": {
+    "f1": 0.2,
+    "fn": 23,
+    "fp": 1,
+    "precision": 0.75,
+    "recall": 0.1154,
+    "tp": 3
+   },
+   "predictions": 4
+  },
+  "command": "python scripts/run_s5_checks.py",
+  "comparison": {
+   "recall_ratio": 8.6655,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.1154
+  },
+  "generated": "2026-12-21T06:38:46Z",
+  "milestone": "S5",
+  "tools": {
+   "gitleaks": {
+    "overall": {
+     "f1": 0.0,
+     "fn": 26,
+     "fp": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "predictions": 0
+   },
+   "osv": {
+    "overall": {
+     "f1": 0.0,
+     "fn": 26,
+     "fp": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "predictions": 0
+   },
+   "semgrep": {
+    "overall": {
+     "f1": 0.2,
+     "fn": 23,
+     "fp": 1,
+     "precision": 0.75,
+     "recall": 0.1154,
+     "tp": 3
+    },
+    "predictions": 8
+   },
+   "trufflehog": {
+    "overall": {
+     "f1": 0.0,
+     "fn": 26,
+     "fp": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "predictions": 0
+   }
+  }
+ },
+ "unit_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 227
+ },
+ "validation_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 18
+ }
+}

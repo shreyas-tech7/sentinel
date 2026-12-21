@@ -1,0 +1,11 @@
+{
+  "name": "studioqueue",
+  "private": true,
+  "dependencies": {
+    "next": "15.5.7",
+    "react": "19.2.0",
+    "@supabase/ssr": "0.7.0",
+    "@supabase/supabase-js": "2.90.1",
+    "stripe": "18.5.0"
+  }
+}

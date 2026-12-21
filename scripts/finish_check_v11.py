@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SENTINEL v11 finish check, S2 + S3 + S4 scope.
+"""SENTINEL v11 finish check, S2 + S3 + S4 + S5 scope.
 
 S2 scope:
   1. holdout recall >= 0.90 and precision >= 0.95 (results/vibebench_holdout.json)
@@ -36,7 +36,24 @@ S4 scope:
   18. README and BENCHMARKS S4 values equal results/s4_checks.json and match the
       command that made each number
 
-Not in S2/S3/S4 scope (reported as SKIP, not failures):
+S5 scope:
+  19. new blind holdout has 8 apps, at least 5 stacks and at least 2 stacks not in
+      the current bench; labels live in bench/s5_blind/labels and labels are
+      written after the baseline blind scan finishes
+  20. label SHA256 is recorded in results/s5_blind.json and matches the labels
+      file and the baseline/after result JSON
+  21. baseline scan ran before the labels existed; baseline and after JSON exist
+      with the command that made each; recall >= 0.90 and precision >= 0.95
+  22. clean look-alike files have zero findings; per-app and per-stack scores
+      exist and sum to the overall score
+  23. combined free tools (semgrep + gitleaks + osv-scanner + trufflehog) run on
+      the same blind holdout; SENTINEL recall is at least 3x their combined recall
+  24. live gate on the blind holdout apps takes under 10 seconds
+  25. frozen-rules check: 0 detection files changed after v11-rules-frozen
+  26. README, BENCHMARKS and docs/RELEASE-v11.md values equal the S5 JSON and
+      names the command for each number
+
+Not in S2/S3/S4/S5 scope (reported as SKIP, not failures):
   - cross-family judge dispatch (.github/workflows/judge.yml in TITAN-Runner;
     needs a provider key the owner has not added)
   - V1 / Track T and later milestone checks
@@ -58,6 +75,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 STACKS = ROOT / "bench" / "stacks"
 TOOLS = ("semgrep", "gitleaks", "osv", "trufflehog")
+OLD_STACKS = ("nextjs-supabase", "python-flask", "php-laravel", "java-spring", "go-nethttp")
 FROZEN_TAG = "v11-rules-frozen"
 DETECTION_PATHS = (
     "sentinel/rules", "sentinel/taint.py", "sentinel/vibe",
@@ -192,6 +210,62 @@ def check_readme_s4(s4_checks: dict) -> tuple[bool, str]:
     return not bad, ("; ".join(bad) if bad else f"{len(expected)} README S4 values and BENCHMARKS S4 block match JSON")
 
 
+def check_readme_s5(s5: dict) -> tuple[bool, str]:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    lines: dict[str, str] = {}
+    for line in readme.splitlines():
+        m = re.match(r"^- ([^:]+): (.*)$", line)
+        if m:
+            lines.setdefault(m.group(1), m.group(2))
+    expected = s5.get("readme_values", {})
+    bad = []
+    for key, want in expected.items():
+        got = lines.get(key)
+        if got != want:
+            bad.append(f"{key!r} README={got!r} JSON={want!r}")
+    bench = (ROOT / "BENCHMARKS.md").read_text(encoding="utf-8")
+    if "<!-- S5-BLIND-START -->" not in bench or "<!-- S5-BLIND-END -->" not in bench:
+        bad.append("BENCHMARKS.md missing S5 markers")
+    else:
+        block = bench.split("<!-- S5-BLIND-START -->", 1)[1].split("<!-- S5-BLIND-END -->", 1)[0]
+        sa = s5["after"]["score"]["overall"]
+        cb = s5["tools"]["combined"]["overall"]
+        comp = s5["comparison"]
+        needs = [
+            s5["blind"]["labels_sha256"],
+            s5["blind"]["baseline_scan_command"],
+            s5["after"]["command"],
+            f"{sa['tp']} TP, {sa['fp']} FP, {sa['fn']} FN",
+            f"{cb['recall']:.4f}",
+            f"{comp['recall_ratio']:.4f}x",
+            f"{s5['gate']['seconds']:.3f} s",
+            "0 findings",
+            f"0 detection files changed after `{FROZEN_TAG}`",
+            "python scripts/run_s5_checks.py",
+        ]
+        for needle in needs:
+            if needle not in block:
+                bad.append(f"BENCHMARKS S5 block missing {needle!r}")
+    release_path = ROOT / "docs" / "RELEASE-v11.md"
+    if not release_path.is_file():
+        bad.append("docs/RELEASE-v11.md missing")
+    else:
+        release = release_path.read_text(encoding="utf-8")
+        for heading in ("What v11 adds over v10", "S5 blind holdout", "Fix coverage",
+                        "Gate time", "Known limits", "Upgrade steps"):
+            if "## " + heading not in release:
+                bad.append(f"RELEASE-v11 missing section {heading!r}")
+        for needle in (s5["blind"]["labels_sha256"], s5["blind"]["baseline_scan_command"],
+                       s5["after"]["command"], f"{s5['comparison']['recall_ratio']:.4f}x",
+                       f"{s5['gate']['seconds']:.3f} s", "39/39"):
+            if needle not in release:
+                bad.append(f"RELEASE-v11 missing {needle!r}")
+        for app in s5["meta"]["app_ids"]:
+            if app not in release:
+                bad.append(f"RELEASE-v11 missing app {app}")
+    return not bad, ("; ".join(bad) if bad else f"{len(expected)} README S5 values, BENCHMARKS S5 block and RELEASE-v11 match JSON")
+
+
 def check_frozen_rules(s4_checks: dict) -> tuple[bool, str]:
     manifest = load(RESULTS / "s4_frozen_rules.json")
     files = manifest.get("files", {})
@@ -223,7 +297,10 @@ def main() -> int:
                 RESULTS / "s3_after_headtohead_holdout.json", RESULTS / "s3_after_vibebench.json",
                 RESULTS / "s3_checks.json"]
     s4_paths = [RESULTS / "s4_checks.json", RESULTS / "s4_gate_timing.json", RESULTS / "s4_frozen_rules.json"]
-    missing = [p.name for p in s2_paths + s3_paths + s4_paths if not p.exists()]
+    s5_paths = [RESULTS / "s5_blind.json", RESULTS / "s5_baseline.json", RESULTS / "s5_after.json",
+                RESULTS / "s5_tools.json", RESULTS / "s5_baseline_raw.json", RESULTS / "s5_after_raw.json",
+                RESULTS / "s5_baseline_meta.json", ROOT / "bench" / "s5_blind" / "labels" / "labels.json"]
+    missing = [p.name for p in s2_paths + s3_paths + s4_paths + s5_paths if not p.exists()]
     if missing:
         report("v11 result JSON files exist", False, f"missing: {', '.join(missing)}")
         print("finish_check_v11: FAILED")
@@ -238,6 +315,12 @@ def main() -> int:
     s3_checks = load(RESULTS / "s3_checks.json")
     s4_checks = load(RESULTS / "s4_checks.json")
     s4_timing = load(RESULTS / "s4_gate_timing.json")
+    s5 = load(RESULTS / "s5_blind.json")
+    s5_base = load(RESULTS / "s5_baseline.json")
+    s5_after = load(RESULTS / "s5_after.json")
+    s5_tools_data = load(RESULTS / "s5_tools.json")
+    s5_base_meta = load(RESULTS / "s5_baseline_meta.json")
+    s5_labels = load(ROOT / "bench" / "s5_blind" / "labels" / "labels.json")
 
     # ── S2 scope ────────────────────────────────────────────────────────
     o = vibe["sentinel"]["apps"]["overall"]
@@ -450,6 +533,140 @@ def main() -> int:
            f"unit {s4_checks['unit_tests']['ran']} ok={s4_checks['unit_tests']['ok']}, "
            f"validation {s4_checks['validation_tests']['ran']} ok={s4_checks['validation_tests']['ok']}")
 
+    # ── S5 scope ────────────────────────────────────────────────────────
+    s5m = s5["meta"]
+    new_stacks = list(s5m.get("new_stacks", []))
+    labels_ok = (
+        s5m["apps"] == 8 and len(s5_labels["apps"]) == 8 and len(set(s5_labels["apps"])) == 8
+        and s5m["stacks"] >= 5 and len(s5_labels["stacks"]) >= 5
+        and len(new_stacks) >= 2 and set(new_stacks).isdisjoint(set(OLD_STACKS))
+        and sum(len(v) for v in s5_labels["stacks"].values()) == 8
+        and all((ROOT / "bench" / "s5_blind" / "apps" / app).is_dir() for app in s5_labels["apps"])
+        and len(s5_labels["labels"]) == s5m["labels"]
+        and len(s5_labels.get("clean_lookalikes", [])) >= 8
+    )
+    report("S5 blind holdout has 8 apps, >= 5 stacks and >= 2 stacks not in the current bench", labels_ok,
+           f"apps={s5m['apps']}, stacks={s5m['stacks']} {s5m.get('stack_ids')}, new_stacks={new_stacks}, "
+           f"labels={s5m['labels']}, clean_lookalikes={s5m.get('clean_lookalikes')}")
+
+    s5_label_path = ROOT / "bench" / "s5_blind" / "labels" / "labels.json"
+    s5_label_hash = hashlib.sha256(s5_label_path.read_bytes()).hexdigest()
+    proof_ok = (
+        s5_label_hash == s5["blind"]["labels_sha256"] == s5_base["labels_sha256"] == s5_after["labels_sha256"]
+        and s5_labels.get("created_after_baseline_scan") is True
+        and s5["blind"].get("labels_created_after_baseline_scan") is True
+        and s5_base_meta.get("labels_present_before_scan") is False
+        and s5_base_meta.get("labels_opened_before_scan") is False
+        and s5["blind"].get("labels_present_before_scan") is False
+        and s5["blind"].get("labels_opened_before_scan") is False
+        and s5["blind"].get("baseline_scan_command") == s5_base_meta.get("command") == s5_base["command"]
+        and s5["after"].get("command", "").startswith("python -m sentinel scan bench/s5_blind/apps")
+        and s5_after.get("command") == s5["after"].get("command")
+        and s5_labels.get("baseline_scan_finished_utc") == s5_base_meta.get("finished_utc")
+    )
+    report("S5 label SHA256 recorded and baseline scan ran before labels existed", proof_ok,
+           f"labels_sha256={s5_label_hash}, baseline_command={s5_base_meta.get('command')!r}, "
+           f"labels_present_before_scan={s5_base_meta.get('labels_present_before_scan')}, "
+           f"labels_opened_before_scan={s5_base_meta.get('labels_opened_before_scan')}, "
+           f"after_command={s5['after'].get('command')!r}")
+
+    sa = s5_after["score"]["overall"]
+    sb = s5_base["score"]["overall"]
+    score_ok = (
+        sa["recall"] >= 0.90 and sa["precision"] >= 0.95
+        and sa["tp"] + sa["fn"] == s5m["labels"] and sb["tp"] + sb["fn"] == s5m["labels"]
+        and sum(v["tp"] for v in s5_after["score"]["per_stack"].values()) == sa["tp"]
+        and sum(v["fp"] for v in s5_after["score"]["per_stack"].values()) == sa["fp"]
+        and sum(v["fn"] for v in s5_after["score"]["per_stack"].values()) == sa["fn"]
+    )
+    report("S5 blind holdout recall >= 0.90 and precision >= 0.95", score_ok,
+           f"baseline TP/FP/FN {sb['tp']}/{sb['fp']}/{sb['fn']} P {sb['precision']:.4f} R {sb['recall']:.4f}; "
+           f"after TP/FP/FN {sa['tp']}/{sa['fp']}/{sa['fn']} P {sa['precision']:.4f} R {sa['recall']:.4f} F1 {sa['f1']:.4f}; "
+           f"baseline raw={s5['baseline']['raw_scan']}, after raw={s5['after']['raw_scan']}")
+
+    clean_set = set(s5_labels.get("clean_lookalikes", []))
+    raw_after = load(RESULTS / "s5_after_raw.json")
+    raw_clean_hits = []
+    for f in raw_after.get("findings", []):
+        rel = str(f.get("file", "")).replace("\\", "/")
+        if not rel.startswith("bench/s5_blind/apps/"):
+            rel = "bench/s5_blind/apps/" + rel
+        if rel in clean_set:
+            raw_clean_hits.append(rel)
+    clean_ok = (
+        len(clean_set) >= 8 and not raw_clean_hits and not s5.get("clean_lookalike_hits")
+        and not s5_after["score"].get("false_positives")
+    )
+    report("S5 clean look-alike files have zero findings", clean_ok,
+           f"clean_files={len(clean_set)}, raw_clean_hits={raw_clean_hits}, "
+           f"recorded_hits={s5.get('clean_lookalike_hits')}, after_fp={sa['fp']}")
+
+    tools_data = s5_tools_data.get("tools", {})
+    comb = s5_tools_data["combined"]["overall"]
+    comp5 = s5_tools_data["comparison"]
+    tools_ok = (
+        all(t in tools_data for t in TOOLS)
+        and all(tools_data[t]["overall"]["tp"] + tools_data[t]["overall"]["fn"] == s5m["labels"] for t in TOOLS)
+        and comb["tp"] + comb["fn"] == s5m["labels"]
+    )
+    ratio_ok = (
+        tools_ok and comb["recall"] > 0
+        and sa["recall"] >= 3 * comb["recall"]
+        and bool(comp5.get("sentinel_at_least_3x_tools"))
+        and abs(comp5.get("recall_ratio", 0.0) - round(sa["recall"] / comb["recall"], 4)) < 0.0002
+        and s5.get("comparison") == comp5
+    )
+    report("S5 SENTINEL recall >= 3x combined free tools on the blind holdout", ratio_ok,
+           f"SENTINEL {sa['recall']:.4f} vs combined {comb['recall']:.4f} -> {comp5.get('recall_ratio'):.4f}x; "
+           f"combined TP/FP/FN {comb['tp']}/{comb['fp']}/{comb['fn']}; "
+           f"tools={ {t: tools_data[t]['overall']['recall'] for t in TOOLS if t in tools_data} }")
+
+    started = time.monotonic()
+    proc = subprocess.run(
+        [sys.executable, "-m", "sentinel", "gate", "bench/s5_blind/apps"],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    seconds_s5 = round(time.monotonic() - started, 3)
+    verdict_s5 = "pass" if proc.returncode == 0 else ("block" if proc.returncode == 1 else "error")
+    gate5 = s5.get("gate", {})
+    report("S5 gate seconds under 10.0 on the blind holdout",
+           gate5.get("seconds", 99.0) < 10.0 and bool(gate5.get("under_10_seconds"))
+           and bool(gate5.get("command")) and seconds_s5 < 10.0 and proc.returncode in (0, 1),
+           f"recorded {gate5.get('seconds')}s command={gate5.get('command')!r}; "
+           f"live gate bench/s5_blind/apps -> {verdict_s5} (exit {proc.returncode}) in {seconds_s5}s")
+
+    s5_fr_manifest = load(RESULTS / "s4_frozen_rules.json").get("files", {})
+    s5_fr_bad = [rel for rel, digest in s5_fr_manifest.items()
+                 if not (ROOT / rel).is_file()
+                 or hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() != digest]
+    tag5 = subprocess.run(["git", "rev-parse", "--verify", "refs/tags/" + FROZEN_TAG],
+                          cwd=ROOT, capture_output=True, text=True)
+    diff5: list[str] = []
+    if tag5.returncode == 0:
+        d5 = subprocess.run(["git", "diff", "--name-only", FROZEN_TAG, "--", *DETECTION_PATHS],
+                            cwd=ROOT, capture_output=True, text=True)
+        diff5 = sorted(ln for ln in d5.stdout.splitlines() if ln.strip())
+    s5_fr = s5.get("frozen_rules", {})
+    s5_frozen_ok = (
+        not s5_fr_bad and not diff5 and bool(s5_fr.get("passed"))
+        and s5_fr.get("changed_after_tag") == [] and bool(s5_fr.get("matches_manifest"))
+        and len(s5_fr_manifest) > 0
+    )
+    report(f"S5 frozen rules: no detection file changed after {FROZEN_TAG}", s5_frozen_ok,
+           f"{len(s5_fr_manifest)} detection files checked, bad_manifest={s5_fr_bad}, "
+           f"changed_after_tag={diff5}, tag_present={tag5.returncode == 0}, "
+           f"json_changed={s5_fr.get('changed_after_tag')}")
+
+    ok_r5, detail_r5 = check_readme_s5(s5)
+    report("S5 README, BENCHMARKS and RELEASE-v11 values equal result JSON with commands", ok_r5, detail_r5)
+
+    bad_s5 = [k for k, v in s5.get("targets", {}).items() if not v.get("passed")]
+    report("S5 checks JSON targets all passed", not bad_s5 and s5["unit_tests"]["ok"]
+           and s5["validation_tests"]["ok"],
+           f"targets={len(s5.get('targets', {}))}, failed={bad_s5}; "
+           f"unit {s5['unit_tests']['ran']} ok={s5['unit_tests']['ok']}, "
+           f"validation {s5['validation_tests']['ran']} ok={s5['validation_tests']['ok']}")
+
     checks = subprocess.run([sys.executable, "scripts/finish_check.py"], cwd=ROOT,
                             capture_output=True, text=True, timeout=900)
     tail = [ln for ln in (checks.stdout or "").strip().splitlines() if ln.startswith("[")]
@@ -457,12 +674,12 @@ def main() -> int:
            f"exit {checks.returncode}; " + ("; ".join(tail[-3:]) if tail else (checks.stderr or "").strip()[-200:]))
 
     print("[SKIP] cross-family judge: .github/workflows/judge.yml in TITAN-Runner needs a provider key (owner has not added one)")
-    print("[SKIP] V1 / Track T checks: not in S2/S3/S4 scope")
+    print("[SKIP] V1 / Track T checks: not in S2/S3/S4/S5 scope")
 
     if failures:
         print(f"finish_check_v11: FAILED ({len(failures)} check(s): {', '.join(failures)})")
         return 1
-    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 + S4 scope)")
+    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 + S4 + S5 scope)")
     return 0
 
 

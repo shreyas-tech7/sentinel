@@ -180,6 +180,17 @@ temporary — a documented gap, not a patched one.
 - S4 proof fixtures per class: 21/21 class fixtures fail before and pass after (command: python scripts/run_s4_checks.py)
 - S4 gate timing 8-app bench: 0.357 s (under 10.0 s) (command: python scripts/run_s4_checks.py; gate: python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>)
 - S4 frozen rules: 0 detection files changed after v11-rules-frozen (command: python scripts/run_s4_checks.py)
+- S5 blind holdout apps: 8 (command: python scripts/run_s5_checks.py)
+- S5 blind holdout stacks: 5 (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp) (command: python scripts/run_s5_checks.py)
+- S5 blind holdout new stacks: node-express, python-django (command: python scripts/run_s5_checks.py)
+- S5 blind holdout labels: 26 (command: python scripts/run_s5_checks.py)
+- S5 blind holdout label sha256: de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117 (command: sha256sum bench/s5_blind/labels/labels.json)
+- S5 blind holdout baseline TP/FP/FN: 26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json)
+- S5 blind holdout TP/FP/FN: 26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json)
+- S5 blind holdout precision / recall / F1: 1.00 / 1.00 / 1.00 (command: python scripts/run_s5_checks.py)
+- S5 combined free tools recall: 0.1154 (command: python scripts/run_s5_checks.py)
+- S5 SENTINEL recall / combined tools recall: 1.0000 / 0.1154 (8.67x) (command: python scripts/run_s5_checks.py)
+- S5 blind holdout gate seconds: 0.256 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)
 - Holdout stacks: 5
 - Holdout stack names: Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http
 - Stack Next.js + Supabase holdout TP/FP/FN: 33 / 1 / 0

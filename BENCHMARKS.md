@@ -266,3 +266,27 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 - Frozen rules: 0 detection files changed after `v11-rules-frozen` (tag found: True; command `python scripts/run_s4_checks.py`).
 - Holdout unchanged: 41 TP, 1 FP, 0 FN; precision 0.98, recall 1.00; combined tools 11 TP, 4 FP, 30 FN; SENTINEL 3.73x combined (command `python bench/run_holdout.py`).
 <!-- S4-PROOF-END -->
+
+<!-- S5-BLIND-START -->
+**After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**
+
+- Blind holdout: 8 new apps, 5 stacks (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp), 26 labels. New stacks: node-express, python-django.
+- Labels SHA256: `de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.
+- SENTINEL after: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).
+- SENTINEL baseline: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.
+- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 3 TP, 1 FP, 23 FN; precision 0.7500, recall 0.1154. SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple (target >= 3x).
+- Per tool recall: semgrep 0.1154, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.
+- Gate on the blind holdout apps: 0.256 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).
+- Clean look-alike files: 8 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.
+
+| App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|---|
+| s5-ne-01 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-ne-02 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-dj-01 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-dj-02 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-nx-01 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-nx-02 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-php-01 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-go-01 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+<!-- S5-BLIND-END -->

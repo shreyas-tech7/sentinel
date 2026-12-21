@@ -1,0 +1,338 @@
+{
+ "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
+ "generated": "2026-12-21T06:38:39Z",
+ "labels_path": "bench/s5_blind/labels/labels.json",
+ "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
+ "milestone": "S5",
+ "raw_scan": "results/s5_baseline_raw.json",
+ "raw_stats": {
+  "duration_seconds": 0.027,
+  "files_scanned": 32,
+  "findings": 26,
+  "lines_scanned": 394,
+  "scanner_version": "4.1.0",
+  "skipped": []
+ },
+ "scan_meta": {
+  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
+  "exit": 0,
+  "finished_utc": "2026-12-21T06:31:22Z",
+  "labels_opened_before_scan": false,
+  "labels_path": "bench/s5_blind/labels/labels.json",
+  "labels_present_before_scan": false,
+  "started_utc": "2026-12-21T06:31:21Z"
+ },
+ "score": {
+  "false_positives": [],
+  "labels": 26,
+  "misses": [],
+  "overall": {
+   "f1": 1.0,
+   "fn": 0,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "tp": 26
+  },
+  "per_app": {
+   "s5-dj-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-dj-02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-go-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-ne-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-ne-02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-nx-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 10
+   },
+   "s5-nx-02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 10
+   },
+   "s5-php-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   }
+  },
+  "per_class": {
+   "V01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V03": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V04": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V05": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V06": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V07": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V08": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V09": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V10": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V11": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V12": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V13": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V14": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "command_injection": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "hardcoded_secrets": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "insecure_deserialization": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 1,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "path_traversal": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "sql_injection": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   },
+   "ssrf": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "xss": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   }
+  },
+  "per_stack": {
+   "go-nethttp": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "nextjs-supabase": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 20
+   },
+   "node-express": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "php-laravel": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "python-django": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   }
+  },
+  "predictions": 26
+ }
+}

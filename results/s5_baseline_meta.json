@@ -1,0 +1,9 @@
+{
+  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
+  "started_utc": "2026-12-21T06:31:21Z",
+  "finished_utc": "2026-12-21T06:31:22Z",
+  "exit": 0,
+  "labels_path": "bench/s5_blind/labels/labels.json",
+  "labels_present_before_scan": false,
+  "labels_opened_before_scan": false
+}

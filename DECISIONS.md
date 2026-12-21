@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-018: S5 adds a separate 8-app blind holdout, writes labels after the baseline scan, and drafts release notes without publishing
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: S5 uses a new holdout under `bench/s5_blind/` with 8 apps across 5 stacks: 2 `node-express` (`s5-ne-01`, `s5-ne-02`), 2 `python-django` (`s5-dj-01`, `s5-dj-02`), 2 `nextjs-supabase` (`s5-nx-01`, `s5-nx-02`), 1 `php-laravel` (`s5-php-01`) and 1 `go-nethttp` (`s5-go-01`). The new stacks are `node-express` and `python-django`. The brief asks for 8 apps across at least 5 stacks and at least 2 apps per stack, which cannot all hold because 5 x 2 = 10 apps. I kept the repeated 8-app count and the 5-stack minimum, gave 2 apps to the 2 new stacks and to Next.js, and 1 app to the two older non-Next stacks. Labels live only in `bench/s5_blind/labels/labels.json` and were written after `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json` finished. The baseline meta file records that the labels file was absent and unopened at scan time. No fix work was needed and no detection file changed. `scripts/run_s5_checks.py` produces baseline/after/tools/blind JSON, scores 26 labels (20 V + 6 core), runs semgrep, gitleaks, osv-scanner and trufflehog on the same apps using the S3 core mapping, measures gate time, checks frozen rules, updates README/BENCHMARKS, and writes `docs/RELEASE-v11.md`. `scripts/finish_check_v11.py` adds S5 scope checks. A GitHub draft release for `v11.0.0` is created only after merge and is never published.
+- Why: S5 demands a blind holdout that was never used for rule work, a recorded label hash and blind-run proof, real scores and a free-tool multiple, finish checks, and draft release notes. Keeping the new assets under `bench/s5_blind/` leaves `bench/vibe`, `bench/stacks`, `bench/corpus` and every frozen detection file unchanged.
+- Options we skipped: Ten apps to satisfy 2 per stack (contradicts the repeated 8-app deliverable); reusing S2/S3 apps (not blind); putting labels in the scanned app tree (would expose them to the scanner); editing a detection rule to fix a miss (rules are frozen and no miss occurred); publishing the v11.0.0 release (forbidden).
+- Undo cost: low. Remove `bench/s5_blind/`, `scripts/run_s5_checks.py`, `tests/test_s5_blind.py`, `docs/RELEASE-v11.md`, the S5 `results/s5_*` files, the S5 scope in `scripts/finish_check_v11.py`, and restore README/BENCHMARKS S5 blocks.
+
 ## D-017: S4 judge round 1 fixes PHP command escaping and Python secret imports
 - Date: 2026-12-21
 - Status: Accepted
@@ -40,6 +48,12 @@ Entry format:
 
 | loop | change | verify | keep/revert |
 |---|---|---|---|
+| S5-1 | Built 8 fresh blind apps in scratch and ran a development scan to confirm the planted pattern lines before any labels existed | scratch scan showed 26 intended findings and 0 findings in 8 clean look-alike files | keep the fixture design |
+| S5-2 | Wrote the 8 apps and `bench/s5_blind/PROMPTS.md` into the repo, then ran the official baseline blind scan with labels absent | `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json` exit 0; 32 files, 26 findings, 0.027 s; labels file absent | keep |
+| S5-3 | Created `bench/s5_blind/labels/labels.json` after the baseline scan and recorded its SHA256 in `results/s5_blind.json` | hash `de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117`; 26 labels, 8 clean look-alikes | keep |
+| S5-4 | Added `scripts/run_s5_checks.py` for baseline/after scoring, free tools, gate timing, frozen rules, README/BENCHMARKS and `docs/RELEASE-v11.md` | exit 0; after 26 TP / 0 FP / 0 FN; tools 3 TP / 1 FP / 23 FN, 0.1154 recall, 8.6655x; gate 0.256 s | keep |
+| S5-5 | Extended `scripts/finish_check_v11.py` with 8 S5 checks and added `tests/test_s5_blind.py` | `python scripts/finish_check_v11.py` exit 0; 227 unit tests, 18 validation tests | keep |
+| S5-6 | Wrote the S5 goal, decision and docs; local checks and PR follow | see final report and PR body | keep |
 | S4-1 | Wrote failing proof/coverage/guard tests and measured the before cut (11 tests: 17 failures, 15 errors) | `python -m unittest tests.test_s4_fix_coverage -v` failed as expected | keep the test file |
 | S4-2 | Added `sentinel/fixers_s4.py`, core class classification, V proof fixture fixes, proof guard and scope guard in both fix modes | S4 test file passed; stack apps fixed 2/2 each with proof | keep |
 | S4-3 | Extended `bench/run_holdout.py` fix proof to all 8 apps and regenerated holdout JSON | `python bench/run_holdout.py` exit 0; 39/39 fixed, 39/39 proof, holdout unchanged 41/1/0 | keep |
