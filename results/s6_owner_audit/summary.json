@@ -1,0 +1,173 @@
+{
+  "milestone": "S6",
+  "generated_utc": "2026-12-21T07:33:34Z",
+  "command": "python scripts/run_owner_audit.py",
+  "owner": "shreyas-tech7",
+  "repos": [
+    "agentqueue",
+    "toolshape",
+    "malicious-url-detector",
+    "tracefault",
+    "gatedmind"
+  ],
+  "rows": [
+    {
+      "repo": "shreyas-tech7/agentqueue",
+      "seconds": 0.54,
+      "started_utc": "2026-12-21T07:33:27Z",
+      "finished_utc": "2026-12-21T07:33:29Z",
+      "command": "python -m sentinel gate /tmp/sentinel-s6-owner-audit/agentqueue --json",
+      "clone_command": "git clone --depth 1 https://github.com/shreyas-tech7/agentqueue.git /tmp/sentinel-s6-owner-audit/agentqueue",
+      "exit_code": 1,
+      "verdict": "block",
+      "error": "",
+      "raw_json": "results/s6_owner_audit/agentqueue.json",
+      "severity": {
+        "critical": 0,
+        "high": 2,
+        "medium": 0,
+        "low": 0
+      },
+      "by_class": {
+        "hardcoded_secrets": 2
+      },
+      "top_class": "hardcoded_secrets",
+      "top_files": [
+        [
+          "src/agentqueue/store.py",
+          2
+        ]
+      ]
+    },
+    {
+      "repo": "shreyas-tech7/toolshape",
+      "seconds": 0.608,
+      "started_utc": "2026-12-21T07:33:29Z",
+      "finished_utc": "2026-12-21T07:33:30Z",
+      "command": "python -m sentinel gate /tmp/sentinel-s6-owner-audit/toolshape --json",
+      "clone_command": "git clone --depth 1 https://github.com/shreyas-tech7/toolshape.git /tmp/sentinel-s6-owner-audit/toolshape",
+      "exit_code": 1,
+      "verdict": "block",
+      "error": "",
+      "raw_json": "results/s6_owner_audit/toolshape.json",
+      "severity": {
+        "critical": 0,
+        "high": 2,
+        "medium": 0,
+        "low": 0
+      },
+      "by_class": {
+        "hardcoded_secrets": 2
+      },
+      "top_class": "hardcoded_secrets",
+      "top_files": [
+        [
+          "src/toolcut/taskdesk/client.py",
+          1
+        ],
+        [
+          "tests/test_sandbox.py",
+          1
+        ]
+      ]
+    },
+    {
+      "repo": "shreyas-tech7/malicious-url-detector",
+      "seconds": 0.506,
+      "started_utc": "2026-12-21T07:33:30Z",
+      "finished_utc": "2026-12-21T07:33:31Z",
+      "command": "python -m sentinel gate /tmp/sentinel-s6-owner-audit/malicious-url-detector --json",
+      "clone_command": "git clone --depth 1 https://github.com/shreyas-tech7/malicious-url-detector.git /tmp/sentinel-s6-owner-audit/malicious-url-detector",
+      "exit_code": 1,
+      "verdict": "block",
+      "error": "",
+      "raw_json": "results/s6_owner_audit/malicious-url-detector.json",
+      "severity": {
+        "critical": 0,
+        "high": 2,
+        "medium": 0,
+        "low": 0
+      },
+      "by_class": {
+        "hardcoded_secrets": 1,
+        "vibe_rls_open": 1
+      },
+      "top_class": "hardcoded_secrets",
+      "top_files": [
+        [
+          "ml/signatures.py",
+          1
+        ],
+        [
+          "supabase/schema.sql",
+          1
+        ]
+      ]
+    },
+    {
+      "repo": "shreyas-tech7/tracefault",
+      "seconds": 0.468,
+      "started_utc": "2026-12-21T07:33:31Z",
+      "finished_utc": "2026-12-21T07:33:32Z",
+      "command": "python -m sentinel gate /tmp/sentinel-s6-owner-audit/tracefault --json",
+      "clone_command": "git clone --depth 1 https://github.com/shreyas-tech7/tracefault.git /tmp/sentinel-s6-owner-audit/tracefault",
+      "exit_code": 1,
+      "verdict": "block",
+      "error": "",
+      "raw_json": "results/s6_owner_audit/tracefault.json",
+      "severity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 0
+      },
+      "by_class": {
+        "path_traversal": 1
+      },
+      "top_class": "path_traversal",
+      "top_files": [
+        [
+          "scripts/record_plan.py",
+          1
+        ]
+      ]
+    },
+    {
+      "repo": "shreyas-tech7/gatedmind",
+      "seconds": 0.634,
+      "started_utc": "2026-12-21T07:33:32Z",
+      "finished_utc": "2026-12-21T07:33:34Z",
+      "command": "python -m sentinel gate /tmp/sentinel-s6-owner-audit/gatedmind --json",
+      "clone_command": "git clone --depth 1 https://github.com/shreyas-tech7/gatedmind.git /tmp/sentinel-s6-owner-audit/gatedmind",
+      "exit_code": 1,
+      "verdict": "block",
+      "error": "",
+      "raw_json": "results/s6_owner_audit/gatedmind.json",
+      "severity": {
+        "critical": 0,
+        "high": 5,
+        "medium": 0,
+        "low": 0
+      },
+      "by_class": {
+        "hardcoded_secrets": 4,
+        "ssrf": 1
+      },
+      "top_class": "hardcoded_secrets",
+      "top_files": [
+        [
+          "docs/assets/demo.js",
+          1
+        ],
+        [
+          "src/gatedmind/bm25.py",
+          1
+        ],
+        [
+          "tests/test_bm25_sets.py",
+          1
+        ]
+      ]
+    }
+  ]
+}

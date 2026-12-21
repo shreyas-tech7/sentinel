@@ -137,6 +137,24 @@ python -m sentinel.mcp                 # MCP server over stdio
 
 Details: [docs/gate.md](docs/gate.md).
 
+## Use it in your repo
+
+Run the gate in CI with the S6 composite action ([action/README.md](action/README.md)):
+
+```yaml
+- uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+  with:
+    fetch-depth: 0
+- uses: shreyas-tech7/sentinel/action@main   # pin a tag or commit SHA after release
+  with:
+    path: "."
+    changed-only: "true"
+    fail-on: "high"
+    report: "sentinel-report.json"
+```
+
+Install the pre-commit hook locally with `sentinel install-hook --pre-commit` (prints the `.pre-commit-config.yaml` block pinned to `v11.0.0`) or `sentinel install-hook --plain` (writes `.git/hooks/pre-commit` and backs up an existing hook as `.git/hooks/.pre-commit.sentinel-backup`). The hook runs `sentinel gate` on staged files. Agent prompt, exit codes and `.sentinelignore` rules: [docs/AGENT-GATE.md](docs/AGENT-GATE.md). Owner repo audit: [docs/OWNER-AUDIT.md](docs/OWNER-AUDIT.md).
+
 ## Headline metrics
 
 Every figure is measured, scripted, and reproducible; details, per-class
