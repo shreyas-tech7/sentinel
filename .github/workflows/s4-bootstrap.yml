@@ -13,7 +13,7 @@ jobs:
           fetch-depth: 0
       - name: Apply S4 patch
         env:
-          PATCH_URL: https://tmpfiles.org/dl/wHAMhgQVJtJO/s4-proof.patch
+          PATCH_URL: https://tmpfiles.org/dl/1797833232.32c95412c3e36805/wHAMhgQVJtJO/s4-proof.patch
           PATCH_SHA256: 6f4491e450d173d5e876af109683090c5b1c32008f9e5a3640aa646d0e7aa282
         run: |
           set -euo pipefail
