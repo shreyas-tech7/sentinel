@@ -49,7 +49,7 @@
     "lines_scanned": 13444,
     "findings": 1,
     "skipped": [],
-    "duration_seconds": 0.231,
+    "duration_seconds": 0.259,
     "scanner_version": "4.1.0"
   }
 }

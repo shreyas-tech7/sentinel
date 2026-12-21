@@ -400,10 +400,24 @@ def check_s6_scope() -> None:
     if not audit_path.is_file():
         audit_bad.append("docs/OWNER-AUDIT.md missing")
     else:
-        rows = [ln for ln in audit_path.read_text(encoding="utf-8").splitlines()
+        audit_text = audit_path.read_text(encoding="utf-8")
+        if "| Findings by class |" not in audit_text:
+            audit_bad.append("missing findings-by-class column")
+        rows = [ln for ln in audit_text.splitlines()
                 if ln.startswith("| shreyas-tech7/")]
         if len(rows) != 5:
             audit_bad.append(f"table rows={len(rows)}")
+        summary_path = ROOT / "results" / "s6_owner_audit" / "summary.json"
+        expected_classes: dict[str, str] = {}
+        if summary_path.is_file():
+            try:
+                for srow in json.loads(summary_path.read_text(encoding="utf-8")).get("rows", []):
+                    expected_classes[srow["repo"]] = ", ".join(
+                        f"{k}: {v}" for k, v in sorted((srow.get("by_class") or {}).items())) or "-"
+            except (json.JSONDecodeError, KeyError):
+                audit_bad.append("bad summary.json")
+        else:
+            audit_bad.append("missing summary.json")
         seen = []
         for row in rows:
             cells = [c.strip() for c in row.strip().strip("|").split("|")]
@@ -411,8 +425,10 @@ def check_s6_scope() -> None:
                 seen.append(cells[0].rsplit("/", 1)[-1])
             if "python -m sentinel gate" not in row:
                 audit_bad.append(f"row lacks command: {cells[:1]}")
-            if cells and len(cells) < 9:
+            if cells and len(cells) < 11:
                 audit_bad.append(f"row too short: {cells[:1]}")
+            if cells and expected_classes and cells[7] != expected_classes.get(cells[0], "-"):
+                audit_bad.append(f"class breakdown mismatch: {cells[:1]}")
         if sorted(seen) != sorted(expected_repos):
             audit_bad.append(f"repos={seen}")
     for name in expected_repos:
@@ -425,7 +441,7 @@ def check_s6_scope() -> None:
             except json.JSONDecodeError:
                 audit_bad.append(f"bad raw JSON {name}.json")
     report("S6 owner audit table has 5 rows with commands and raw JSON", not audit_bad,
-           "; ".join(audit_bad) if audit_bad else "5 repo rows with commands; raw JSON present and valid for all 5")
+           "; ".join(audit_bad) if audit_bad else "5 repo rows with commands and full findings-by-class breakdown; raw JSON present and valid for all 5")
 
     # 31. agent gate doc commands
     doc_bad: list[str] = []

@@ -233,6 +233,19 @@ class S6IgnoreTests(unittest.TestCase):
                 self.assertEqual("block", result["verdict"], text)
                 self.assertEqual(1, len(result["findings"]), text)
 
+    def test_owner_audit_docs_include_class_breakdown(self) -> None:
+        doc = (ROOT / "docs" / "OWNER-AUDIT.md").read_text(encoding="utf-8")
+        self.assertIn("| Findings by class |", doc)
+        rows = [ln for ln in doc.splitlines() if ln.startswith("| shreyas-tech7/")]
+        self.assertEqual(5, len(rows))
+        summary = json.loads((ROOT / "results" / "s6_owner_audit" / "summary.json").read_text(encoding="utf-8"))
+        for srow in summary["rows"]:
+            expected = ", ".join(f"{k}: {v}" for k, v in sorted(srow["by_class"].items()))
+            self.assertIn(expected, doc, srow["repo"])
+            raw = ROOT / "results" / "s6_owner_audit" / f"{srow['repo'].rsplit('/', 1)[-1]}.json"
+            self.assertTrue(raw.is_file(), raw)
+            json.loads(raw.read_text(encoding="utf-8"))
+
     def test_agent_gate_doc_commands_exist(self) -> None:
         doc = (ROOT / "docs" / "AGENT-GATE.md").read_text(encoding="utf-8")
         self.assertIn(".sentinelignore", doc)

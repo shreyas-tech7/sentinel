@@ -73,7 +73,7 @@
     "lines_scanned": 63906,
     "findings": 2,
     "skipped": [],
-    "duration_seconds": 0.379,
+    "duration_seconds": 0.381,
     "scanner_version": "4.1.0"
   }
 }

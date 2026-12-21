@@ -58,13 +58,13 @@ Pre-commit hook: root `pre-commit-hooks.yaml` defines `sentinel-gate` with `lang
 
 Read-only owner audit command: `python scripts/run_owner_audit.py`. Raw JSON: `results/s6_owner_audit/`. Table: `docs/OWNER-AUDIT.md`. Five rows:
 
-| Repo | Seconds | Critical | High | Medium | Low | Top class |
-|---|---:|---:|---:|---:|---:|---|
-| shreyas-tech7/agentqueue | 0.540 | 0 | 2 | 0 | 0 | hardcoded_secrets |
-| shreyas-tech7/toolshape | 0.608 | 0 | 2 | 0 | 0 | hardcoded_secrets |
-| shreyas-tech7/malicious-url-detector | 0.506 | 0 | 2 | 0 | 0 | hardcoded_secrets |
-| shreyas-tech7/tracefault | 0.468 | 0 | 1 | 0 | 0 | path_traversal |
-| shreyas-tech7/gatedmind | 0.634 | 0 | 5 | 0 | 0 | hardcoded_secrets |
+| Repo | Seconds | Critical | High | Medium | Low | Findings by class | Top class |
+|---|---:|---:|---:|---:|---:|---|---|
+| shreyas-tech7/agentqueue | 0.557 | 0 | 2 | 0 | 0 | hardcoded_secrets: 2 | hardcoded_secrets |
+| shreyas-tech7/toolshape | 0.629 | 0 | 2 | 0 | 0 | hardcoded_secrets: 2 | hardcoded_secrets |
+| shreyas-tech7/malicious-url-detector | 0.591 | 0 | 2 | 0 | 0 | hardcoded_secrets: 1, vibe_rls_open: 1 | hardcoded_secrets |
+| shreyas-tech7/tracefault | 0.526 | 0 | 1 | 0 | 0 | path_traversal: 1 | path_traversal |
+| shreyas-tech7/gatedmind | 0.712 | 0 | 5 | 0 | 0 | hardcoded_secrets: 4, ssrf: 1 | hardcoded_secrets |
 
 Wiring proof: open PR https://github.com/shreyas-tech7/agentqueue/pull/30 on branch `sentinel/s6-hook` adds only `.pre-commit-config.yaml` and one README comment line. The owner merges it. Gate on that PR diff: exit 0, verdict pass, 0 findings in the changed files. No other owner repo was changed.
 

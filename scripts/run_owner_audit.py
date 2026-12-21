@@ -111,19 +111,20 @@ def write_doc(summary: dict) -> None:
         f"Generated: {summary['generated_utc']}.",
         "Each row ran the gate command shown in the Command column on a shallow clone.",
         "",
-        "| Repo | Seconds | Critical | High | Medium | Low | Total | Top class | Top 3 files | Command |",
-        "|---|---:|---:|---:|---:|---:|---:|---|---|---|",
+        "| Repo | Seconds | Critical | High | Medium | Low | Total | Findings by class | Top class | Top 3 files | Command |",
+        "|---|---:|---:|---:|---:|---:|---:|---|---|---|---|",
     ]
     for row in summary["rows"]:
         sev = row.get("severity") or {}
         total = sum(sev.values()) if sev else 0
         seconds = f"{row['seconds']:.3f}" if row.get("seconds") is not None else "error"
         top_files = ", ".join(f"{f} ({n})" for f, n in row.get("top_files", [])) or "-"
+        by_class = ", ".join(f"{k}: {v}" for k, v in sorted((row.get("by_class") or {}).items())) or "-"
         if row.get("error"):
             top_files = f"error: {row['error'][:120]}"
         lines.append(
             f"| {row['repo']} | {seconds} | {sev.get('critical', 0)} | {sev.get('high', 0)} | "
-            f"{sev.get('medium', 0)} | {sev.get('low', 0)} | {total} | {row.get('top_class') or '-'} | "
+            f"{sev.get('medium', 0)} | {sev.get('low', 0)} | {total} | {by_class} | {row.get('top_class') or '-'} | "
             f"{top_files} | `{row['command']}` |"
         )
     lines.extend([

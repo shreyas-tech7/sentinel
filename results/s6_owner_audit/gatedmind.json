@@ -145,7 +145,7 @@
     "lines_scanned": 103462,
     "findings": 5,
     "skipped": [],
-    "duration_seconds": 0.409,
+    "duration_seconds": 0.435,
     "scanner_version": "4.1.0"
   }
 }
