@@ -168,6 +168,12 @@ class TestS3Results(unittest.TestCase):
                 for entry in info["clean_lookalikes"]:
                     self.assertEqual([], entry["findings"], entry["file"])
 
+    def test_readme_headline_has_one_stack_phrase(self):
+        headline = (REPO / "README.md").read_text(encoding="utf-8").splitlines()[2]
+        self.assertEqual(1, headline.count("across 5 stacks"), headline)
+        self.assertNotIn("stacks across", headline)
+        self.assertIn("; precision ", headline)
+
     def test_headtohead_four_tools_ratio_and_stack_labels(self):
         h2h = json.loads((REPO / "results" / "headtohead_holdout.json").read_text(encoding="utf-8"))
         for tool in ("semgrep", "gitleaks", "osv", "trufflehog"):

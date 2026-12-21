@@ -512,7 +512,7 @@
   ],
   "apps": 8,
   "benchmark": "vibebench-holdout",
-  "generated": "2026-12-21T05:13:25Z",
+  "generated": "2026-12-21T05:23:34Z",
   "labels": 41,
   "matching": {
    "apps": "file + class + line within 5"

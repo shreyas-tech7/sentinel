@@ -231,7 +231,7 @@
   "apps": 8,
   "benchmark": "vibebench-holdout",
   "combined_rule": "union of predictions from semgrep, gitleaks, osv-scanner and trufflehog, de-duplicated on file+class+line",
-  "generated": "2026-12-21T05:13:50Z",
+  "generated": "2026-12-21T05:24:00Z",
   "labels": 41,
   "matching": "file + class + line within 5",
   "stack_ids": [

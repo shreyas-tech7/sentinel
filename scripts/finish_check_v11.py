@@ -131,8 +131,13 @@ def check_readme_s3(vibe: dict) -> tuple[bool, str]:
     headline = text.splitlines()[2]
     needle = (f"{meta['labels']} certified labels in {meta['apps']} fresh AI-generated apps "
               f"across {meta['stacks']} stacks")
-    if needle not in headline:
-        bad.append(f"headline missing {needle!r}")
+    if not re.search(re.escape(needle) + r"; precision ", headline):
+        bad.append(f"headline missing {needle!r} followed by '; precision ' ")
+    stack_phrase = f"across {meta['stacks']} stacks"
+    if headline.count(stack_phrase) != 1:
+        bad.append(f"headline repeats {stack_phrase!r} {headline.count(stack_phrase)} times")
+    if "stacks across" in headline:
+        bad.append("headline has duplicated 'stacks across' text")
     return not bad, ("; ".join(bad) if bad else f"{len(expected)} README stack values match JSON and headline names apps/labels/stacks")
 
 

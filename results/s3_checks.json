@@ -515,21 +515,21 @@
  "gate": {
   "holdout": {
    "exit": 1,
-   "seconds": 0.302,
+   "seconds": 0.29,
    "target": "bench/vibe/holdout/apps",
    "under_10_seconds": true,
    "verdict": "block"
   },
-  "max_seconds": 0.302,
+  "max_seconds": 0.29,
   "stacks": {
    "exit": 1,
-   "seconds": 0.267,
+   "seconds": 0.247,
    "target": "bench/stacks/apps",
    "under_10_seconds": true,
    "verdict": "block"
   }
  },
- "generated": "2026-12-21T05:14:06Z",
+ "generated": "2026-12-21T05:24:16Z",
  "milestone": "S3",
  "stacks_registry": [
   "nextjs-supabase",
@@ -562,7 +562,7 @@
   },
   "gate_verdict_under_10_seconds": {
    "passed": true,
-   "value": 0.302
+   "value": 0.29
   },
   "holdout_precision_min_0.95": {
    "passed": true,
@@ -604,7 +604,7 @@
  "unit_tests": {
   "exit": 0,
   "ok": true,
-  "ran": 206
+  "ran": 207
  },
  "validation_tests": {
   "exit": 0,

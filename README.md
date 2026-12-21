@@ -1,6 +1,6 @@
 # SENTINEL
 
-**A static vulnerability scanner with a published benchmark: recall 1.00, precision 0.98 (F1 0.99) on a blind holdout of 41 certified labels in 8 fresh AI-generated apps across 5 stacks across 5 stacks across 5 stacks; precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth; and 99% detection retention against adversarial code variants.**
+**A static vulnerability scanner with a published benchmark: recall 1.00, precision 0.98 (F1 0.99) on a blind holdout of 41 certified labels in 8 fresh AI-generated apps across 5 stacks; precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth; and 99% detection retention against adversarial code variants.**
 
 [![ci](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 206 tests
+python -m unittest discover -s tests   # 207 tests
 ```
 
 ## Gate for agents (S1)
@@ -341,7 +341,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 206 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks
+├── tests/                 # 207 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)

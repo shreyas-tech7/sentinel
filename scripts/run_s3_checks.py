@@ -155,7 +155,7 @@ def update_readme(vibe: dict, h2h: dict) -> None:
     )
     text = re.sub(r"\*\*Blind holdout.*?measured with `bench/run_holdout\.py`:\n", paragraph, text, count=1, flags=re.S)
 
-    old = re.search(r"recall [0-9.]+, precision [0-9.]+ \(F1 [0-9.]+\) on a blind holdout of \d+ certified labels in \d+ fresh AI-generated apps", text)
+    old = re.search(r"recall [0-9.]+, precision [0-9.]+ \(F1 [0-9.]+\) on a blind holdout of \d+ certified labels in \d+ fresh AI-generated apps(?: across \d+ stacks?)*", text)
     if old:
         new = (f"recall {fmt2(o['recall'])}, precision {fmt2(o['precision'])} (F1 {fmt2(o['f1'])}) "
                f"on a blind holdout of {meta['labels']} certified labels in {meta['apps']} fresh "
