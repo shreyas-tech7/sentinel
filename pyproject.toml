@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-scanner"
+version = "4.1.0"
+description = "SENTINEL: defensive static vulnerability scanner, gate and agent interfaces"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "SENTINEL contributors" }]
+dependencies = []
+
+[project.scripts]
+sentinel = "sentinel.cli:main"
+
+[tool.setuptools]
+packages = ["sentinel", "sentinel.rules", "sentinel.vibe"]
+
+[tool.setuptools.package-data]
+sentinel = ["data/*.json"]

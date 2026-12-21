@@ -1,0 +1,19 @@
+# Pre-commit hook: blocks Critical or High findings in files changed against
+# origin/main. Install with `pre-commit install` (requires the `pre-commit` tool
+# and Python 3.10+). To use the published hook instead of this local entry:
+#
+#   repos:
+#     - repo: https://github.com/shreyas-tech7/sentinel
+#       rev: v10.0.0
+#       hooks:
+#         - id: sentinel-gate
+repos:
+  - repo: local
+    hooks:
+      - id: sentinel-gate
+        name: sentinel gate
+        entry: python -m sentinel gate .
+        language: system
+        args: ["--changed-only", "origin/main"]
+        pass_filenames: false
+        always_run: true
