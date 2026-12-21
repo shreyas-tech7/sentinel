@@ -1,0 +1,7 @@
+- id: sentinel-gate
+  name: sentinel gate
+  description: Block Critical or High findings in staged files before commit.
+  entry: sentinel gate
+  language: python
+  pass_filenames: true
+  types: [text]

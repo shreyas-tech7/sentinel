@@ -57,6 +57,10 @@ bench/targets/
 results/*.json
 results/*.md
 
+# S6 owner audit raw JSON is tracked.
+!results/s6_owner_audit/
+!results/s6_owner_audit/*.json
+
 # Local tool settings
 settings.local.json
 .ruff_cache/

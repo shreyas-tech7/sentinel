@@ -15,6 +15,7 @@ from . import __version__
 from .scanner import scan_report
 
 BLOCKING_SEVERITIES = ("critical", "high")
+IGNORE_FILE = ".sentinelignore"
 
 
 class GateError(RuntimeError):
@@ -76,6 +77,58 @@ def _finding_abs_path(root: Path, reported: str) -> Path:
     return root.resolve()
 
 
+def _ignore_base(root: Path) -> Path:
+    return root if root.is_dir() else root.parent
+
+
+def load_ignores(root: str | Path) -> set[tuple[str, int, str]]:
+    """Read exact `path/to/file:line RULE_ID` entries from .sentinelignore.
+
+    A line needs both a line number and a rule id. Malformed lines do nothing.
+    """
+    base = _ignore_base(Path(root))
+    path = base / IGNORE_FILE
+    if not path.is_file():
+        return set()
+    entries: set[tuple[str, int, str]] = set()
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split()
+        if len(parts) != 2:
+            continue
+        loc, rule = parts
+        if ":" not in loc:
+            continue
+        rel, number = loc.rsplit(":", 1)
+        if not number.isdigit() or not rel:
+            continue
+        rel = rel.replace("\\", "/")
+        if rel.startswith("./"):
+            rel = rel[2:]
+        entries.add((rel, int(number), rule))
+    return entries
+
+
+def filter_ignores(root: str | Path, findings: list[dict]) -> tuple[list[dict], list[dict]]:
+    entries = load_ignores(root)
+    if not entries:
+        return findings, []
+    kept: list[dict] = []
+    dropped: list[dict] = []
+    for finding in findings:
+        rel = str(finding.get("file", "")).replace("\\", "/")
+        if rel.startswith("./"):
+            rel = rel[2:]
+        key = (rel, int(finding.get("line", 0)), str(finding.get("rule_id", "")))
+        if key in entries:
+            dropped.append(finding)
+        else:
+            kept.append(finding)
+    return kept, dropped
+
+
 def summarize(findings: list[dict]) -> dict:
     counts = {"critical": 0, "high": 0, "medium": 0, "low": 0}
     for f in findings:
@@ -122,6 +175,7 @@ def gate(path: str | Path, changed_only: str | None = None) -> dict:
         findings = report["findings"]
         stats = report["stats"]
 
+    findings, ignored = filter_ignores(root, findings)
     summary = summarize(findings)
     blocking = [f for f in findings if f.get("severity") in BLOCKING_SEVERITIES]
     verdict = "block" if blocking else "pass"
@@ -137,5 +191,6 @@ def gate(path: str | Path, changed_only: str | None = None) -> dict:
         "summary": summary,
         "blocking": blocking,
         "findings": findings,
+        "ignored_count": len(ignored),
         "stats": stats,
     }

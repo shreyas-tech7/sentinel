@@ -55,7 +55,15 @@ S5 scope:
   26. README, BENCHMARKS and docs/RELEASE-v11.md values equal the S5 JSON and
       names the command for each number
 
-Not in S2/S3/S4/S5 scope (reported as SKIP, not failures):
+S6 scope:
+  27. composite action action/action.yml valid with all six inputs, outputs,
+      composite steps and action/README.md workflow snippet
+  28. root pre-commit-hooks.yaml defines sentinel-gate with all required fields
+  29. sentinel install-hook works in a temp git repo (--pre-commit and --plain)
+  30. docs/OWNER-AUDIT.md has a 5-row table with commands and raw JSON exists
+  31. every bash command in docs/AGENT-GATE.md exists and runs with --help
+
+Not in S2/S3/S4/S5/S6 scope (reported as SKIP, not failures):
   - cross-family judge dispatch (.github/workflows/judge.yml in TITAN-Runner;
     needs a provider key the owner has not added)
   - V1 / Track T and later milestone checks
@@ -67,9 +75,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import shlex
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -292,6 +303,179 @@ def check_frozen_rules(s4_checks: dict) -> tuple[bool, str]:
           and fr.get("matches_manifest") and len(files) > 0)
     return ok, (f"{len(files)} detection files checked, bad_manifest={bad}, changed_after_tag={changed}, "
                 f"tag_present={tag_present}, json_changed={fr.get('changed_after_tag')}")
+
+
+def check_s6_scope() -> None:
+    # 27. composite action
+    action_bad: list[str] = []
+    action_path = ROOT / "action" / "action.yml"
+    action_readme = ROOT / "action" / "README.md"
+    if not action_path.is_file():
+        action_bad.append("action/action.yml missing")
+    else:
+        text = action_path.read_text(encoding="utf-8")
+        inputs_block = text.split("\ninputs:\n", 1)[1].split("\noutputs:\n", 1)[0] if "\ninputs:\n" in text and "\noutputs:\n" in text else ""
+        found_inputs = re.findall(r"(?m)^  ([a-z0-9-]+):\s*$", inputs_block)
+        for name in ("path", "changed-only", "fail-on", "python-version", "version", "report"):
+            if name not in found_inputs:
+                action_bad.append(f"missing input {name}")
+        for name in ("findings", "blocked"):
+            if not re.search(rf"(?m)^  {name}:\s*$", text):
+                action_bad.append(f"missing output {name}")
+        if not re.search(r"(?m)^\s*using:\s*['\"]?composite['\"]?\s*$", text):
+            action_bad.append("not composite")
+        for needle in ("$" + "{{ steps.gate.outputs.findings }}", "$" + "{{ steps.gate.outputs.blocked }}",
+                       "github.action_repository", "github.action_ref", "pip install", "python -m sentinel",
+                       "gate_action.py", "--report"):
+            if needle not in text:
+                action_bad.append(f"missing {needle}")
+        for ref in re.findall(r"uses:\s*([^\s#]+)", text):
+            if not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$", ref):
+                action_bad.append(f"unpinned uses {ref}")
+    if not action_readme.is_file():
+        action_bad.append("action/README.md missing")
+    else:
+        readme = action_readme.read_text(encoding="utf-8")
+        if "uses: shreyas-tech7/sentinel/action@" not in readme:
+            action_bad.append("action README missing workflow snippet")
+    report("S6 composite action file valid", not action_bad,
+           "; ".join(action_bad) if action_bad else "action/action.yml inputs/outputs/steps and action/README.md snippet valid")
+
+    # 28. pre-commit hook file
+    hook_bad: list[str] = []
+    hook_path = ROOT / "pre-commit-hooks.yaml"
+    if not hook_path.is_file():
+        hook_bad.append("pre-commit-hooks.yaml missing")
+    else:
+        htext = hook_path.read_text(encoding="utf-8")
+        checks = {
+            "id": r"(?m)^- id:\s*sentinel-gate\s*$",
+            "entry": r"(?m)^  entry:\s*sentinel gate\s*$",
+            "language": r"(?m)^  language:\s*python\s*$",
+            "pass_filenames": r"(?m)^  pass_filenames:\s*true\s*$",
+            "types": r"(?m)^  types:\s*\[text\]\s*$",
+            "name": r"(?m)^  name:\s*\S+",
+            "description": r"(?m)^  description:\s*\S+",
+        }
+        for field, pattern in checks.items():
+            if not re.search(pattern, htext):
+                hook_bad.append(f"bad or missing {field}")
+    report("S6 pre-commit hook file valid", not hook_bad,
+           "; ".join(hook_bad) if hook_bad else "pre-commit-hooks.yaml sentinel-gate fields valid")
+
+    # 29. install-hook in a temp git repo
+    install_bad: list[str] = []
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(ROOT)
+    with tempfile.TemporaryDirectory() as td:
+        repo = Path(td)
+        subprocess.run(["git", "init", "-q"], cwd=repo, check=True, capture_output=True, text=True)
+        pc = subprocess.run([sys.executable, "-m", "sentinel", "install-hook", "--pre-commit"],
+                            cwd=repo, env=env, capture_output=True, text=True, timeout=60)
+        if pc.returncode != 0 or "sentinel-gate" not in pc.stdout or "rev: v11.0.0" not in pc.stdout:
+            install_bad.append(f"--pre-commit exit {pc.returncode}")
+        plain = subprocess.run([sys.executable, "-m", "sentinel", "install-hook", "--plain"],
+                               cwd=repo, env=env, capture_output=True, text=True, timeout=60)
+        hook = repo / ".git" / "hooks" / "pre-commit"
+        if plain.returncode != 0 or not hook.is_file() or not os.access(hook, os.X_OK):
+            install_bad.append(f"--plain exit {plain.returncode}, hook={hook.is_file()}")
+        else:
+            (repo / "clean.py").write_text("def add(a, b):\n    return a + b\n", encoding="utf-8")
+            subprocess.run(["git", "add", "clean.py"], cwd=repo, check=True, capture_output=True, text=True)
+            clean = subprocess.run([str(hook)], cwd=repo, env=env, capture_output=True, text=True, timeout=60)
+            if clean.returncode != 0:
+                install_bad.append(f"clean hook exit {clean.returncode}")
+            (repo / "bad.sql").write_text("create table public.notes (\n  id uuid primary key,\n  body text\n);\n", encoding="utf-8")
+            subprocess.run(["git", "add", "bad.sql"], cwd=repo, check=True, capture_output=True, text=True)
+            bad = subprocess.run([str(hook)], cwd=repo, env=env, capture_output=True, text=True, timeout=60)
+            if bad.returncode == 0:
+                install_bad.append("blocked fixture passed the plain hook")
+    report("S6 install-hook works in a temp repo", not install_bad,
+           "; ".join(install_bad) if install_bad else "--pre-commit printed pinned block; --plain wrote hook; clean pass, blocked fixture exit non-zero")
+
+    # 30. owner audit table and raw JSON
+    audit_bad: list[str] = []
+    audit_path = ROOT / "docs" / "OWNER-AUDIT.md"
+    expected_repos = ["agentqueue", "toolshape", "malicious-url-detector", "tracefault", "gatedmind"]
+    if not audit_path.is_file():
+        audit_bad.append("docs/OWNER-AUDIT.md missing")
+    else:
+        audit_text = audit_path.read_text(encoding="utf-8")
+        if "| Findings by class |" not in audit_text:
+            audit_bad.append("missing findings-by-class column")
+        rows = [ln for ln in audit_text.splitlines()
+                if ln.startswith("| shreyas-tech7/")]
+        if len(rows) != 5:
+            audit_bad.append(f"table rows={len(rows)}")
+        summary_path = ROOT / "results" / "s6_owner_audit" / "summary.json"
+        expected_classes: dict[str, str] = {}
+        if summary_path.is_file():
+            try:
+                for srow in json.loads(summary_path.read_text(encoding="utf-8")).get("rows", []):
+                    expected_classes[srow["repo"]] = ", ".join(
+                        f"{k}: {v}" for k, v in sorted((srow.get("by_class") or {}).items())) or "-"
+            except (json.JSONDecodeError, KeyError):
+                audit_bad.append("bad summary.json")
+        else:
+            audit_bad.append("missing summary.json")
+        seen = []
+        for row in rows:
+            cells = [c.strip() for c in row.strip().strip("|").split("|")]
+            if cells:
+                seen.append(cells[0].rsplit("/", 1)[-1])
+            if "python -m sentinel gate" not in row:
+                audit_bad.append(f"row lacks command: {cells[:1]}")
+            if cells and len(cells) < 11:
+                audit_bad.append(f"row too short: {cells[:1]}")
+            if cells and expected_classes and cells[7] != expected_classes.get(cells[0], "-"):
+                audit_bad.append(f"class breakdown mismatch: {cells[:1]}")
+        if sorted(seen) != sorted(expected_repos):
+            audit_bad.append(f"repos={seen}")
+    for name in expected_repos:
+        raw = ROOT / "results" / "s6_owner_audit" / f"{name}.json"
+        if not raw.is_file():
+            audit_bad.append(f"missing raw JSON {name}.json")
+        else:
+            try:
+                json.loads(raw.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                audit_bad.append(f"bad raw JSON {name}.json")
+    report("S6 owner audit table has 5 rows with commands and raw JSON", not audit_bad,
+           "; ".join(audit_bad) if audit_bad else "5 repo rows with commands and full findings-by-class breakdown; raw JSON present and valid for all 5")
+
+    # 31. agent gate doc commands
+    doc_bad: list[str] = []
+    doc_path = ROOT / "docs" / "AGENT-GATE.md"
+    commands: list[str] = []
+    if not doc_path.is_file():
+        doc_bad.append("docs/AGENT-GATE.md missing")
+    else:
+        doc = doc_path.read_text(encoding="utf-8")
+        for token in (".sentinelignore", "`0`", "`1`", "`2`"):
+            if token not in doc:
+                doc_bad.append(f"missing {token}")
+        for block in re.findall(r"```bash\n(.*?)```", doc, re.S):
+            for line in block.splitlines():
+                line = line.strip()
+                if line and not line.startswith("#"):
+                    commands.append(line)
+        if len(commands) < 3:
+            doc_bad.append(f"commands found={len(commands)}")
+        for command in commands:
+            tokens = shlex.split(command)
+            if tokens[:3] == ["python", "-m", "sentinel"]:
+                subcommand = tokens[3]
+            elif tokens[0] == "sentinel":
+                subcommand = tokens[1]
+            else:
+                doc_bad.append(f"unexpected command {command}")
+                continue
+            proc = subprocess.run([sys.executable, "-m", "sentinel", subcommand, "--help"],
+                                  cwd=ROOT, capture_output=True, text=True, timeout=60)
+            if proc.returncode != 0:
+                doc_bad.append(f"help failed for {command}")
+    report("S6 agent gate doc commands exist and run", not doc_bad,
+           "; ".join(doc_bad) if doc_bad else f"{len(commands)} doc commands run with --help; exit codes and .sentinelignore documented")
 
 
 def main() -> int:
@@ -679,6 +863,9 @@ def main() -> int:
            f"unit {s5['unit_tests']['ran']} ok={s5['unit_tests']['ok']}, "
            f"validation {s5['validation_tests']['ran']} ok={s5['validation_tests']['ok']}")
 
+    # ── S6 scope ────────────────────────────────────────────────────────
+    check_s6_scope()
+
     checks = subprocess.run([sys.executable, "scripts/finish_check.py"], cwd=ROOT,
                             capture_output=True, text=True, timeout=900)
     tail = [ln for ln in (checks.stdout or "").strip().splitlines() if ln.startswith("[")]
@@ -686,12 +873,12 @@ def main() -> int:
            f"exit {checks.returncode}; " + ("; ".join(tail[-3:]) if tail else (checks.stderr or "").strip()[-200:]))
 
     print("[SKIP] cross-family judge: .github/workflows/judge.yml in TITAN-Runner needs a provider key (owner has not added one)")
-    print("[SKIP] V1 / Track T checks: not in S2/S3/S4/S5 scope")
+    print("[SKIP] V1 / Track T checks: not in S2/S3/S4/S5/S6 scope")
 
     if failures:
         print(f"finish_check_v11: FAILED ({len(failures)} check(s): {', '.join(failures)})")
         return 1
-    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 + S4 + S5 scope)")
+    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 + S4 + S5 + S6 scope)")
     return 0
 
 

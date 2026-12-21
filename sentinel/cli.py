@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .gate import GateError, gate
+from .gate import GateError, gate, summarize
 from .scanner import scan_report
 from .sarif import to_sarif
 
@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
                       help="only report findings at or above this severity")
 
     gate_p = sub.add_parser("gate", help="pass or block on Critical/High findings (0 pass, 1 block, 2 error)")
-    gate_p.add_argument("path", type=Path, help="file or directory to scan")
+    gate_p.add_argument("path", nargs="+", type=Path, metavar="PATH", help="file or directory to scan")
     gate_p.add_argument("--json", action="store_true", help="print the full JSON result to stdout")
     gate_p.add_argument("--sarif", type=Path, help="write a SARIF 2.1.0 report here")
     gate_p.add_argument("--changed-only", metavar="BASE", default=None,
@@ -131,6 +131,13 @@ def main(argv: list[str] | None = None) -> int:
     exp_p.add_argument("--json", action="store_true", help="print JSON")
 
     sub.add_parser("mcp", help="run the MCP server over stdio (same as python -m sentinel.mcp)")
+
+    hook_p = sub.add_parser("install-hook", help="install pre-commit wiring for the gate")
+    hook_mode = hook_p.add_mutually_exclusive_group(required=True)
+    hook_mode.add_argument("--pre-commit", action="store_true",
+                           help="print the .pre-commit-config.yaml block with the pinned rev")
+    hook_mode.add_argument("--plain", action="store_true",
+                           help="write .git/hooks/pre-commit for staged files")
 
     args = ap.parse_args(argv)
 
@@ -153,10 +160,40 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "gate":
         try:
-            result = gate(args.path, changed_only=args.changed_only)
+            results = [gate(p, changed_only=args.changed_only) for p in args.path]
         except GateError as exc:
             print(f"sentinel gate error: {exc}", file=sys.stderr)
             return 2
+        if len(results) == 1:
+            result = results[0]
+        else:
+            findings = [f for r in results for f in r["findings"]]
+            blocking = [f for r in results for f in r["blocking"]]
+            changed_files = None
+            if args.changed_only:
+                changed_files = [p for r in results for p in (r.get("changed_files") or [])]
+            result = {
+                "tool": "sentinel",
+                "version": __version__,
+                "mode": "gate",
+                "target": " ".join(str(p) for p in args.path),
+                "changed_only": args.changed_only,
+                "changed_files": changed_files,
+                "verdict": "block" if blocking else "pass",
+                "exit_code": 1 if blocking else 0,
+                "summary": summarize(findings),
+                "blocking": blocking,
+                "findings": findings,
+                "ignored_count": sum(int(r.get("ignored_count", 0)) for r in results),
+                "stats": {
+                    "files_scanned": sum(r["stats"].get("files_scanned", 0) for r in results),
+                    "lines_scanned": sum(r["stats"].get("lines_scanned", 0) for r in results),
+                    "findings": len(findings),
+                    "skipped": [],
+                    "duration_seconds": round(sum(r["stats"].get("duration_seconds", 0.0) for r in results), 3),
+                    "scanner_version": __version__,
+                },
+            }
         if args.sarif:
             args.sarif.parent.mkdir(parents=True, exist_ok=True)
             args.sarif.write_text(json.dumps(to_sarif(result), indent=2) + "\n", encoding="utf-8")
@@ -197,6 +234,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "mcp":
         from .mcp import main as mcp_main
         return mcp_main()
+
+    if args.command == "install-hook":
+        from .hooks import HookError, install_plain_hook, pre_commit_block
+        if args.pre_commit:
+            sys.stdout.write(pre_commit_block())
+            return 0
+        try:
+            print(install_plain_hook())
+        except HookError as exc:
+            print(f"sentinel install-hook error: {exc}", file=sys.stderr)
+            return 2
+        return 0
 
     return 1
 

@@ -1,0 +1,151 @@
+{
+  "tool": "sentinel",
+  "version": "4.1.0",
+  "mode": "gate",
+  "target": "/tmp/sentinel-s6-owner-audit/gatedmind",
+  "changed_only": null,
+  "changed_files": null,
+  "verdict": "block",
+  "exit_code": 1,
+  "summary": {
+    "total": 5,
+    "critical": 0,
+    "high": 5,
+    "medium": 0,
+    "low": 0,
+    "blocking": 5
+  },
+  "blocking": [
+    {
+      "rule_id": "SENT-INJ-07/SSRF",
+      "vuln_class": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "docs/assets/demo.js",
+      "line": 37,
+      "message": "SSRF: attacker-controlled URL fetched server-side without allowlist validation (outbound request URL derived from attacker-controlled data without allowlist)",
+      "snippet": "fetch(base)",
+      "language": "js"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "src/gatedmind/bm25.py",
+      "line": 11,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"[a-z0-9]+\"\u2026))",
+      "snippet": "_TOKEN = re.compile(r\"[a-z0-9]+\")",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_bm25_sets.py",
+      "line": 36,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"b.sqlite\"\u2026))",
+      "snippet": "secret = Index(build(_org_with_secret(org), tmp_path / \"b.sqlite\"))",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_leaks.py",
+      "line": 61,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"[d1] fine.\\nSummary: secret: VAL-1\"\u2026))",
+      "snippet": "res = Result(\"[d1] fine.\\nSummary: secret: VAL-1\", [\"d1\"], [0], 0, 1.0)",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_ship.py",
+      "line": 46,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"vars.PUBLISH_PYPI == '\u2026))",
+      "snippet": "assert \"vars.PUBLISH_PYPI == 'true'\" in text and \"id-token: write\" in text",
+      "language": "py"
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "SENT-INJ-07/SSRF",
+      "vuln_class": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "docs/assets/demo.js",
+      "line": 37,
+      "message": "SSRF: attacker-controlled URL fetched server-side without allowlist validation (outbound request URL derived from attacker-controlled data without allowlist)",
+      "snippet": "fetch(base)",
+      "language": "js"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "src/gatedmind/bm25.py",
+      "line": 11,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"[a-z0-9]+\"\u2026))",
+      "snippet": "_TOKEN = re.compile(r\"[a-z0-9]+\")",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_bm25_sets.py",
+      "line": 36,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"b.sqlite\"\u2026))",
+      "snippet": "secret = Index(build(_org_with_secret(org), tmp_path / \"b.sqlite\"))",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_leaks.py",
+      "line": 61,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"[d1] fine.\\nSummary: secret: VAL-1\"\u2026))",
+      "snippet": "res = Result(\"[d1] fine.\\nSummary: secret: VAL-1\", [\"d1\"], [0], 0, 1.0)",
+      "language": "py"
+    },
+    {
+      "rule_id": "SENT-SECRET-01/KEY",
+      "vuln_class": "hardcoded_secrets",
+      "cwe": "CWE-798",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "tests/test_ship.py",
+      "line": 46,
+      "message": "Hard-coded secret: credential committed in source instead of a secret store (credential-shaped name assigned a literal value (\"vars.PUBLISH_PYPI == '\u2026))",
+      "snippet": "assert \"vars.PUBLISH_PYPI == 'true'\" in text and \"id-token: write\" in text",
+      "language": "py"
+    }
+  ],
+  "ignored_count": 0,
+  "stats": {
+    "files_scanned": 112,
+    "lines_scanned": 103462,
+    "findings": 5,
+    "skipped": [],
+    "duration_seconds": 0.435,
+    "scanner_version": "4.1.0"
+  }
+}

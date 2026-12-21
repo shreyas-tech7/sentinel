@@ -9,6 +9,7 @@ Status: draft. Do not publish without owner approval.
 - Proof and fix coverage for 14 V classes and 7 core classes, with a fail-then-pass proof test for every Critical/High fix.
 - Fix safety guard: a finding stays open and logs why when its proof cannot run.
 - A new 10-app S5 blind holdout across 5 stacks, with 2 apps per stack and labels written after the baseline blind scan finished.
+- S6 guard for owner repos: composite action `action/action.yml`, root `pre-commit-hooks.yaml`, `sentinel install-hook`, `docs/AGENT-GATE.md`, read-only owner audit and an open wiring PR on `shreyas-tech7/agentqueue` (#30).
 
 ## S5 blind holdout
 
@@ -49,6 +50,24 @@ SENTINEL recall is 1.0000 vs combined 0.1786, a 5.5991x multiple. Target is 3x o
 S4 8-app bench gate: 0.357 s. Command: `python scripts/run_s4_checks.py` (gate command `python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>`).
 S5 blind holdout gate: 0.306 s. Command: `python -m sentinel gate bench/s5_blind/apps`.
 
+## Owner repo guard (S6)
+
+Composite action: `action/action.yml` with inputs `path` (default `.`), `changed-only` (default `false`), `fail-on` (default `high`), `python-version` (default `3.11`), `version` (pip install target, default this repo at the called action ref) and `report` (default `sentinel-report.json`). Outputs: `findings` and `blocked`. Test: `python -m unittest tests.test_s6_guard -v`.
+
+Pre-commit hook: root `pre-commit-hooks.yaml` defines `sentinel-gate` with `language: python`, `entry: sentinel gate`, `pass_filenames: true` and `types: [text]`. Install with `sentinel install-hook --pre-commit` or `sentinel install-hook --plain`. The plain hook backs up an existing hook as `.git/hooks/.pre-commit.sentinel-backup`. Agent brief: `docs/AGENT-GATE.md`. False positives need an exact `.sentinelignore` line `path/to/file:line RULE_ID`.
+
+Read-only owner audit command: `python scripts/run_owner_audit.py`. Raw JSON: `results/s6_owner_audit/`. Table: `docs/OWNER-AUDIT.md`. Five rows:
+
+| Repo | Seconds | Critical | High | Medium | Low | Findings by class | Top class |
+|---|---:|---:|---:|---:|---:|---|---|
+| shreyas-tech7/agentqueue | 0.557 | 0 | 2 | 0 | 0 | hardcoded_secrets: 2 | hardcoded_secrets |
+| shreyas-tech7/toolshape | 0.629 | 0 | 2 | 0 | 0 | hardcoded_secrets: 2 | hardcoded_secrets |
+| shreyas-tech7/malicious-url-detector | 0.591 | 0 | 2 | 0 | 0 | hardcoded_secrets: 1, vibe_rls_open: 1 | hardcoded_secrets |
+| shreyas-tech7/tracefault | 0.526 | 0 | 1 | 0 | 0 | path_traversal: 1 | path_traversal |
+| shreyas-tech7/gatedmind | 0.712 | 0 | 5 | 0 | 0 | hardcoded_secrets: 4, ssrf: 1 | hardcoded_secrets |
+
+Wiring proof: open PR https://github.com/shreyas-tech7/agentqueue/pull/30 on branch `sentinel/s6-hook` adds only `.pre-commit-config.yaml` and one README comment line. The owner merges it. Gate on that PR diff: exit 0, verdict pass, 0 findings in the changed files. No other owner repo was changed.
+
 ## Known limits
 
 - Fix mode auto-fixes Critical and High findings only. Medium V03, V11 and V13 fixers exist and have proof tests.
@@ -65,6 +84,7 @@ S5 blind holdout gate: 0.306 s. Command: `python -m sentinel gate bench/s5_blind
 3. Use `python -m sentinel fix <path> --write` for Critical/High fixes with proof checks.
 4. Start the MCP server with `python -m sentinel.mcp` if your agent client uses MCP.
 5. Reinstall the agent skill with `npx -y skills add shreyas-tech7/sentinel --skill sentinel` if you use the skill.
-6. Run `python scripts/finish_check.py` and `python scripts/finish_check_v11.py` to verify a checkout.
+6. Install the pre-commit hook with `sentinel install-hook --pre-commit` or `sentinel install-hook --plain`, or call `shreyas-tech7/sentinel/action@<tag>` in CI.
+7. Run `python scripts/finish_check.py` and `python scripts/finish_check_v11.py` to verify a checkout.
 
 Scanner version: `4.1.0`. Rules frozen at `v11-rules-frozen`.

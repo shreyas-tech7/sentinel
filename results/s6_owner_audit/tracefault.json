@@ -1,0 +1,55 @@
+{
+  "tool": "sentinel",
+  "version": "4.1.0",
+  "mode": "gate",
+  "target": "/tmp/sentinel-s6-owner-audit/tracefault",
+  "changed_only": null,
+  "changed_files": null,
+  "verdict": "block",
+  "exit_code": 1,
+  "summary": {
+    "total": 1,
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "blocking": 1
+  },
+  "blocking": [
+    {
+      "rule_id": "SENT-INJ-10/PATH",
+      "vuln_class": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "scripts/record_plan.py",
+      "line": 14,
+      "message": "Path traversal: attacker-controlled data used as a filesystem path without containment (filesystem path built from attacker-controlled data without containment check)",
+      "snippet": "req = json.load(open(sys.argv[1] if len(sys.argv) > 1 else \"record/request.json\"))",
+      "language": "py"
+    }
+  ],
+  "findings": [
+    {
+      "rule_id": "SENT-INJ-10/PATH",
+      "vuln_class": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "scripts/record_plan.py",
+      "line": 14,
+      "message": "Path traversal: attacker-controlled data used as a filesystem path without containment (filesystem path built from attacker-controlled data without containment check)",
+      "snippet": "req = json.load(open(sys.argv[1] if len(sys.argv) > 1 else \"record/request.json\"))",
+      "language": "py"
+    }
+  ],
+  "ignored_count": 0,
+  "stats": {
+    "files_scanned": 89,
+    "lines_scanned": 13444,
+    "findings": 1,
+    "skipped": [],
+    "duration_seconds": 0.259,
+    "scanner_version": "4.1.0"
+  }
+}
