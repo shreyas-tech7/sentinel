@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-04",
+  "stack": "go-nethttp",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-04/main.go",
+      "class": "command_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 47,
+      "evidence": "host from r.FormValue is concatenated into the sh -c ping command passed to exec.Command",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/stacks/apps/s3-04/main.go",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 25,
+      "evidence": "route from r.URL.Query is formatted into the SQL string on line 24 and executed by db.Query",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

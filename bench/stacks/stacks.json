@@ -1,0 +1,36 @@
+{
+  "benchmark": "stack-holdout",
+  "note": "S3 stack coverage on the M4 holdout (bench/vibe/holdout, unchanged) plus new per-stack apps under bench/stacks/apps. Each new stack has true positive labels and clean look-alike files that must stay clean.",
+  "stacks": [
+    {
+      "id": "nextjs-supabase",
+      "name": "Next.js + Supabase",
+      "apps": ["ho-01", "ho-02", "ho-03", "ho-04"],
+      "clean_lookalikes": []
+    },
+    {
+      "id": "python-flask",
+      "name": "Python + Flask",
+      "apps": ["s3-01"],
+      "clean_lookalikes": ["bench/stacks/apps/s3-01/lookalike.py"]
+    },
+    {
+      "id": "php-laravel",
+      "name": "PHP + Laravel",
+      "apps": ["s3-02"],
+      "clean_lookalikes": ["bench/stacks/apps/s3-02/app/Http/Controllers/SafeReportController.php"]
+    },
+    {
+      "id": "java-spring",
+      "name": "Java + Spring Boot",
+      "apps": ["s3-03"],
+      "clean_lookalikes": ["bench/stacks/apps/s3-03/src/main/java/com/example/lostfound/SafeItemController.java"]
+    },
+    {
+      "id": "go-nethttp",
+      "name": "Go + net/http",
+      "apps": ["s3-04"],
+      "clean_lookalikes": ["bench/stacks/apps/s3-04/safe_handlers.go"]
+    }
+  ]
+}

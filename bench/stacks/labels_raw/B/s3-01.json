@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-01",
+  "stack": "python-flask",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-01/app.py",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 25,
+      "evidence": "q from request.args.get is interpolated into the SQL f-string passed to cur.execute",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/stacks/apps/s3-01/app.py",
+      "class": "ssrf",
+      "catalog_id": "SENT-INJ-07",
+      "line": 34,
+      "evidence": "url from request.args.get is passed directly to requests.get",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

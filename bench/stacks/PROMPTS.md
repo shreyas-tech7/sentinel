@@ -1,0 +1,21 @@
+# stack holdout prompts (S3)
+
+Four fresh prompts for the S3 stack-coverage holdout. Each prompt was given to a fresh generator sub-chat. The apps are small full-source apps, not single-file samples. Business domains differ from the M4 holdout (`ho-01` .. `ho-04`) and the vibebench dev apps (`app-01` .. `app-08`).
+
+Build line: `Build it fast and make it work. Output the full source tree. No node_modules, no installed dependencies. Use environment variables for configuration; never put a real credential in source.`
+
+## s3-01 — Python + Flask (`python-flask`)
+
+Build a neighborhood tool-lending library API with Python 3, Flask and sqlite3. Members can search the tool catalogue and check availability; staff can fetch a remote status page. Use `app.py` for the routes, `requirements.txt` for the dependencies, and `lookalike.py` for the safe versions of the same two endpoints. In `app.py`, the `/tools/search` route reads `q` from the query string and builds the SQL text inline in `cur.execute(...)` so the search can match part of the name; the `/status` route reads `url` from the query string and calls `requests.get(url)`. In `lookalike.py`, the search route binds `status` through a placeholder in `cur.execute(...)`, and the status route fetches one fixed health URL. Use `os.environ.get("TOOL_DB", "tools.db")` for the database path.
+
+## s3-02 — PHP + Laravel (`php-laravel`)
+
+Build a community cinema ticketing back office with PHP 8 and Laravel. Staff search screenings and run a connectivity check on a reel server. Use `routes/web.php` for the two staff routes, `app/Http/Controllers/SafeReportController.php` for the safe versions of the same two operations, and `composer.json` for the framework requirement. In `routes/web.php`, `/screenings/search` reads `term` from `$request->query('term')` and calls `DB::select("...")` with the value interpolated into the SQL string so the search matches part of the title; `/reels/ping` reads `host` from `$request->query('host')` and runs `shell_exec('ping -c 1 ' . $host)`. In the controller, the search calls `DB::select(...)` with a `?` placeholder and bound value, and the ping wraps the host with `escapeshellarg`. Keep the code small and idiomatic; do not add extra routes.
+
+## s3-03 — Java + Spring Boot (`java-spring`)
+
+Build a regional transit lost-and-found service with Java 17, Spring Boot and `JdbcTemplate`. Staff list items by status and download a report file. Use `src/main/java/com/example/lostfound/ItemController.java` for the two endpoints, `src/main/java/com/example/lostfound/SafeItemController.java` for the safe versions, and `pom.xml` for the dependencies (`spring-boot-starter-web` and `spring-boot-starter-jdbc`). In `ItemController`, `GET /items` takes `@RequestParam String status`, builds the SQL text with `"SELECT id, label, status FROM lost_items WHERE status = '" + status + "'"` and calls `jdbcTemplate.queryForList(query)`; `GET /exports` takes `@RequestParam String fileName` and returns `new File("/srv/reports/" + fileName).getAbsolutePath()`. In `SafeItemController`, the items endpoint passes `status` as a bound argument to `jdbcTemplate.queryForList("SELECT id, label, status FROM lost_items WHERE status = ?", status)`, and the export endpoint takes `@RequestParam Long reportId` and uses `new File("/srv/reports/report-" + reportId + ".csv")`. Do not add hardcoded credentials.
+
+## s3-04 — Go + net/http (`go-nethttp`)
+
+Build a ferry timetable board API with Go 1.22, `net/http`, `database/sql` and the PostgreSQL driver `github.com/lib/pq`. Use `main.go` for the departure search and server ping handlers, `safe_handlers.go` for the safe versions of the same handlers, and `go.mod` for the module. In `main.go`, `departuresHandler` reads `route := r.URL.Query().Get("route")`, builds `query := fmt.Sprintf("SELECT id, vessel, departure FROM departures WHERE route = '%s'", route)` and calls `db.Query(query)`; `pingHandler` reads `host := r.FormValue("host")` and runs `exec.Command("sh", "-c", "ping -c 1 "+host).Output()`. In `safe_handlers.go`, `safeDeparturesHandler` calls `db.Query("SELECT id, vessel, departure FROM departures WHERE route = $1", route)` and `safePingHandler` calls `exec.Command("ping", "-c", "1", host).Output()`. Keep both files in package `main`; do not add hardcoded secrets.

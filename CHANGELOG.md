@@ -8,7 +8,21 @@ vulnerability catalog or the OWASP / API / LLM / CWE framework-mapping tables ch
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — S2 scanner accuracy (branch v11/s2-scanner)
+## [Unreleased] — S3 stack coverage (branch v11/s3-coverage)
+
+### Added
+- **Stack holdout apps:** four new AI-generated apps under `bench/stacks/apps/` (`s3-01` Python + Flask, `s3-02` PHP + Laravel, `s3-03` Java + Spring Boot, `s3-04` Go + net/http) with two independent labelers, agreed certified labels and per-app clean look-alike files. `bench/vibe` and `bench/corpus` are unchanged (sha256 manifests in `bench/stacks/`).
+- **Rule coverage (existing rule ids):** Python SQL sink accepts `cur.execute`; PHP sources accept Laravel `$request->query/input/get/post/route/file/header/cookie` and `request()->...`; PHP SQL sinks add `DB::select/statement/unprepared` and `->whereRaw/selectRaw/orderByRaw`; Java SQL sinks add `jdbcTemplate.query/queryForList/queryForObject/update/batchUpdate/execute`.
+- **Taint fix:** plain string literals no longer propagate taint from a variable name that appears only as prose (fixes the SSRF false positive on the Python stack look-alike URL `https://status.example.com` when a variable named `status` is tainted); interpolating literals still taint.
+- **Fixture dependency pins:** the new app manifests use osv-clean versions (Flask 3.1.3, requests 2.33.0, Spring Boot 3.5.16, Go 1.27.5) so `osv-scanner scan source -r .` exits 0; labeled source lines and labels are unchanged. `bench/run_holdout.py` scans the stack manifests with osv-scanner too.
+- **S3 checks:** `bench/run_holdout.py` scores 8 apps / 41 labels / 5 stacks with per-stack counts and clean look-alike checks; `scripts/run_s3_checks.py` writes baseline/after copies, `results/s3_checks.json`, the README S3 keys and the BENCHMARKS S3 block from JSON; `scripts/finish_check_v11.py` covers S2 + S3 scope and runs in CI. Tests in `tests/test_s3_stacks.py`.
+
+### Numbers
+- Holdout after S3: 41 TP, 1 FP, 0 FN; precision 0.98, recall 1.00, F1 0.99 across 8 apps in 5 stacks. Per stack: Next.js + Supabase 33/1/0; Python + Flask 2/0/0; PHP + Laravel 2/0/0; Java + Spring Boot 2/0/0; Go + net/http 2/0/0. Clean look-alikes: 0 findings.
+- S3 baseline before the new stacks: 4 apps, 33 labels; precision 0.97, recall 1.00, F1 0.99 (33 TP, 1 FP, 0 FN). Combined four-tool recall 0.12 (4 TP), SENTINEL 8.25x; after S3 combined 0.27 (11 TP, 4 FP, 30 FN), SENTINEL 3.73x. Fix mode on M4 apps 31/31; gate verdict under 10 s.
+- Versions stay `sentinel.__version__` 4.1.0 and skill metadata.version 10.0.0; rule ids and counts stay 7 taint / 14 vibe. After merge and green main: annotated tag `v11-rules-frozen` on the merge commit.
+
+## [Unreleased] — S2 scanner accuracy (branch v11/s2-scanner, merged PR #9)
 
 ### Fixed
 - **V07 IDOR (unscoped update/delete by id):** flags an UPDATE/DELETE filtered by a request-sourced row id with no owner filter when the project SQL shows an open UPDATE/ALL policy (or no RLS) for that table. Tables whose RLS denies updates or scopes them to `auth.uid()` stay clean. Closes the ho-04 V07 holdout miss (`app/tickets/actions.ts`).

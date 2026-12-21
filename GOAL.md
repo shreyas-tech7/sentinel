@@ -1,10 +1,10 @@
-# GOAL.md: SENTINEL v11 S2 (scanner accuracy)
+# GOAL.md: SENTINEL v11 S3 (stack coverage, then freeze the rules)
 
 Read AGENTS.md before you do anything.
 
-GOAL: Close the two blind-holdout misses from v10 without weakening tests or labels: ho-04 V07 (`ticket_id` update with no owner check) and ho-04 V03 (`FOR UPDATE USING (true)` with no WITH CHECK). Test-first, generalise the rules, keep stdlib Python only, keep rule ids and versions unchanged, and keep `bench/corpus` and `bench/vibe` untouched.
-FINISH WHEN: `python scripts/run_s2_checks.py` exits 0, `python scripts/finish_check.py` exits 0, `python scripts/finish_check_v11.py` exits 0 for the S2 scope, and all tests pass.
-ROLE: execution assistant for Track S (SENTINEL), milestone S2 only. Judge: fresh sub-chat, same model family (cross-family judge in TITAN-Runner waits for an owner provider key).
+GOAL: Add rule coverage for at least five stacks in total so the blind holdout has >= 5 stacks, add real AI-generated app fixtures under `bench/stacks/` (at least one true positive and one clean look-alike per new stack), keep the v10/S2 stacks and labels unchanged, and keep rule ids, rule counts and versions unchanged. Test-first, stdlib Python only, no `bench/corpus` or `bench/vibe` edits. After merge and green main, tag the merge commit `v11-rules-frozen` (no release).
+FINISH WHEN: `python scripts/run_s3_checks.py` exits 0, `python scripts/finish_check.py` exits 0, `python scripts/finish_check_v11.py` exits 0 for the S2 + S3 scope, and all tests pass; PR merged under the MERGE RULE and tag `v11-rules-frozen` on the merge commit.
+ROLE: execution assistant for Track S (SENTINEL), milestone S3 only. Judge: fresh sub-chat, same model family when no provider key is available (cross-family judge in TITAN-Runner waits for an owner provider key).
 CHECKS:
 - baseline recorded first in `results/s2_baseline_*.json`; after JSON in `results/vibebench_holdout.json` and `results/headtohead_holdout.json`; both copied in `results/`
 - holdout recall >= 0.90 and precision >= 0.95; recall >= 3x combined recall of semgrep + gitleaks + osv-scanner + trufflehog
@@ -18,6 +18,11 @@ STOP RULES:
 - Open one PR to main from branch `v11/s2-scanner`; merge only under the MERGE RULE. Never push to main directly.
 
 ---
+
+## Previous milestone (v11 S2, merged)
+
+GOAL: Close the two blind-holdout misses from v10 without weakening tests or labels: ho-04 V07 (`ticket_id` update with no owner check) and ho-04 V03 (`FOR UPDATE USING (true)` with no WITH CHECK). Rule ids and versions unchanged; `bench/corpus` and `bench/vibe` untouched.
+Result: merged in PR #9 at `afc0b353592e9e46f0492beeaaa288ead96e1b41`; holdout 33 TP, 1 FP, 0 FN (P 0.97, R 1.00), combined tools 0.12, SENTINEL 8.25x; fix 31/31; main checks 3/3 green.
 
 ## Previous milestone (v11 S1, merged)
 

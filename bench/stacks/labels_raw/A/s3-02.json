@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-02",
+  "stack": "php-laravel",
+  "labeler": "A",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:A",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-02/routes/web.php",
+      "class": "command_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 15,
+      "evidence": "shell_exec('ping -c 1 ' . $host) passes $host from $request->query('host') to a shell command with no escaping",
+      "decided": true,
+      "certified_by": "labeler:A"
+    },
+    {
+      "file": "bench/stacks/apps/s3-02/routes/web.php",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 9,
+      "evidence": "DB::select(\"SELECT id, title, starts_at FROM screenings WHERE title LIKE '%$term%'\") interpolates $term from $request->query('term') into the SQL string",
+      "decided": true,
+      "certified_by": "labeler:A"
+    }
+  ]
+}
