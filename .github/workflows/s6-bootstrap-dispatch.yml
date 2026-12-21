@@ -13,7 +13,11 @@ jobs:
           fetch-depth: 0
       - name: Download and verify patch
         run: |
-          curl -fsSL https://tmpfiles.org/dl/wEAPhjRyNsaM/s6_patch.diff -o /tmp/s6.patch
+          set -euo pipefail
+          page=$(curl -fsSL https://tmpfiles.org/wEAPhjRyNsaM/s6_patch.diff)
+          url=$(printf '%s' "$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+/wEAPhjRyNsaM/s6_patch.diff' | head -n 1)
+          test -n "$url"
+          curl -fsSL "$url" -o /tmp/s6.patch
           echo "d9063794dde5ce413ee53a20e4158eb16921b4661bb725c608a74bb0ab12291d  /tmp/s6.patch" | sha256sum -c -
       - name: Apply patch, update draft release and push
         env:
