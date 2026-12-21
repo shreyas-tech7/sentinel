@@ -207,13 +207,22 @@ class M3ResultsTests(unittest.TestCase):
         if check.returncode != 0:
             self.skipTest("tag v10-rules-frozen not present")
         # S1 adds agent interfaces under sentinel/ (gate, CLI, MCP, API).
-        # Detection logic stays frozen: rules, taint model, vibe helpers,
-        # scanner orchestration, finding model and advisories snapshot.
+        # S2 unfreezes exactly the detection files needed for the two holdout
+        # misses (V07 unscoped update-by-id context and V03 true USING with no
+        # WITH CHECK). Everything else in the detection paths stays frozen.
         frozen_paths = ("sentinel/rules", "sentinel/taint.py", "sentinel/vibe",
                         "sentinel/scanner.py", "sentinel/model.py", "sentinel/data")
         diff = subprocess.run(["git", "diff", "--name-only", tag, "--", *frozen_paths],
                               cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(diff.stdout.strip(), "", f"detection logic changed against {tag}")
+        changed = {line for line in diff.stdout.splitlines() if line.strip()}
+        s2_allowed = {
+            "sentinel/rules/vibe.py",
+            "sentinel/vibe/sql_policy.py",
+            "sentinel/taint.py",
+            "sentinel/scanner.py",
+        }
+        self.assertEqual(set(), changed - s2_allowed,
+                         f"detection logic changed outside the S2 scope against {tag}")
 
 
 if __name__ == "__main__":

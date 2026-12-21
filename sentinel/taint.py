@@ -290,6 +290,8 @@ class FileContext:
     var_kinds: dict[str, str] = field(default_factory=dict)  # var -> source|string|string_quoted
     has_allowlist_guard: bool = False                        # file contains allowlist/containment check
     rls_enabled: set[str] = field(default_factory=set)       # tables with RLS enabled anywhere in the scanned tree
+    open_update_tables: set[str] = field(default_factory=set)  # tables with an open UPDATE/ALL policy or no RLS in the project
+    table_owner_columns: dict[str, str] = field(default_factory=dict)  # table -> owner column found in project SQL
 
     def line(self, index0: int) -> str:
         if 0 <= index0 < len(self.lines):
@@ -298,10 +300,14 @@ class FileContext:
 
 
 def build_context(path: str, language: str, text: str,
-                  rls_enabled: set[str] | None = None) -> FileContext:
+                  rls_enabled: set[str] | None = None,
+                  open_update_tables: set[str] | None = None,
+                  table_owner_columns: dict[str, str] | None = None) -> FileContext:
     lines = [l[:_MAX_LINE_LEN] for l in text.splitlines()]
     ctx = FileContext(path=path, language=language, lines=lines,
-                      rls_enabled=set(rls_enabled or ()))
+                      rls_enabled=set(rls_enabled or ()),
+                      open_update_tables=set(open_update_tables or ()),
+                      table_owner_columns=dict(table_owner_columns or {}))
     if language in TAINT_SOURCES:
         _propagate_taint(ctx)
     return ctx

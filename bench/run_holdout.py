@@ -8,7 +8,7 @@ Inputs:
 
 Outputs:
   results/vibebench_holdout.json               SENTINEL score + fix mode proof + misses
-  results/headtohead_holdout.json              SENTINEL + semgrep + gitleaks + osv + combined
+  results/headtohead_holdout.json              SENTINEL + semgrep + gitleaks + osv + trufflehog + combined
   bench/vibe/holdout/MANIFEST.sha256           sha256 of every holdout file
 
 The scanner is imported from sentinel/ unchanged; nothing under sentinel/ is
@@ -81,6 +81,10 @@ def run_semgrep_holdout(tmap: dict) -> list[dict]:
 
 def run_gitleaks_holdout(tmap: dict) -> list[dict]:
     return vb.run_gitleaks(TARGET_REL, tmap)
+
+
+def run_trufflehog_holdout(tmap: dict) -> list[dict]:
+    return vb.run_trufflehog(TARGET_REL, tmap)
 
 
 def run_osv_holdout(tmap: dict) -> list[dict]:
@@ -234,7 +238,7 @@ def main() -> int:
             "generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "release_version": sm.__dict__.get("SKILL_VERSION", "10.0.0"),
             "scanner_version": SENTINEL_VERSION,
-            "scanner_code_frozen_at": "v10-rules-frozen (3004bb9a)",
+            "scanner_code_frozen_at": "v10-rules-frozen (3004bb9a) + S2 fixes for V07 update-by-id and V03 true USING with no WITH CHECK",
             "apps": len(APPS),
             "app_ids": APPS,
             "labels": len(truth),
@@ -260,6 +264,7 @@ def main() -> int:
         "semgrep": run_semgrep_holdout(tmap),
         "gitleaks": run_gitleaks_holdout(tmap),
         "osv": run_osv_holdout(tmap),
+        "trufflehog": run_trufflehog_holdout(tmap),
     }
     tool_scores = {name: vb.score(preds, truth, classes, line_match=True) for name, preds in tool_preds.items()}
     comb_preds = combined(list(tool_preds.values()))
@@ -272,8 +277,8 @@ def main() -> int:
             "apps": len(APPS),
             "labels": len(truth),
             "matching": "file + class + line within 5",
-            "tools": ["semgrep", "gitleaks", "osv-scanner"],
-            "combined_rule": "union of predictions from semgrep, gitleaks and osv-scanner, de-duplicated on file+class+line",
+            "tools": ["semgrep", "gitleaks", "osv-scanner", "trufflehog"],
+            "combined_rule": "union of predictions from semgrep, gitleaks, osv-scanner and trufflehog, de-duplicated on file+class+line",
         },
         "sentinel": s_score,
         "tools": tool_scores,
@@ -284,6 +289,7 @@ def main() -> int:
                 "semgrep": tool_scores["semgrep"]["overall"]["recall"],
                 "gitleaks": tool_scores["gitleaks"]["overall"]["recall"],
                 "osv": tool_scores["osv"]["overall"]["recall"],
+                "trufflehog": tool_scores["trufflehog"]["overall"]["recall"],
                 "combined": comb_score["overall"]["recall"],
             },
             "precision_overall": {
@@ -291,6 +297,7 @@ def main() -> int:
                 "semgrep": tool_scores["semgrep"]["overall"]["precision"],
                 "gitleaks": tool_scores["gitleaks"]["overall"]["precision"],
                 "osv": tool_scores["osv"]["overall"]["precision"],
+                "trufflehog": tool_scores["trufflehog"]["overall"]["precision"],
                 "combined": comb_score["overall"]["precision"],
             },
         },
@@ -303,6 +310,7 @@ def main() -> int:
         "tools_combined_recall": cb["recall"],
         "recall_ratio": ratio,
         "sentinel_at_least_2x_tools": bool(cb["recall"] > 0 and sb["recall"] >= 2 * cb["recall"]),
+        "sentinel_at_least_3x_tools": bool(cb["recall"] > 0 and sb["recall"] >= 3 * cb["recall"]),
     }
     write_json(RESULTS / "headtohead_holdout.json", h2h)
     write_manifest()

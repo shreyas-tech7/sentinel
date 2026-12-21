@@ -169,7 +169,7 @@ def run_sentinel(target_rel: str) -> list[dict]:
 
 # ── Baseline tools ────────────────────────────────────────────────────
 
-TOOL_BINARIES = {"semgrep": "semgrep", "gitleaks": "gitleaks", "osv": "osv-scanner"}
+TOOL_BINARIES = {"semgrep": "semgrep", "gitleaks": "gitleaks", "osv": "osv-scanner", "trufflehog": "trufflehog"}
 
 
 def find_tool(name: str) -> str | None:
@@ -246,6 +246,40 @@ def run_gitleaks(target_rel: str, tmap: dict) -> list[dict]:
                 "line": r.get("StartLine", 1),
                 "class": cls,
                 "rule": r.get("RuleID", ""),
+            })
+    return out
+
+
+def run_trufflehog(target_rel: str, tmap: dict) -> list[dict]:
+    exe = find_tool("trufflehog")
+    if not exe:
+        raise FileNotFoundError("trufflehog")
+    proc = subprocess.run(
+        [exe, "filesystem", target_rel, "--json", "--no-update"],
+        cwd=ROOT, capture_output=True, text=True, timeout=600,
+    )
+    out = []
+    for raw in proc.stdout.splitlines():
+        raw = raw.strip()
+        if not raw.startswith("{"):
+            continue
+        try:
+            r = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        detector = r.get("DetectorName", "")
+        classes = map_rule("trufflehog", [detector], tmap)
+        if not classes:
+            continue
+        src = r.get("SourceMetadata", {}).get("Data", {}).get("Filesystem", {})
+        path = src.get("file", "")
+        line = src.get("line", 1) or 1
+        for cls in classes:
+            out.append({
+                "file": norm_tool_path(path, target_rel),
+                "line": int(line),
+                "class": cls,
+                "rule": detector,
             })
     return out
 
@@ -395,6 +429,13 @@ def run_tool_suite(tool: str, tmap: dict) -> dict:
         def apps():
             return run_gitleaks("bench/vibe/apps", tmap)
         return score_suite(fx, apps, vibe_classes())
+    if tool == "trufflehog":
+        def fx():
+            return run_trufflehog("bench/vibe/fixtures", tmap)
+
+        def apps():
+            return run_trufflehog("bench/vibe/apps", tmap)
+        return score_suite(fx, apps, vibe_classes())
     if tool == "osv":
         preds = run_osv(tmap)
         fx_preds = [p for p in preds if p["file"].startswith("bench/vibe/fixtures/")]
@@ -432,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", dest="json_out", type=Path, metavar="OUT",
                     help="write the full results JSON to OUT")
     ap.add_argument("--tools", default="", metavar="LIST",
-                    help="comma-separated baseline tools to run: semgrep,gitleaks,osv")
+                    help="comma-separated baseline tools to run: semgrep,gitleaks,osv,trufflehog")
     ap.add_argument("--only", default="fixtures,apps", metavar="LIST",
                     help="comma-separated suite subset (fixtures,apps)")
     ap.add_argument("--findings", type=Path, metavar="FILE",
@@ -481,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
 
     tmap = tool_rules() if requested_tools else {}
     for tool in requested_tools:
-        if tool not in ("semgrep", "gitleaks", "osv"):
+        if tool not in ("semgrep", "gitleaks", "osv", "trufflehog"):
             print(f"unknown tool: {tool}", file=sys.stderr)
             return 2
         if find_tool(tool) is None:

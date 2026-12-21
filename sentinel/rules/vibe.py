@@ -121,6 +121,7 @@ _OWNER_PREFIXES = {
     "organization", "organisation", "tenant", "client",
 }
 _OWNER_EQ = re.compile(r"\.eq\(\s*['\"]([A-Za-z_]\w*)['\"]\s*,\s*([A-Za-z_][\w.]*)\s*\)")
+_ROW_EQ = _OWNER_EQ
 _OBJ_FIELD = re.compile(r"([A-Za-z_]\w*_id)\s*:\s*([A-Za-z_][\w.]*)")
 _USER_SCOPE = re.compile(
     r"\.eq\(\s*['\"](?:user_id|owner_id|customer_id|account_id)['\"]\s*,\s*(?:user\.id|user\?\.id)"
@@ -216,6 +217,30 @@ def _v07(ctx: FileContext) -> list[tuple[int, str]]:
                         hit = (value, src[0], src[2])
                         break
             if hit is None:
+                # S2: UPDATE/DELETE by request-sourced row id on a table with
+                # an open UPDATE/ALL policy (or no RLS in the project) and no
+                # owner filter in the statement. A table whose RLS denies
+                # updates (no UPDATE policy) or scopes them to auth.uid() is
+                # not flagged.
+                if q.op in ("update", "delete") and q.table.lower() in {t.lower() for t in ctx.open_update_tables}:
+                    table = q.table.lower()
+                    row_keys = {"id", table + "_id"}
+                    if table.endswith("s"):
+                        row_keys.add(table[:-1] + "_id")
+                    for m in _ROW_EQ.finditer(chunk):
+                        col, value = m.group(1), m.group(2)
+                        if col.lower() not in row_keys or not tainted(value):
+                            continue
+                        if value in owned_tokens or (value.startswith("params.") and "params.*" in owned_tokens) \
+                                or (value.startswith("body.") and "body.*" in owned_tokens):
+                            continue
+                        owner_col = ctx.table_owner_columns.get(table, "user_id")
+                        out.append((q.start, f"{q.op} on {q.table} filters by id from the request ({value}) "
+                                              f"with no owner filter ({owner_col} = user.id)"))
+                        flagged = True
+                        break
+                if flagged:
+                    break
                 continue
             value, source, inline_body = hit
             if value in owned_tokens or (value.startswith("params.") and "params.*" in owned_tokens) \

@@ -8,7 +8,24 @@ vulnerability catalog or the OWASP / API / LLM / CWE framework-mapping tables ch
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — S1 gate for agents (branch v11/s1-gate)
+## [Unreleased] — S2 scanner accuracy (branch v11/s2-scanner)
+
+### Fixed
+- **V07 IDOR (unscoped update/delete by id):** flags an UPDATE/DELETE filtered by a request-sourced row id with no owner filter when the project SQL shows an open UPDATE/ALL policy (or no RLS) for that table. Tables whose RLS denies updates or scopes them to `auth.uid()` stay clean. Closes the ho-04 V07 holdout miss (`app/tickets/actions.ts`).
+- **V03 RLS no WITH CHECK:** emits V03 for any INSERT/UPDATE/ALL policy with no `WITH CHECK`, even when the same policy is also V02 (open write). Closes the ho-04 V03 holdout miss (`FOR UPDATE USING (true)`).
+- **Fix mode:** `_fix_v07` scopes the flagged update to the table's owner column; `_proof_test` copies the rest of the project as scan context so cross-file rules prove fail-then-pass correctly.
+
+### Added
+- **S2 checks:** `scripts/run_s2_checks.py` writes baseline/after copies and `results/s2_checks.json`; `scripts/finish_check_v11.py` checks the S2 scope in CI. Baseline and after holdout JSON are in `results/s2_baseline_*` and `results/s2_after_*`.
+- **TruffleHog baseline:** `bench/run_vibebench.py` and `bench/run_holdout.py` can run TruffleHog; the holdout comparison is the union of semgrep, gitleaks, osv-scanner and trufflehog. `finish_check.py` checks >= 3x combined recall.
+- **Tests:** `tests/test_s2_rules.py` (failing-first tests for both misses, fixer, proof context and stored S2 results).
+
+### Numbers
+- Holdout after S2: 33 TP, 1 FP, 0 FN; precision 0.97, recall 1.00, F1 0.99 (baseline 31 TP, 0 FP, 2 FN; 1.00 / 0.94 / 0.97). Combined four-tool recall 0.12 (4 TP), SENTINEL 8.25x (baseline 7.75x). Fix mode 31/31, fail-then-pass 31/31, 0 new findings, 4/4 apps.
+- The 1 FP is an unlabeled V03 on ho-02 `staff manage books` (`FOR ALL USING (true)` with no `WITH CHECK`).
+- Versions stay `sentinel.__version__` 4.1.0 and skill metadata.version 10.0.0; rule ids and counts stay 7 taint / 14 vibe. `bench/corpus` and `bench/vibe` are unchanged.
+
+## [Unreleased] — S1 gate for agents (chronological note)
 
 ### Added
 - **CLI:** `sentinel gate <path> [--json] [--sarif FILE] [--changed-only BASE]` (exit 0 pass, 1 blocked, 2 error), plus `sentinel scan`, `sentinel fix <path> --proof [--write]` and `sentinel explain <id>`. Console script entry point in `pyproject.toml`; `python -m sentinel` still works.

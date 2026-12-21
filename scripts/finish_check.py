@@ -4,7 +4,7 @@
 Checks (each prints its numbers):
   1. holdout recall >= 0.90
   2. holdout precision >= 0.90
-  3. SENTINEL holdout recall >= 2x the combined recall of semgrep + gitleaks + osv-scanner
+  3. SENTINEL holdout recall >= 3x the combined recall of semgrep + gitleaks + osv-scanner + trufflehog
   4. fix mode fail-then-pass 100% on the holdout apps, 0 new findings
   5. unit tests and validation tests pass
   6. scripts/check_repo.py passes
@@ -123,6 +123,7 @@ def check_readme(vibe: dict, h2h: dict) -> tuple[bool, str]:
         "Semgrep holdout recall / precision": f"{fmt2(tools['semgrep']['overall']['recall'])} / {fmt2(tools['semgrep']['overall']['precision'])}",
         "Gitleaks holdout recall / precision": f"{fmt2(tools['gitleaks']['overall']['recall'])} / {fmt2(tools['gitleaks']['overall']['precision'])}",
         "osv-scanner holdout recall / precision": f"{fmt2(tools['osv']['overall']['recall'])} / {fmt2(tools['osv']['overall']['precision'])}",
+        "TruffleHog holdout recall / precision": f"{fmt2(tools['trufflehog']['overall']['recall'])} / {fmt2(tools['trufflehog']['overall']['precision'])}",
         "Combined tools holdout recall / precision": f"{fmt2(comb['recall'])} / {fmt2(comb['precision'])}",
         "SENTINEL recall / combined tools recall": f"{fmt4(comp['sentinel_recall'])} / {fmt4(comp['tools_combined_recall'])} ({fmt2(comp['recall_ratio'])}x)",
         "Fix mode holdout": (f"{fx['critical_high_fixed']}/{fx['critical_high_before']} Critical/High fixed, "
@@ -162,8 +163,8 @@ def main() -> int:
     sr = comp["sentinel_recall"]
     cr = comp["tools_combined_recall"]
     ratio = comp["recall_ratio"]
-    report("SENTINEL recall >= 2x combined tools recall",
-           bool(comp["sentinel_at_least_2x_tools"]) and sr >= 2 * cr,
+    report("SENTINEL recall >= 3x combined tools recall",
+           bool(comp.get("sentinel_at_least_3x_tools")) and sr >= 3 * cr,
            f"SENTINEL {fmt4(sr)} vs combined {fmt4(cr)} -> {fmt2(ratio)}x")
 
     fx = vibe["fix"]["totals"]

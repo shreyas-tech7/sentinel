@@ -1,0 +1,883 @@
+{
+ "combined": {
+  "labels": 33,
+  "overall": {
+   "f1": 0.2162,
+   "fn": 29,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.1212,
+   "tp": 4
+  },
+  "per_class": {
+   "V01": {
+    "f1": 0.0,
+    "fn": 2,
+    "fp": 0,
+    "n": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V02": {
+    "f1": 0.0,
+    "fn": 4,
+    "fp": 0,
+    "n": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V03": {
+    "f1": 0.0,
+    "fn": 2,
+    "fp": 0,
+    "n": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V04": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V05": {
+    "f1": 0.0,
+    "fn": 2,
+    "fp": 0,
+    "n": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V06": {
+    "f1": 0.0,
+    "fn": 7,
+    "fp": 0,
+    "n": 7,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V07": {
+    "f1": 0.0,
+    "fn": 3,
+    "fp": 0,
+    "n": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V08": {
+    "f1": 0.0,
+    "fn": 3,
+    "fp": 0,
+    "n": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V09": {
+    "f1": 0.0,
+    "fn": 2,
+    "fp": 0,
+    "n": 2,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V10": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V11": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V12": {
+    "f1": 0.0,
+    "fn": 4,
+    "fp": 0,
+    "n": 4,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V13": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V14": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   }
+  },
+  "predictions": 4
+ },
+ "comparison": {
+  "recall_ratio": 8.2508,
+  "sentinel_at_least_2x_tools": true,
+  "sentinel_at_least_3x_tools": true,
+  "sentinel_recall": 1.0,
+  "tools_combined_recall": 0.1212
+ },
+ "headtohead": {
+  "overall": {
+   "combined": 0.1212,
+   "gitleaks": 0.0,
+   "osv": 0.1212,
+   "semgrep": 0.0,
+   "sentinel": 1.0,
+   "trufflehog": 0.0
+  },
+  "precision_overall": {
+   "combined": 1.0,
+   "gitleaks": 0.0,
+   "osv": 1.0,
+   "semgrep": 0.0,
+   "sentinel": 0.9706,
+   "trufflehog": 0.0
+  }
+ },
+ "meta": {
+  "apps": 4,
+  "benchmark": "vibebench-holdout",
+  "combined_rule": "union of predictions from semgrep, gitleaks, osv-scanner and trufflehog, de-duplicated on file+class+line",
+  "generated": "2026-12-21T04:08:21Z",
+  "labels": 33,
+  "matching": "file + class + line within 5",
+  "tools": [
+   "semgrep",
+   "gitleaks",
+   "osv-scanner",
+   "trufflehog"
+  ]
+ },
+ "sentinel": {
+  "labels": 33,
+  "overall": {
+   "f1": 0.9851,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9706,
+   "recall": 1.0,
+   "tp": 33
+  },
+  "per_class": {
+   "V01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V02": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   },
+   "V03": {
+    "f1": 0.8,
+    "fn": 0,
+    "fp": 1,
+    "n": 2,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V04": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V05": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V06": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 7,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 7
+   },
+   "V07": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "V08": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 3
+   },
+   "V09": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 2,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 2
+   },
+   "V10": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V11": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V12": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   },
+   "V13": {
+    "f1": 0.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "V14": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "n": 4,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 4
+   }
+  },
+  "predictions": 34
+ },
+ "tools": {
+  "gitleaks": {
+   "labels": 33,
+   "overall": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "per_class": {
+    "V01": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V02": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V05": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V06": {
+     "f1": 0.0,
+     "fn": 7,
+     "fp": 0,
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V07": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V08": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V09": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V10": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    }
+   },
+   "predictions": 0
+  },
+  "osv": {
+   "labels": 33,
+   "overall": {
+    "f1": 0.2162,
+    "fn": 29,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.1212,
+    "tp": 4
+   },
+   "per_class": {
+    "V01": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V02": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V05": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V06": {
+     "f1": 0.0,
+     "fn": 7,
+     "fp": 0,
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V07": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V08": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V09": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V10": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    }
+   },
+   "predictions": 4
+  },
+  "semgrep": {
+   "labels": 33,
+   "overall": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "per_class": {
+    "V01": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V02": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V05": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V06": {
+     "f1": 0.0,
+     "fn": 7,
+     "fp": 0,
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V07": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V08": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V09": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V10": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    }
+   },
+   "predictions": 0
+  },
+  "trufflehog": {
+   "labels": 33,
+   "overall": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "per_class": {
+    "V01": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V02": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V03": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V04": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V05": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V06": {
+     "f1": 0.0,
+     "fn": 7,
+     "fp": 0,
+     "n": 7,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V07": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V08": {
+     "f1": 0.0,
+     "fn": 3,
+     "fp": 0,
+     "n": 3,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V09": {
+     "f1": 0.0,
+     "fn": 2,
+     "fp": 0,
+     "n": 2,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V10": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 0.0,
+     "fn": 4,
+     "fp": 0,
+     "n": 4,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    }
+   },
+   "predictions": 0
+  }
+ }
+}

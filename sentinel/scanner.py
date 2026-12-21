@@ -84,6 +84,7 @@ def scan_path(root: Path, include: tuple[str, ...] = ()) -> tuple[list[Finding],
 
     pending = []
     project_rls: dict[str, set[str]] = {}
+    project_data: dict[str, dict] = {}
     for path in iter_code_files(root, include):
         rel = path.relative_to(root).as_posix() if root.is_dir() else path.name
         try:
@@ -105,15 +106,34 @@ def scan_path(root: Path, include: tuple[str, ...] = ()) -> tuple[list[Finding],
         lang = LANG_BY_EXT[path.suffix.lower()]
         pending.append((rel, lang, text))
         if lang == "sql":
-            from .vibe.sql_policy import enabled_rls_tables, rls_scope
-            project_rls.setdefault(rls_scope(rel), set()).update(enabled_rls_tables(text))
+            from .vibe.sql_policy import (
+                created_tables, enabled_rls_tables, open_update_tables, project_scope,
+                rls_scope, table_owner_columns,
+            )
+            rls_scope_key = rls_scope(rel)
+            enabled_here = enabled_rls_tables(text)
+            project_rls.setdefault(rls_scope_key, set()).update(enabled_here)
+            pd = project_data.setdefault(
+                project_scope(rel), {"open_policy": set(), "created": set(), "enabled": set(), "owner": {}}
+            )
+            pd["open_policy"] |= open_update_tables(text)
+            pd["created"] |= created_tables(text)
+            pd["enabled"] |= enabled_here
+            pd["owner"].update(table_owner_columns(text))
 
     for rel, lang, text in pending:
         lines = text.splitlines()
         files_scanned += 1
         lines_scanned += len(lines)
-        from .vibe.sql_policy import rls_scope
-        ctx = build_context(rel, lang, text, rls_enabled=project_rls.get(rls_scope(rel), set()))
+        from .vibe.sql_policy import project_scope, rls_scope
+        pdata = project_data.get(project_scope(rel), {})
+        open_tables = set(pdata.get("open_policy", ())) | (
+            set(pdata.get("created", ())) - set(pdata.get("enabled", ()))
+        )
+        ctx = build_context(rel, lang, text,
+                            rls_enabled=project_rls.get(rls_scope(rel), set()),
+                            open_update_tables=open_tables,
+                            table_owner_columns=pdata.get("owner", {}))
         for rule in rules_for_language(lang):
             if rule.file_check is not None:
                 findings.extend(rule.file_check(ctx))

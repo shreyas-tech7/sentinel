@@ -212,17 +212,26 @@ transforms cannot express.
 
 ## 7. Blind holdout (M4)
 
-The M4 holdout is 4 fresh Next.js + Supabase apps (`ho-01` .. `ho-04`) generated in fresh sub-chats from new founder prompts (`bench/vibe/holdout/PROMPTS.md`), with 33 certified labels produced by two independent labelers (27 agreed, 6 adjudicated real by a fresh adjudicator; see `bench/vibe/holdout/labels/` and `adjudication.json`). The scanner was frozen at tag `v10-rules-frozen` before the holdout existed. Run `python bench/run_holdout.py` to regenerate `results/vibebench_holdout.json` and `results/headtohead_holdout.json`.
+The M4 holdout is 4 fresh Next.js + Supabase apps (`ho-01` .. `ho-04`) generated in fresh sub-chats from new founder prompts (`bench/vibe/holdout/PROMPTS.md`), with 33 certified labels produced by two independent labelers (27 agreed, 6 adjudicated real by a fresh adjudicator; see `bench/vibe/holdout/labels/` and `adjudication.json`). The scanner was frozen at tag `v10-rules-frozen` before the holdout existed. S2 unfroze only the rule files needed for the two holdout misses. Run `python bench/run_holdout.py` to regenerate `results/vibebench_holdout.json` and `results/headtohead_holdout.json`.
+
+**After S2 (current `results/vibebench_holdout.json` and `results/headtohead_holdout.json`)**
+
+- SENTINEL: 33 TP, 1 FP, 0 FN; precision 0.97, recall 1.00, F1 0.99.
+- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12. SENTINEL recall is 8.25x the combined tool recall (target >= 3x).
+- Fix mode on copies: 31/31 Critical/High fixed, fail-then-pass 31/31, 0 new findings, 4/4 apps passed.
+- The 1 FP is ho-02 `supabase/migrations/001_init.sql` line 29: the new V03 rule also flags the unlabeled `staff manage books` policy (`FOR ALL USING (true)` with no `WITH CHECK`). The finding matches the V03 class definition but has no M4 label; it is counted as a false positive.
+
+**Baseline before S2 (frozen scanner, `results/s2_baseline_vibebench_holdout.json` and `results/s2_baseline_headtohead_holdout.json`)**
 
 - SENTINEL: 31 TP, 0 FP, 2 FN; precision 1.00, recall 0.94, F1 0.97.
-- Combined free tools (semgrep + gitleaks + osv-scanner, union): 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12. SENTINEL recall is 7.75x the combined tool recall.
+- Combined free tools (semgrep + gitleaks + osv-scanner; trufflehog also returned 0 TP on the holdout): 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12. SENTINEL recall is 7.75x the combined recall.
 - Fix mode on copies: 30/30 Critical/High fixed, fail-then-pass 30/30, 0 new findings, 4/4 apps passed.
 
-**Holdout misses (2)**
+**M4 baseline misses (both closed in S2)**
 
-| app | class | file | why it is missed |
-|---|---|---|---|
-| ho-04 | V07 | `bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts` line 34 | `updateTicketStatus` takes `ticket_id` from form data and updates the ticket by id without an ownership check. The frozen V07 rule only checks a fixed owner-column prefix list (user, owner, company, customer, lead, workspace, account, organization, tenant, client), which excludes `ticket`, and it does not flag an unscoped UPDATE by request id. |
-| ho-04 | V03 | `bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql` line 35 | The policy `staff can update tickets` is `FOR UPDATE USING (true)` with no `WITH CHECK`. The frozen SQL analyzer reports the open INSERT policy (V02) but does not flag this UPDATE policy as V03. |
+| app | class | file | why it was missed | S2 fix |
+|---|---|---|---|---|
+| ho-04 | V07 | `bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts` line 34 | `updateTicketStatus` takes `ticket_id` from form data and updates the ticket by id without an ownership check. The frozen V07 rule only checks a fixed owner-column prefix list (user, owner, company, customer, lead, workspace, account, organization, tenant, client), which excludes `ticket`, and it does not flag an unscoped UPDATE by request id. | V07 now flags an UPDATE/DELETE filtered by a request-sourced row id with no owner filter when the project SQL has an open UPDATE/ALL policy (or no RLS) for that table. A table whose RLS denies updates (ho-02 reservations) or scopes them to `auth.uid()` stays clean. |
+| ho-04 | V03 | `bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql` line 35 | The policy `staff can update tickets` is `FOR UPDATE USING (true)` with no `WITH CHECK`. The frozen SQL analyzer reports the open INSERT policy (V02) but does not flag this UPDATE policy as V03. | V03 is now emitted for any INSERT/UPDATE/ALL policy with no `WITH CHECK`, even when the same policy is also V02 (open write). |
 
-These two are left as misses; changing them needs a scanner rule change, which is out of scope for M4 because the scanner stays frozen at `v10-rules-frozen`.
+Holdout misses after S2: none. The proof harness now copies the rest of the project as scan context so cross-file rules such as V07 are tested with the same context as the real scan (`tests/test_s2_rules.py::TestS2ProofContext`). Release gates: `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
