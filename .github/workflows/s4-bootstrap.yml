@@ -1,6 +1,7 @@
 name: s4-bootstrap
 on:
-  workflow_dispatch:
+  push:
+    branches: [v11/s4-proof]
 permissions:
   contents: write
 jobs:
