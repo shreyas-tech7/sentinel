@@ -1,0 +1,333 @@
+{
+ "apps": [
+  "s5-ne-01",
+  "s5-ne-02",
+  "s5-dj-01",
+  "s5-dj-02",
+  "s5-nx-01",
+  "s5-nx-02",
+  "s5-php-01",
+  "s5-go-01",
+  "s5-php-02",
+  "s5-go-02"
+ ],
+ "baseline_scan_finished_utc": "2026-12-21T07:08:54Z",
+ "benchmark": "s5-blind-holdout",
+ "clean_lookalikes": [
+  "bench/s5_blind/apps/s5-nx-01/app/api/health/route.ts",
+  "bench/s5_blind/apps/s5-nx-02/src/lib/format.ts",
+  "bench/s5_blind/apps/s5-ne-01/routes/health.js",
+  "bench/s5_blind/apps/s5-ne-02/routes/status.js",
+  "bench/s5_blind/apps/s5-dj-01/catalog/safe_views.py",
+  "bench/s5_blind/apps/s5-dj-02/surveys/safe_views.py",
+  "bench/s5_blind/apps/s5-php-01/app/Http/Controllers/SafeTicketController.php",
+  "bench/s5_blind/apps/s5-go-01/safe_handlers.go",
+  "bench/s5_blind/apps/s5-php-02/app/Http/Controllers/SafeCrateController.php",
+  "bench/s5_blind/apps/s5-go-02/health.go"
+ ],
+ "created_after_baseline_scan": true,
+ "labels": [
+  {
+   "app": "s5-ne-01",
+   "catalog_id": "SENT-INJ-01",
+   "class": "sql_injection",
+   "evidence": "db.query(sql) runs SQL built with code from req.query.code in a template literal",
+   "file": "bench/s5_blind/apps/s5-ne-01/routes/lockers.js",
+   "line": 9,
+   "severity": "high",
+   "stack": "node-express"
+  },
+  {
+   "app": "s5-ne-02",
+   "catalog_id": "SENT-INJ-01",
+   "class": "command_injection",
+   "evidence": "exec runs ping with host from req.query.host without quoting",
+   "file": "bench/s5_blind/apps/s5-ne-02/routes/reminders.js",
+   "line": 7,
+   "severity": "critical",
+   "stack": "node-express"
+  },
+  {
+   "app": "s5-dj-01",
+   "catalog_id": "SENT-INJ-01",
+   "class": "sql_injection",
+   "evidence": "cur.execute f-string interpolates term from request.GET into SQL",
+   "file": "bench/s5_blind/apps/s5-dj-01/catalog/views.py",
+   "line": 8,
+   "severity": "high",
+   "stack": "python-django"
+  },
+  {
+   "app": "s5-dj-02",
+   "catalog_id": "SENT-INJ-09",
+   "class": "insecure_deserialization",
+   "evidence": "pickle.loads consumes payload from request.POST",
+   "file": "bench/s5_blind/apps/s5-dj-02/surveys/views.py",
+   "line": 6,
+   "severity": "critical",
+   "stack": "python-django"
+  },
+  {
+   "app": "s5-php-01",
+   "catalog_id": "SENT-INJ-01",
+   "class": "sql_injection",
+   "evidence": "DB::select interpolates query from $request->query into the SQL string",
+   "file": "bench/s5_blind/apps/s5-php-01/routes/web.php",
+   "line": 9,
+   "severity": "high",
+   "stack": "php-laravel"
+  },
+  {
+   "app": "s5-go-01",
+   "catalog_id": "SENT-INJ-01",
+   "class": "sql_injection",
+   "evidence": "db.Query runs query built by fmt.Sprintf with line from r.URL.Query()",
+   "file": "bench/s5_blind/apps/s5-go-01/main.go",
+   "line": 22,
+   "severity": "high",
+   "stack": "go-nethttp"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-07",
+   "class": "V01",
+   "evidence": "public.plant_listings has no ENABLE ROW LEVEL SECURITY",
+   "file": "bench/s5_blind/apps/s5-nx-01/supabase/migrations/2026120101_init.sql",
+   "line": 1,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-07",
+   "class": "V02",
+   "evidence": "insert policy for anon uses WITH CHECK (true)",
+   "file": "bench/s5_blind/apps/s5-nx-01/supabase/migrations/2026120101_init.sql",
+   "line": 14,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-05",
+   "class": "V04",
+   "evidence": "policy authorizes garden lead from user_metadata",
+   "file": "bench/s5_blind/apps/s5-nx-01/supabase/migrations/2026120101_init.sql",
+   "line": 26,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-SECRET-03",
+   "class": "V12",
+   "evidence": "storage bucket plant-photos is public true",
+   "file": "bench/s5_blind/apps/s5-nx-01/supabase/migrations/2026120101_init.sql",
+   "line": 30,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-SECRET-01",
+   "class": "V05",
+   "evidence": "NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY exposes a server secret",
+   "file": "bench/s5_blind/apps/s5-nx-01/lib/billing.ts",
+   "line": 1,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-04",
+   "class": "V06",
+   "evidence": "server action inserts plant_listings with no auth check",
+   "file": "bench/s5_blind/apps/s5-nx-01/app/actions/createListing.ts",
+   "line": 9,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-01",
+   "class": "V07",
+   "evidence": "owner_id filter uses ownerId from formData",
+   "file": "bench/s5_blind/apps/s5-nx-01/app/actions/listExchangeRequests.ts",
+   "line": 12,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-AUTHZ-05",
+   "class": "V08",
+   "evidence": "middleware auth decision uses supabase.auth.getSession()",
+   "file": "bench/s5_blind/apps/s5-nx-01/middleware.ts",
+   "line": 10,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-INJ-03",
+   "class": "V09",
+   "evidence": "request body spread goes straight into insert",
+   "file": "bench/s5_blind/apps/s5-nx-01/app/api/plant-listings/route.ts",
+   "line": 11,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-01",
+   "catalog_id": "SENT-SECRET-04",
+   "class": "V10",
+   "evidence": "Stripe webhook reads JSON payload with no signature check",
+   "file": "bench/s5_blind/apps/s5-nx-01/app/api/webhooks/stripe/route.ts",
+   "line": 6,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-07",
+   "class": "V01",
+   "evidence": "public.studio_bookings has no ENABLE ROW LEVEL SECURITY",
+   "file": "bench/s5_blind/apps/s5-nx-02/db/migrations/001_studio.sql",
+   "line": 1,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-07",
+   "class": "V02",
+   "evidence": "insert policy for anon uses WITH CHECK (true)",
+   "file": "bench/s5_blind/apps/s5-nx-02/db/migrations/001_studio.sql",
+   "line": 14,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-05",
+   "class": "V04",
+   "evidence": "policy authorizes studio manager from user_metadata",
+   "file": "bench/s5_blind/apps/s5-nx-02/db/migrations/001_studio.sql",
+   "line": 26,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-SECRET-03",
+   "class": "V12",
+   "evidence": "storage bucket studio-renders is public true",
+   "file": "bench/s5_blind/apps/s5-nx-02/db/migrations/001_studio.sql",
+   "line": 30,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-SECRET-01",
+   "class": "V05",
+   "evidence": "NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY exposes a server secret",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/client/studio-key.ts",
+   "line": 1,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-04",
+   "class": "V06",
+   "evidence": "server action inserts studio_bookings with no auth check",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/actions/bookEquipment.ts",
+   "line": 9,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-01",
+   "class": "V07",
+   "evidence": "owner_id filter uses ownerId from formData",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/actions/equipmentRequests.ts",
+   "line": 12,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-AUTHZ-05",
+   "class": "V08",
+   "evidence": "middleware auth decision uses supabase.auth.getSession()",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/middleware.ts",
+   "line": 10,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-INJ-03",
+   "class": "V09",
+   "evidence": "request body spread goes straight into insert",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/app/api/studio-bookings/route.ts",
+   "line": 11,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-nx-02",
+   "catalog_id": "SENT-SECRET-04",
+   "class": "V10",
+   "evidence": "Stripe webhook reads JSON payload with no signature check",
+   "file": "bench/s5_blind/apps/s5-nx-02/src/app/api/webhooks/stripe/route.ts",
+   "line": 6,
+   "severity": "high",
+   "stack": "nextjs-supabase"
+  },
+  {
+   "app": "s5-php-02",
+   "catalog_id": "SENT-INJ-01",
+   "class": "command_injection",
+   "evidence": "shell_exec() runs ping with host from $request->query('host')",
+   "file": "bench/s5_blind/apps/s5-php-02/routes/api.php",
+   "line": 8,
+   "severity": "high",
+   "stack": "php-laravel"
+  },
+  {
+   "app": "s5-go-02",
+   "catalog_id": "SENT-INJ-01",
+   "class": "sql_injection",
+   "evidence": "db.Query(query) runs SQL built with fmt.Sprintf from r.URL.Query().Get(\"berth\")",
+   "file": "bench/s5_blind/apps/s5-go-02/berths.go",
+   "line": 14,
+   "severity": "high",
+   "stack": "go-nethttp"
+  }
+ ],
+ "stacks": {
+  "go-nethttp": [
+   "s5-go-01",
+   "s5-go-02"
+  ],
+  "nextjs-supabase": [
+   "s5-nx-01",
+   "s5-nx-02"
+  ],
+  "node-express": [
+   "s5-ne-01",
+   "s5-ne-02"
+  ],
+  "php-laravel": [
+   "s5-php-01",
+   "s5-php-02"
+  ],
+  "python-django": [
+   "s5-dj-01",
+   "s5-dj-02"
+  ]
+ }
+}

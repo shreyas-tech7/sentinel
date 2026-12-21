@@ -1,0 +1,9 @@
+{
+  "name": "cratetrack/warehouse-api",
+  "description": "Crate tracking API built with Laravel",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "laravel/framework": "^11.0"
+  }
+}

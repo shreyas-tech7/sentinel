@@ -1,0 +1,68 @@
+{
+ "combined": {
+  "overall": {
+   "f1": 0.2857,
+   "fn": 23,
+   "fp": 2,
+   "precision": 0.7143,
+   "recall": 0.1786,
+   "tp": 5
+  },
+  "predictions": 7
+ },
+ "command": "python scripts/run_s5_checks.py",
+ "comparison": {
+  "recall_ratio": 5.5991,
+  "sentinel_at_least_3x_tools": true,
+  "sentinel_recall": 1.0,
+  "tools_combined_recall": 0.1786
+ },
+ "generated": "2026-12-21T07:13:19Z",
+ "milestone": "S5",
+ "tools": {
+  "gitleaks": {
+   "overall": {
+    "f1": 0.0,
+    "fn": 28,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "predictions": 0
+  },
+  "osv": {
+   "overall": {
+    "f1": 0.0,
+    "fn": 28,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "predictions": 0
+  },
+  "semgrep": {
+   "overall": {
+    "f1": 0.2857,
+    "fn": 23,
+    "fp": 2,
+    "precision": 0.7143,
+    "recall": 0.1786,
+    "tp": 5
+   },
+   "predictions": 12
+  },
+  "trufflehog": {
+   "overall": {
+    "f1": 0.0,
+    "fn": 28,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "predictions": 0
+  }
+ }
+}
