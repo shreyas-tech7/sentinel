@@ -157,12 +157,10 @@ def handle(message: dict) -> dict | None:
     method = message.get("method")
     msg_id = message.get("id")
     params = message.get("params") or {}
-    if isinstance(msg_id, (str, int)) or msg_id is not None:
-        pass
-    if method is None:
-        if "id" in message:
-            return _error(msg_id, -32600, "Invalid Request")
+    if "id" not in message:
         return None
+    if not isinstance(method, str):
+        return _error(msg_id, -32600, "Invalid Request")
     if method.startswith("notifications/"):
         return None
     if method == "initialize":
@@ -185,6 +183,8 @@ def handle(message: dict) -> dict | None:
             return _error(msg_id, -32602, "Invalid params")
         name = params.get("name")
         arguments = params.get("arguments", {})
+        if name not in {t["name"] for t in TOOLS}:
+            return _error(msg_id, -32602, f"Unknown tool: {name}")
         try:
             payload = call_tool(name, arguments if arguments is not None else {})
             return {"jsonrpc": "2.0", "id": msg_id, "result": _text_result(payload)}

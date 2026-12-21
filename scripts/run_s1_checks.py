@@ -9,7 +9,9 @@ Checks:
   - finish_check.py exit code
   - frozen rule counts (7 taint rules, 14 vibe rules)
 
-Standard library only. Run from the repo root.
+Standard library only. Run from the repo root. After a test-count change, run it
+once to refresh the JSON, update the README S1 block, then run it again so the
+README/JSON equality test and finish_check run against the refreshed file.
 """
 
 from __future__ import annotations

@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 from sentinel import gate as gate_api  # noqa: E402
 from sentinel.cli import main as cli_main  # noqa: E402
 from sentinel.explain import checklist, explain  # noqa: E402
+from sentinel.gate import GateError  # noqa: E402
 from sentinel.fix import run_fix  # noqa: E402
 from sentinel.mcp import handle  # noqa: E402
 from sentinel.rules import ALL_RULES, VIBE_RULES  # noqa: E402
@@ -156,6 +157,34 @@ class GateCliTests(unittest.TestCase):
             rc, _, err = _run_cli(["gate", str(root), "--changed-only", "no-such-ref"])
             self.assertEqual(2, rc)
             self.assertIn("error", err.lower())
+
+    def test_gate_changed_only_rejects_option_like_base(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            root.mkdir()
+            _git(root, "init", "-q")
+            (root / "clean.py").write_text(CLEAN_PY)
+            _git(root, "add", ".")
+            _git(root, "commit", "-q", "-m", "base")
+            with self.assertRaises(GateError):
+                gate_api(root, changed_only="--output=/tmp/x")
+            rc, _, err = _run_cli(["gate", str(root), "--changed-only=--output=/tmp/x"])
+            self.assertEqual(2, rc)
+            self.assertIn("error", err.lower())
+
+    def test_gate_changed_only_handles_special_paths(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "repo"
+            root.mkdir()
+            _git(root, "init", "-q")
+            (root / "clean.py").write_text(CLEAN_PY)
+            _git(root, "add", ".")
+            _git(root, "commit", "-q", "-m", "base")
+            weird = root / "caf\u00e9 notes.sql"
+            weird.write_text(VULN_SQL, encoding="utf-8")
+            result = gate_api(root, changed_only="HEAD")
+            self.assertEqual("block", result["verdict"])
+            self.assertEqual(["caf\u00e9 notes.sql"], [f["file"] for f in result["blocking"]])
 
     def test_gate_changed_only_scopes_file_target(self):
         with tempfile.TemporaryDirectory() as td:
@@ -310,6 +339,12 @@ class McpTests(unittest.TestCase):
         response = handle({"jsonrpc": "2.0", "id": 1, "method": "nope"})
         self.assertEqual(-32601, response["error"]["code"])
         self.assertIsNone(handle({"jsonrpc": "2.0", "method": "notifications/initialized"}))
+        self.assertIsNone(handle({"jsonrpc": "2.0", "method": "tools/list"}))
+        bad_method = handle({"jsonrpc": "2.0", "id": 2, "method": 123})
+        self.assertEqual(-32600, bad_method["error"]["code"])
+        bad_tool = handle({"jsonrpc": "2.0", "id": 3, "method": "tools/call",
+                           "params": {"name": "nope", "arguments": {}}})
+        self.assertEqual(-32602, bad_tool["error"]["code"])
 
 
 class ActionTests(unittest.TestCase):
@@ -363,6 +398,24 @@ class ActionTests(unittest.TestCase):
             self.assertIn("No Critical or High findings.", comment.read_text())
             self.assertIn("exit_code=0", (base / "github_output").read_text())
 
+    def test_action_pr_number_reads_top_level_event_number(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("action_gate", ROOT / "scripts" / "action_gate.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        with tempfile.TemporaryDirectory() as td:
+            event = Path(td) / "event.json"
+            event.write_text(json.dumps({"number": 42, "pull_request": {"head": {}}}))
+            old = os.environ.get("GITHUB_EVENT_PATH")
+            os.environ["GITHUB_EVENT_PATH"] = str(event)
+            try:
+                self.assertEqual(42, mod._pr_number())
+            finally:
+                if old is None:
+                    os.environ.pop("GITHUB_EVENT_PATH", None)
+                else:
+                    os.environ["GITHUB_EVENT_PATH"] = old
+
     def test_action_yml_pins_actions_and_handles_public_and_private(self):
         text = (ROOT / "action.yml").read_text()
         self.assertRegex(text, r"(?m)^\s*using:\s*['\"]?composite['\"]?\s*$")
@@ -370,7 +423,7 @@ class ActionTests(unittest.TestCase):
         self.assertGreaterEqual(len(uses), 2)
         for ref in uses:
             self.assertRegex(ref, r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$", ref)
-        self.assertIn("github.event.repository.private == false", text)
+        self.assertIn("github.event.repository.private != true", text)
         self.assertIn("upload-sarif", text)
         self.assertIn("--post-comment", text)
         self.assertIn("GITHUB_STEP_SUMMARY", (ROOT / "scripts" / "action_gate.py").read_text())

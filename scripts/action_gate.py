@@ -81,7 +81,7 @@ def _pr_number() -> int | None:
         try:
             event = json.loads(Path(event_path).read_text(encoding="utf-8"))
             pr = event.get("pull_request") or {}
-            number = pr.get("number") or (event.get("issue") or {}).get("number")
+            number = event.get("number") or pr.get("number") or (event.get("issue") or {}).get("number")
             if isinstance(number, int):
                 return number
         except (OSError, json.JSONDecodeError):
@@ -94,11 +94,12 @@ def _pr_number() -> int | None:
     return None
 
 
-def _find_comment_marker(token: str) -> int | None:
+def _find_comment_marker(token: str) -> tuple[bool, int | None]:
+    """Return (lookup_ok, comment_id). lookup_ok=False means the list call failed."""
     repo = os.environ.get("GITHUB_REPOSITORY", "")
     number = _pr_number()
     if not repo or number is None:
-        return None
+        return False, None
     url = f"https://api.github.com/repos/{repo}/issues/{number}/comments?per_page=100"
     req = urllib.request.Request(url, headers={
         "Authorization": f"Bearer {token}",
@@ -110,12 +111,12 @@ def _find_comment_marker(token: str) -> int | None:
         with urllib.request.urlopen(req, timeout=20) as resp:
             items = json.loads(resp.read().decode("utf-8"))
     except (urllib.error.URLError, OSError, json.JSONDecodeError):
-        return None
+        return False, None
     marker = "<!-- sentinel-gate -->"
     for item in items:
         if marker in (item.get("body") or ""):
-            return int(item["id"])
-    return None
+            return True, int(item["id"])
+    return True, None
 
 
 def post_comment(result: dict) -> bool:
@@ -127,7 +128,10 @@ def post_comment(result: dict) -> bool:
         print("sentinel action: no token, repo or PR number; skipping PR comment", file=sys.stderr)
         return False
     body = "<!-- sentinel-gate -->\n" + build_comment(result)
-    existing = _find_comment_marker(token)
+    lookup_ok, existing = _find_comment_marker(token)
+    if not lookup_ok:
+        print("sentinel action: comment lookup failed; skipping PR comment to avoid a duplicate", file=sys.stderr)
+        return False
     if existing is not None:
         url = f"https://api.github.com/repos/{repo}/issues/comments/{existing}"
         method = "PATCH"

@@ -22,7 +22,8 @@ class GateError(RuntimeError):
 
 
 def _git(args: list[str], cwd: Path) -> str:
-    proc = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    proc = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                          encoding="utf-8", errors="surrogateescape")
     if proc.returncode != 0:
         detail = proc.stderr.strip() or proc.stdout.strip() or "unknown error"
         raise GateError(f"git {' '.join(args)} failed: {detail}")
@@ -39,14 +40,21 @@ def changed_files(path: Path, base: str) -> list[Path]:
     start = root if root.is_dir() else root.parent
     if not start.exists():
         raise GateError(f"path not found: {path}")
+    if not base or base.startswith("-"):
+        raise GateError(f"invalid base ref: {base!r}")
     top = Path(_git(["rev-parse", "--show-toplevel"], start).strip())
+    _git(["rev-parse", "--verify", "--quiet", f"{base}^{{commit}}"], top)
     names: set[str] = set()
-    for line in _git(["diff", "--name-only", "--diff-filter=ACMR", base], top).splitlines():
-        if line.strip():
-            names.add(line.strip())
-    for line in _git(["ls-files", "--others", "--exclude-standard"], top).splitlines():
-        if line.strip():
-            names.add(line.strip())
+    diff_out = _git(["-c", "core.quotepath=false", "diff", "--name-only", "-z",
+                     "--diff-filter=ACMR", base, "--"], top)
+    for name in diff_out.split("\0"):
+        if name:
+            names.add(name)
+    untracked_out = _git(["-c", "core.quotepath=false", "ls-files", "-z",
+                          "--others", "--exclude-standard"], top)
+    for name in untracked_out.split("\0"):
+        if name:
+            names.add(name)
     out: list[Path] = []
     for name in sorted(names):
         candidate = (top / name).resolve()

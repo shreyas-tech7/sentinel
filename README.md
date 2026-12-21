@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 179 tests
+python -m unittest discover -s tests   # 182 tests
 ```
 
 ## Gate for agents (S1)
@@ -112,7 +112,7 @@ python -m sentinel.mcp                 # MCP server over stdio
         - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
           with:
             fetch-depth: 0
-        - uses: shreyas-tech7/sentinel@main   # pin a tag instead of main when available
+        - uses: shreyas-tech7/sentinel@main   # placeholder: pin a tag or commit SHA after release
   ```
 
 - **Agent skill `sentinel`:** the skill was renamed from `security-audit` to avoid the name clash
@@ -125,10 +125,10 @@ python -m sentinel.mcp                 # MCP server over stdio
 - **Pre-commit hook:** `.pre-commit-config.yaml` and `.pre-commit-hooks.yaml` define the
   `sentinel-gate` hook (`sentinel gate . --changed-only origin/main`). AGENTS.md tells agents:
   "Before you open a PR, run `sentinel gate . --changed-only origin/main`. Fix every block."
-- **S1 checks:** `python scripts/run_s1_checks.py` writes `results/s1_checks.json`; the numbers
+- **S1 checks:** `python scripts/run_s1_checks.py` writes `results/s1_checks.json` (run it twice after a test-count change: refresh JSON, update this block, rerun); the numbers
   below equal that file:
 
-  - S1 unit tests: 179
+  - S1 unit tests: 182
   - S1 validation tests: 18
   - S1 MCP smoke: pass
   - S1 action seeded PR exit: 1
@@ -328,7 +328,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 179 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe
+├── tests/                 # 182 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)

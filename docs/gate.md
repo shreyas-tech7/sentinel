@@ -90,7 +90,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
-      - uses: shreyas-tech7/sentinel@main
+      - uses: shreyas-tech7/sentinel@main   # placeholder: pin a tag or commit SHA after release
         with:
           path: "."
 ```

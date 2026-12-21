@@ -21,7 +21,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Notes
 - The 7 taint rules and 14 vibe rules' detection logic are unchanged; the frozen-tag test now scopes to the detection paths because S1 adds interfaces under `sentinel/`. `sentinel.__version__` stays 4.1.0 and the skill metadata.version stays 10.0.0.
-- No change under `bench/corpus` or `bench/vibe`.
+- No change under `bench/corpus` or `bench/vibe`. Historical M3 outputs (`results/m3_audit.json`, `results/m3_fix.json`, `bench/M3-RESULTS.md`) keep the old skill name `security-audit`; new runs of `scripts/skill_modes.py` report `sentinel`.
 
 ## [10.0.0] — 2026-12-20
 
