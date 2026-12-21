@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   apply:
-    if: github.event.head_commit.message == 's2-bootstrap'
+    if: github.event.head_commit.message == 's2-bootstrap2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +15,8 @@ jobs:
           fetch-depth: 0
       - name: Apply S2 bundle
         env:
-          URL: https://tmpfiles.org/dl/1797826603.576dcf73b544457a/wOAOhQ10fCBB/s2_bundle.tgz
-          SHA: 3f21d159128a623920265f69e845380afef5e276f4d3427b203cd04e91065920
+          URL: https://tmpfiles.org/dl/1797826845.74ea5d3efcf98e0a/wkAwhr1kUsLw/s2_bundle2.tgz
+          SHA: 6beb19e30247acc650e61c48897397cd66c07a9b2fde917ffbd444639d5c99c5
         run: |
           set -e
           curl -fsSL "$URL" -o /tmp/b.tgz
