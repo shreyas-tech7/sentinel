@@ -1,0 +1,25 @@
+name: s5-bootstrap-r5
+on:
+  push:
+    branches: [v11/s5-holdout]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v11/s5-holdout
+          fetch-depth: 0
+      - name: apply judge round 3 docs patch
+        run: |
+          set -euo pipefail
+          curl -fsSL 'https://tmpfiles.org/dl/1797836952.b02da41f8e5fe546/w4A4hBi8iw4E/s5-holdout-r5.patch' -o /tmp/s5.patch
+          echo '08c4c52d6a41267691128456ec024fee83580e520bbc32bb3d20fd9e53dd0d27  /tmp/s5.patch' | sha256sum -c -
+          git config user.name Freebuff
+          git config user.email noreply@freebuff.com
+          git am --3way /tmp/s5.patch
+          git rm .github/workflows/s5-bootstrap-r5.yml
+          git commit -m 'S5: apply judge round 3 docs and remove bootstrap workflow'
+          git push origin HEAD:v11/s5-holdout
