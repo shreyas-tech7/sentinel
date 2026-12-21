@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "validation"))
 from harness_guard import require_clean_names, require_count  # noqa: E402
 
-SKILL_NAME = "security-audit"
+SKILL_NAME = "sentinel"
 SKILL_VERSION = "10.0.0"
 SEVERITY_CRITICAL = ("V01", "V02", "V05", "V06", "V07", "V10")
 SEVERITY_MEDIUM = ("V03", "V11", "V13")

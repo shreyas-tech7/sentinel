@@ -5,7 +5,7 @@ These are the packaging constraints the skill was originally published under, no
 codified so a version bump or a description edit cannot quietly break them:
 
   1. Exactly one root SKILL.md (at skill/SKILL.md), and no stray SKILL.md elsewhere.
-  2. `name` is kebab-case and is exactly 'security-audit' (invariant per the build spec).
+  2. `name` is kebab-case and is exactly 'sentinel' (the agent skill name for S1).
   3. `description` is present, under 1024 characters, and contains no angle brackets.
   4. `metadata.version` is present and semver-shaped.
 
@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED_NAME = "security-audit"
+REQUIRED_NAME = "sentinel"
 DESC_MAX = 1024
 _KEBAB = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 _SEMVER = re.compile(r"^\d+\.\d+\.\d+$")

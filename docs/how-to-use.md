@@ -8,20 +8,26 @@ CI. Pick the entry point that matches your tooling; all three produce the same r
 The skill is a drop-in [Agent Skill](https://code.claude.com/docs/en/skills). Claude invokes it
 automatically when you ask about security, or you can name it.
 
-1. Copy the `skill/` directory into your Claude Code skills location so it sits as a folder containing
-   `SKILL.md` and its `references/`:
-   - **Personal (all projects):** `~/.claude/skills/security-audit/`
-   - **Project (shared with your repo):** `.claude/skills/security-audit/`
+The skill is named `sentinel`. Install it with the `skills` CLI:
+
+```bash
+npx -y skills add shreyas-tech7/sentinel --skill sentinel
+```
+
+Or copy the `skill/` directory into your Claude Code skills location so it sits as a folder containing
+`SKILL.md` and its `references/`:
+   - **Personal (all projects):** `~/.claude/skills/sentinel/`
+   - **Project (shared with your repo):** `.claude/skills/sentinel/`
 
    ```bash
    # from the SENTINEL repo root, into your personal skills dir
-   mkdir -p ~/.claude/skills/security-audit
-   cp -r skill/SKILL.md skill/references ~/.claude/skills/security-audit/
+   mkdir -p ~/.claude/skills/sentinel
+   cp -r skill/SKILL.md skill/references ~/.claude/skills/sentinel/
    ```
 
    The result must look like:
    ```
-   ~/.claude/skills/security-audit/
+   ~/.claude/skills/sentinel/
    ├── SKILL.md
    └── references/
        ├── vulnerability-catalog.md
@@ -48,16 +54,16 @@ keep the reference files in the repo for Claude/Cursor to open when needed.
 
 1. Save the operating procedure as a rule:
    ```
-   .cursor/rules/security-audit.mdc
+   .cursor/rules/sentinel.mdc
    ```
    Paste the contents of [`skill/SKILL.md`](../skill/SKILL.md) into it (you can drop the YAML
-   frontmatter, or convert it to an `.mdc` header). Set it to apply manually (invoke with `@security-audit`)
+   frontmatter, or convert it to an `.mdc` header). Set it to apply manually (invoke with `@sentinel`)
    or on-demand rather than always-on, so it only runs when you want a review.
 
 2. Keep `skill/references/` in the repo. When the rule tells the model to "read
    `references/vulnerability-catalog.md`," point Cursor at the file (`@file`) so it has the detail.
 
-3. Invoke in chat: `@security-audit review this file for authorization and secrets issues`, with the
+3. Invoke in chat: `@sentinel review this file for authorization and secrets issues`, with the
    file(s) attached.
 
 > Any assistant that can follow a system prompt and read attached files works the same way — the skill is
@@ -75,6 +81,18 @@ endpoint.
 3. You get the same six-phase report. The standalone prompt inlines a condensed vulnerability list, so
    it's self-contained — though the skill's [references](../skill/references/) carry more detection and
    fix detail if you want to go deeper on a finding.
+
+## Option D — Gate for agents and CI (S1)
+
+Install the package for the one-command gate, MCP server and Python API:
+
+```bash
+pip install -e .
+sentinel gate . --changed-only origin/main    # 0 pass, 1 blocked, 2 error
+```
+
+See [gate.md](gate.md) for the CLI flags, MCP tools, composite GitHub Action (public SARIF,
+private job summary and PR comment), pre-commit hook and `from sentinel import gate`.
 
 ## Run modes
 

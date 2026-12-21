@@ -1,5 +1,5 @@
 ---
-name: security-audit
+name: sentinel
 description: Security and code-health audit framework for source code and architecture, especially rapidly built or AI-generated ("vibe-coded") artifacts. Use whenever the user asks to audit, security-review, pentest, threat-model, or harden code; mentions IDOR, broken authorization, exposed secrets, RLS, injection, XSS, CSRF, SSRF, insecure config, predictable tokens, architectural drift, race conditions, or dead code; asks whether an app is safe to hand to an autonomous agent; or wants mobile, browser-extension, bot/webhook, or CLI security. Also on a non-technical founder asking "is my app safe to launch" and on vibe-coding hardening that never mentions AI. Drives a six-phase review (inventory, trust boundaries, STRIDE, adversarial scan, regression audit, severity-rated remediation with drop-in code) across any language, framework, or artifact type — Node, Python, Go, Next.js, Rails, Supabase, Firebase, mobile, extensions, bots, CLIs. Trigger even when the user never says "audit" but asks whether code is secure.
 metadata:
   version: "10.0.0"
@@ -313,7 +313,7 @@ The v9 "port" rows from [docs/v9-port-plan.md](../docs/v9-port-plan.md) are in t
 - `validation/harness_guard.py` and `validation/test_harness_guard.py` — harness guards are in the M3 port list; they wrap `bench/run_vibebench.py` and `scripts/skill_modes.py` so an empty scan cannot score silently.
 - `scripts/check_encoding.py` and `validation/test_check_encoding.py` — encoding check is in the M3 port list.
 - `scripts/check_standards_currency.py` and [references/standards-versions.md](references/standards-versions.md) — standards-currency check is in the M3 port list; the edition rows were re-verified against this catalog.
-- `scripts/check_skill_package.py` — small stdlib guard that keeps the skill v10 edit from breaking the package contract (name `security-audit`, description under 1024 chars, semver metadata).
+- `scripts/check_skill_package.py` — small stdlib guard that keeps the skill v10 edit from breaking the package contract (name `sentinel`, description under 1024 chars, semver metadata).
 
 Skipped per the plan: `validation/score.py` and its test (OWASP Benchmark scorer, wrong corpus), `validation/serialize_findings.py` and its conformance test (archived corpora, needs non-stdlib `jsonschema`), the Java Spring playbook (v10 targets Next.js + Supabase), `validation/data/*` (archived evidence), and v9's `ci.yml` wholesale (its steps were added to main's CI instead).
 

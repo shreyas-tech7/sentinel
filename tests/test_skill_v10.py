@@ -206,9 +206,14 @@ class M3ResultsTests(unittest.TestCase):
                                cwd=ROOT, capture_output=True, text=True)
         if check.returncode != 0:
             self.skipTest("tag v10-rules-frozen not present")
-        diff = subprocess.run(["git", "diff", "--name-only", tag, "--", "sentinel"],
+        # S1 adds agent interfaces under sentinel/ (gate, CLI, MCP, API).
+        # Detection logic stays frozen: rules, taint model, vibe helpers,
+        # scanner orchestration, finding model and advisories snapshot.
+        frozen_paths = ("sentinel/rules", "sentinel/taint.py", "sentinel/vibe",
+                        "sentinel/scanner.py", "sentinel/model.py", "sentinel/data")
+        diff = subprocess.run(["git", "diff", "--name-only", tag, "--", *frozen_paths],
                               cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(diff.stdout.strip(), "", f"sentinel/ changed against {tag}")
+        self.assertEqual(diff.stdout.strip(), "", f"detection logic changed against {tag}")
 
 
 if __name__ == "__main__":

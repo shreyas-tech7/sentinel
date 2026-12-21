@@ -1,0 +1,40 @@
+{
+  "milestone": "S1",
+  "unit_tests": {
+    "ran": 182,
+    "ok": true,
+    "exit": 0
+  },
+  "validation_tests": {
+    "ran": 18,
+    "ok": true,
+    "exit": 0
+  },
+  "mcp_smoke": {
+    "passed": true,
+    "tools": [
+      "scan",
+      "gate",
+      "fix_plan",
+      "explain",
+      "checklist"
+    ],
+    "seeded_verdict": "block",
+    "clean_verdict": "pass",
+    "responses": 6
+  },
+  "action": {
+    "seeded_exit": 1,
+    "seeded_verdict": "block",
+    "seeded_blocking": 1,
+    "seeded_sarif_results": 1,
+    "clean_exit": 0,
+    "clean_verdict": "pass",
+    "clean_sarif_results": 0
+  },
+  "finish_check_exit": 0,
+  "rule_counts": {
+    "taint_rules": 7,
+    "vibe_rules": 14
+  }
+}

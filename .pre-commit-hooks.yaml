@@ -1,0 +1,8 @@
+- id: sentinel-gate
+  name: sentinel gate
+  description: Block Critical or High findings before commit or PR.
+  entry: sentinel gate .
+  language: python
+  pass_filenames: false
+  always_run: true
+  args: ["--changed-only", "origin/main"]

@@ -8,6 +8,21 @@ vulnerability catalog or the OWASP / API / LLM / CWE framework-mapping tables ch
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased] — S1 gate for agents (branch v11/s1-gate)
+
+### Added
+- **CLI:** `sentinel gate <path> [--json] [--sarif FILE] [--changed-only BASE]` (exit 0 pass, 1 blocked, 2 error), plus `sentinel scan`, `sentinel fix <path> --proof [--write]` and `sentinel explain <id>`. Console script entry point in `pyproject.toml`; `python -m sentinel` still works.
+- **MCP server:** `python -m sentinel.mcp` over stdio (stdlib only) with tools `scan`, `gate`, `fix_plan`, `explain` and `checklist`; reads only inside the path it gets and rejects symlinks that escape it.
+- **GitHub Action:** composite `action.yml` (Python only). Runs the gate on pull requests, uploads SARIF to code scanning on public repos, and writes a job summary plus PR comment on private repos. Third-party actions are pinned by commit SHA.
+- **Python API:** `from sentinel import gate`.
+- **Skill:** renamed `security-audit` to `sentinel`; install with `npx -y skills add shreyas-tech7/sentinel --skill sentinel`.
+- **Hooks and rules:** `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml` and the AGENTS.md snippet "Before you open a PR, run `sentinel gate . --changed-only origin/main`. Fix every block."
+- **Checks:** `scripts/run_s1_checks.py` writes `results/s1_checks.json` (unit/validation tests, MCP smoke, action seeded/clean fixtures, finish_check, rule counts). `tests/test_s1.py` covers the new interfaces.
+
+### Notes
+- The 7 taint rules and 14 vibe rules' detection logic are unchanged; the frozen-tag test now scopes to the detection paths because S1 adds interfaces under `sentinel/`. `sentinel.__version__` stays 4.1.0 and the skill metadata.version stays 10.0.0.
+- No change under `bench/corpus` or `bench/vibe`. Historical M3 outputs (`results/m3_audit.json`, `results/m3_fix.json`, `bench/M3-RESULTS.md`) keep the old skill name `security-audit`; new runs of `scripts/skill_modes.py` report `sentinel`.
+
 ## [10.0.0] — 2026-12-20
 
 v10 release: a measured vibe-code security benchmark, a 14-rule Next.js + Supabase rule pack, the v10 skill (gate, audit, fix modes), and a blind holdout measured with a frozen scanner.

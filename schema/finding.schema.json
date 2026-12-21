@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://owasp-sentinel.dev/schema/finding.schema.json",
   "title": "SENTINEL Finding",
-  "description": "One security finding emitted by a SENTINEL (security-audit skill) audit. This is a machine-readable serialization of a single entry from the Phase 5 'Findings' section of the prose report; the prose report remains SENTINEL's primary, human-facing output and is never replaced by this. The schema is a stable, versioned contract that downstream tools (e.g. Gauntlet, ReconBrief) can consume. SENTINEL itself does not call into any downstream tool.",
+  "description": "One security finding emitted by a SENTINEL (sentinel skill) audit. This is a machine-readable serialization of a single entry from the Phase 5 'Findings' section of the prose report; the prose report remains SENTINEL's primary, human-facing output and is never replaced by this. The schema is a stable, versioned contract that downstream tools (e.g. Gauntlet, ReconBrief) can consume. SENTINEL itself does not call into any downstream tool.",
   "type": "object",
   "additionalProperties": false,
   "required": [
