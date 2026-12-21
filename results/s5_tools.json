@@ -17,7 +17,7 @@
   "sentinel_recall": 1.0,
   "tools_combined_recall": 0.1154
  },
- "generated": "2026-12-21T06:38:46Z",
+ "generated": "2026-12-21T06:52:25Z",
  "milestone": "S5",
  "tools": {
   "gitleaks": {

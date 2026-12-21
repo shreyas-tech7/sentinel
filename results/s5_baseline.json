@@ -1,6 +1,6 @@
 {
  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
- "generated": "2026-12-21T06:38:39Z",
+ "generated": "2026-12-21T06:52:18Z",
  "labels_path": "bench/s5_blind/labels/labels.json",
  "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
  "milestone": "S5",

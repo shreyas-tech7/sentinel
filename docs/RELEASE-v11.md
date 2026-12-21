@@ -44,7 +44,7 @@ SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple. Target is 3x o
 ## Gate time
 
 S4 8-app bench gate: 0.357 s. Command: `python scripts/run_s4_checks.py` (gate command `python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>`).
-S5 blind holdout gate: 0.256 s. Command: `python -m sentinel gate bench/s5_blind/apps`.
+S5 blind holdout gate: 0.270 s. Command: `python -m sentinel gate bench/s5_blind/apps`.
 
 ## Known limits
 

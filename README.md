@@ -190,7 +190,7 @@ temporary — a documented gap, not a patched one.
 - S5 blind holdout precision / recall / F1: 1.00 / 1.00 / 1.00 (command: python scripts/run_s5_checks.py)
 - S5 combined free tools recall: 0.1154 (command: python scripts/run_s5_checks.py)
 - S5 SENTINEL recall / combined tools recall: 1.0000 / 0.1154 (8.67x) (command: python scripts/run_s5_checks.py)
-- S5 blind holdout gate seconds: 0.256 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)
+- S5 blind holdout gate seconds: 0.270 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)
 - Holdout stacks: 5
 - Holdout stack names: Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http
 - Stack Next.js + Supabase holdout TP/FP/FN: 33 / 1 / 0

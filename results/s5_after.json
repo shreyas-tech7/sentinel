@@ -1,12 +1,12 @@
 {
  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json",
- "generated": "2026-12-21T06:38:39Z",
+ "generated": "2026-12-21T06:52:18Z",
  "labels_path": "bench/s5_blind/labels/labels.json",
  "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
  "milestone": "S5",
  "raw_scan": "results/s5_after_raw.json",
  "raw_stats": {
-  "duration_seconds": 0.027,
+  "duration_seconds": 0.028,
   "files_scanned": 32,
   "findings": 26,
   "lines_scanned": 394,
@@ -16,9 +16,9 @@
  "scan_meta": {
   "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json",
   "exit": 0,
-  "finished_utc": "2026-12-21T06:38:39Z",
-  "seconds": 0.268,
-  "started_utc": "2026-12-21T06:38:39Z"
+  "finished_utc": "2026-12-21T06:52:18Z",
+  "seconds": 0.286,
+  "started_utc": "2026-12-21T06:52:18Z"
  },
  "score": {
   "false_positives": [],

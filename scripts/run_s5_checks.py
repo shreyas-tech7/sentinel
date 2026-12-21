@@ -463,10 +463,11 @@ def main() -> int:
         }
         write_json(RESULTS / f"s5_{tag}.json", payload)
 
-    tmap = vb.tool_rules()
-    tmap["semgrep"] = S5_TOOL_RULES["semgrep"]
-    tmap["gitleaks"] = S5_TOOL_RULES["gitleaks"]
-    tmap["trufflehog"] = S5_TOOL_RULES["trufflehog"]
+    base_tmap = vb.tool_rules()
+    tmap: dict = {"osv": base_tmap.get("osv", {"rules": []})}
+    for tool in ("semgrep", "gitleaks", "trufflehog"):
+        base_rules = list(base_tmap.get(tool, {}).get("rules", []))
+        tmap[tool] = {"rules": base_rules + list(S5_TOOL_RULES[tool]["rules"])}
     tool_preds = run_tool_preds(tmap, labels)
     tool_scores = {name: vb.score(preds, truth, classes, line_match=True) for name, preds in tool_preds.items()}
     comb_preds = []

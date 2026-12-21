@@ -276,7 +276,7 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 - SENTINEL baseline: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.
 - Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 3 TP, 1 FP, 23 FN; precision 0.7500, recall 0.1154. SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple (target >= 3x).
 - Per tool recall: semgrep 0.1154, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.
-- Gate on the blind holdout apps: 0.256 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).
+- Gate on the blind holdout apps: 0.270 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).
 - Clean look-alike files: 8 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.
 
 | App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |
