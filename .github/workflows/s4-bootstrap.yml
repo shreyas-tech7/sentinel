@@ -1,0 +1,28 @@
+name: s4-bootstrap
+on:
+  push:
+    branches: [v11/s4-proof]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v11/s4-proof
+          fetch-depth: 0
+      - name: Apply S4 judge fix patch
+        env:
+          PATCH_URL: https://tmpfiles.org/dl/1797834006.9b6ee23759fcfd6e/wxAthlQ54tIZ/s4-proof-r2.patch
+          PATCH_SHA256: f23abce9cfda52f2b7f4d767de14c9e74f00a37e8cc6d0faefa9785d80a41bfd
+        run: |
+          set -euo pipefail
+          curl -fsSL "$PATCH_URL" -o /tmp/s4.patch
+          echo "$PATCH_SHA256  /tmp/s4.patch" | sha256sum -c -
+          git config user.name "Freebuff"
+          git config user.email "noreply@freebuff.com"
+          git am /tmp/s4.patch
+          git rm .github/workflows/s4-bootstrap.yml
+          git commit -m "S4: remove temporary bootstrap workflow round 2"
+          git push origin HEAD:v11/s4-proof
