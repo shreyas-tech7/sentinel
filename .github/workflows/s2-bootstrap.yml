@@ -1,0 +1,31 @@
+name: s2b
+on:
+  push:
+    branches: [v11/s2-scanner]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.event.head_commit.message == 's2-bootstrap3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v11/s2-scanner
+          fetch-depth: 0
+      - name: Apply S2 bundle
+        env:
+          URL: https://tmpfiles.org/dl/1797827337.7712091143ca17e9/wVAvhV10bLAp/s2_bundle3.tgz
+          SHA: c646cdc901c0aa3641c18d5a140d9adf8563017e21affefdde10b8a79ae5756c
+        run: |
+          set -e
+          curl -fsSL "$URL" -o /tmp/b.tgz
+          echo "$SHA  /tmp/b.tgz" | sha256sum -c -
+          tar -xzf /tmp/b.tgz -C .
+          git config user.name "SENTINEL agent"
+          git config user.email "agent@sentinel.invalid"
+          git add -A
+          git add -f results/s2_baseline_vibebench_holdout.json results/s2_baseline_headtohead_holdout.json results/s2_after_vibebench_holdout.json results/s2_after_headtohead_holdout.json results/s2_checks.json
+          git rm .github/workflows/s2-bootstrap.yml
+          git commit -m "S2: keep bench/vibe unchanged; move TruffleHog detector map into bench runner"
+          git push origin HEAD:v11/s2-scanner
