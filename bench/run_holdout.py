@@ -342,9 +342,10 @@ def run_fix_proof() -> dict:
     base.mkdir(parents=True)
     apps: dict[str, dict] = {}
     tot_ch = tot_fix = tot_proof = tot_new = 0
-    for app in OLD_APPS:
+    for app in APPS:
         dst = base / app
-        shutil.copytree(HOLDOUT / "apps" / app, dst)
+        src = (HOLDOUT / "apps" / app) if app in OLD_APPS else (STACKS / "apps" / app)
+        shutil.copytree(src, dst)
         result = sm.run_fix(dst, write=True)
         ch = sum(1 for f in result["before"]["findings"] if f["severity"] in ("critical", "high"))
         proof_pass = result["proof_tests"]["passed"]
@@ -367,6 +368,8 @@ def run_fix_proof() -> dict:
                  "line": x["line"], "patch": x["patch"], "proof_test": x["proof_test"]}
                 for x in result["fixes"]
             ],
+            "proof_log": result.get("proof_log", []),
+            "fix_scope_ok": bool(result.get("fix_scope_ok", False)),
             "exit_code": result["exit_code"],
             "passed": passed,
         }
@@ -376,7 +379,7 @@ def run_fix_proof() -> dict:
         tot_new += result["new_findings_count"]
     return {
         "copies": base.as_posix(),
-        "scope": "M4 vibe apps (core stack apps have no skill fixer)",
+        "scope": "all 8 holdout apps across 5 stacks (V01..V14 plus the core stack classes)",
         "apps": apps,
         "totals": {
             "apps": len(apps),

@@ -172,7 +172,14 @@ temporary — a documented gap, not a patched one.
 - TruffleHog holdout recall / precision: 0.00 / 0.00
 - Combined tools holdout recall / precision: 0.27 / 0.73
 - SENTINEL recall / combined tools recall: 1.0000 / 0.2683 (3.73x)
-- Fix mode holdout: 31/31 Critical/High fixed, fail-then-pass 31/31 (1.00), 0 new findings, 4/4 apps passed
+- Fix mode holdout: 39/39 Critical/High fixed, fail-then-pass 39/39 (1.00), 0 new findings, 8/8 apps passed
+- S4 fix mode source: python bench/run_holdout.py -> results/vibebench_holdout.json
+- S4 fix coverage classes: 21 classes (14 V classes + 7 core classes) (command: python scripts/run_s4_checks.py)
+- S4 fix coverage stacks: 5 stacks, 8/8 apps passed (command: python bench/run_holdout.py)
+- S4 proof tests per fix: 39/39 proof tests passed (1.00), 0 unproven fixes (command: python bench/run_holdout.py)
+- S4 proof fixtures per class: 21/21 class fixtures fail before and pass after (command: python scripts/run_s4_checks.py)
+- S4 gate timing 8-app bench: 0.357 s (under 10.0 s) (command: python scripts/run_s4_checks.py; gate: python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>)
+- S4 frozen rules: 0 detection files changed after v11-rules-frozen (command: python scripts/run_s4_checks.py)
 - Holdout stacks: 5
 - Holdout stack names: Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http
 - Stack Next.js + Supabase holdout TP/FP/FN: 33 / 1 / 0
@@ -186,7 +193,7 @@ temporary — a documented gap, not a patched one.
 - Stack Go + net/http holdout TP/FP/FN: 2 / 0 / 0
 - Stack Go + net/http holdout precision / recall: 1.00 / 1.00
 
-S2 closed the two M4 holdout misses (see [BENCHMARKS.md](BENCHMARKS.md)). S3 adds four new stack apps with the existing rule ids and no change to `bench/vibe` or `bench/corpus`; the M4 apps and labels are unchanged. One unlabeled V03 finding on ho-02's `FOR ALL USING (true)` policy without `WITH CHECK` is counted as a false positive, which keeps precision at 0.9762 (above the 0.95 target). Release gates: `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
+S2 closed the two M4 holdout misses (see [BENCHMARKS.md](BENCHMARKS.md)). S3 adds four new stack apps with the existing rule ids and no change to `bench/vibe` or `bench/corpus`; the M4 apps and labels are unchanged. One unlabeled V03 finding on ho-02's `FOR ALL USING (true)` policy without `WITH CHECK` is counted as a false positive, which keeps precision at 0.9762 (above the 0.95 target). S4 adds fixers V03, V04, V10, V11 and V13 plus the seven core classes, proof tests for every class, a proof-not-run guard and an end-to-end gate timing for the 8-app bench; no detection file changed after `v11-rules-frozen`. Release gates: `python scripts/run_s4_checks.py`, `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
 
 ## Architecture: SENTINEL + Gauntlet
 
@@ -341,7 +348,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 207 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks
+├── tests/                 # 219 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks, S4 fix/proof
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)
@@ -361,7 +368,7 @@ scenarios exist to justify severity, not to weaponize. See
 
 ## Status and known issues
 
-- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) is merged on `main`; S2 (V07 unscoped update-by-id and V03 true USING with no WITH CHECK) merged in PR #9. S3 adds stack coverage for Python + Flask, PHP + Laravel, Java + Spring Boot and Go + net/http on branch `v11/s3-coverage`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py` (S2 + S3 scope), the unit tests, a lint pass and a full history secret scan.
+- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) is merged on `main`; S2 merged in PR #9; S3 merged in PR #10 and tagged `v11-rules-frozen`. S4 adds fix coverage and proof tests for V01..V14 and the seven core classes across the 5 benchmark stacks, the unproven-fix guard, and gate timing JSON on branch `v11/s4-proof`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py` (S2 + S3 + S4 scope), the unit tests, a lint pass and a full history secret scan.
 - No env vars and no secrets. See `.env.example`.
 - The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
 - Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.

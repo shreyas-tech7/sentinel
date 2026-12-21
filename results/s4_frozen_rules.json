@@ -1,0 +1,29 @@
+{
+ "changed_after_tag": [],
+ "files": {
+  "sentinel/data/advisories.json": "bb36bc2304e1e20c77a381c6fa102eb889da096c4ebaafd1a6dbeed9be4c9ca0",
+  "sentinel/model.py": "08ddfd3ccbc2f5c31b290097f110a3505774896d19980c04285ad7f9f756f170",
+  "sentinel/rules/__init__.py": "e9cb7e6b3f89e81623fd7f4cc1878a13426696b4985693aeadd53533c4ed1612",
+  "sentinel/rules/base.py": "4e8fe42c2d2fd4bd759562a07dd7a44f81c4074a55aa525fe1632eb608c70e4f",
+  "sentinel/rules/cmdi.py": "00dd23c309beaedc7680917063252367d5a5e0a27827ee6bf585989c6dfee8cb",
+  "sentinel/rules/deserialization.py": "918b58a9a0e5394fb113974957dc5ff1d19b33c07a6939acf8a56cb6f6723d90",
+  "sentinel/rules/path_traversal.py": "984c9f391a477b7cca7d4d7ee7aa45d1274aa1b965600183572e61e21b733ae3",
+  "sentinel/rules/secrets.py": "9a4893d186a0f3608799e9ef2cf7f7398a7c7c8158cc77e08695fdfd613e52fe",
+  "sentinel/rules/sqli.py": "7e4e19394873d5b963d38ce631c8ccce8de0b62d8acce581c52460f9095e1e10",
+  "sentinel/rules/ssrf.py": "6124c61d5da83929801cda5f747eeef8805ffbf48e0b6ff2a0bbdd32ac5766ee",
+  "sentinel/rules/vibe.py": "4455865eae4e17a1b03bb2f9387d092dd3f879e67884b4af055ba00082b17e22",
+  "sentinel/rules/xss.py": "dff13e21888b1aace21930f73f95de24a89302b98482e0fb4ecbdf767d5c276e",
+  "sentinel/scanner.py": "391808d2e19e125a0f4b406e1043232eb5e8d52ca91d6f26148f6d021408a4ce",
+  "sentinel/taint.py": "97754040e3bc1894a959ecd989d1dd977f7044770667dd30d6bb392dc6b52374",
+  "sentinel/vibe/__init__.py": "bd7201cc1d370bf536bc4cab3f54dffbb4dbe6becf41c90000e75537bc3d83eb",
+  "sentinel/vibe/client_boundary.py": "32cbd6e6a0fe6441bc23cc6d7729cf8734d7d16bdf1026c2f49d4f1e2f5a6e68",
+  "sentinel/vibe/deps.py": "4504a1887b34d82818d4e193da95b72a69c616178d75695ab4fd78740af7c95d",
+  "sentinel/vibe/next_routes.py": "01b07cac2e33d156c33526a9bdd1a1d245b79a43d5760b048ad0f9f91689c7c8",
+  "sentinel/vibe/sql_policy.py": "31fd7adcf2b8a5873e1adc345e43f2a7b50b79c2aa9df27ec2ec754ebb535c60"
+ },
+ "matches_manifest": true,
+ "passed": true,
+ "tag": "v11-rules-frozen",
+ "tag_commit": "9fbb503f188aa4f0859d29f84a22cfc2695612dc",
+ "tag_found": true
+}

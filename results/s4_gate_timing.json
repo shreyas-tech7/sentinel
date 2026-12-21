@@ -1,0 +1,45 @@
+{
+ "bench_8_apps": {
+  "apps": [
+   "ho-01",
+   "ho-02",
+   "ho-03",
+   "ho-04",
+   "s3-01",
+   "s3-02",
+   "s3-03",
+   "s3-04"
+  ],
+  "command": "python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>",
+  "exit": 1,
+  "outer_command": "python scripts/run_s4_checks.py",
+  "seconds": 0.357,
+  "staging": "ho-01..ho-04 copied from bench/vibe/holdout/apps and s3-01..s3-04 copied from bench/stacks/apps into one temp dir",
+  "target": "8-app bench",
+  "under_10_seconds": true,
+  "verdict": "block"
+ },
+ "command": "python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>",
+ "generated": "2026-12-21T06:11:12Z",
+ "holdout": {
+  "command": "python -m sentinel gate bench/vibe/holdout/apps",
+  "exit": 1,
+  "seconds": 0.346,
+  "target": "bench/vibe/holdout/apps",
+  "under_10_seconds": true,
+  "verdict": "block"
+ },
+ "max_seconds": 0.357,
+ "milestone": "S4",
+ "outer_command": "python scripts/run_s4_checks.py",
+ "seconds": 0.357,
+ "stacks": {
+  "command": "python -m sentinel gate bench/stacks/apps",
+  "exit": 1,
+  "seconds": 0.327,
+  "target": "bench/stacks/apps",
+  "under_10_seconds": true,
+  "verdict": "block"
+ },
+ "under_10_seconds": true
+}
