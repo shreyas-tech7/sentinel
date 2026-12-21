@@ -573,7 +573,6 @@ def main() -> int:
     app_rows = []
     for app in labels["apps"]:
         st = after_stack["apps"][app]
-        stack_st = after_stack["stacks"][app_stacks[app]]
         app_rows.append(
             f"| {app} | {app_stacks[app]} | {st['tp'] + st['fn']} | {st['tp']} | {st['fp']} | {st['fn']} | "
             f"{fmt2(st['precision'])} | {fmt2(st['recall'])} | {fmt2(st['f1'])} |"
