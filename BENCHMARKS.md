@@ -262,7 +262,7 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 - Fix mode on all 8 holdout apps: 39/39 Critical/High fixed, fail-then-pass 39/39, 0 new findings, 8/8 apps passed (command `python bench/run_holdout.py`).
 - Proof fixtures: 21/21 class fixtures fail before the fix and pass after it (command `python scripts/run_s4_checks.py`).
 - Unproven-fix guard: proof not run or failed keeps the finding open and logs why; guard tests: test_fix_ignores_proof_result_that_did_not_run, test_fix_never_marks_fixed_when_proof_cannot_run (command `python -m unittest tests.test_s4_fix_coverage`).
-- Gate timing on the 8-app bench: 0.325 s (under 10.0 s; command `python scripts/run_s4_checks.py`, gate command `python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>`).
+- Gate timing on the 8-app bench: 0.357 s (under 10.0 s; command `python scripts/run_s4_checks.py`, gate command `python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>`).
 - Frozen rules: 0 detection files changed after `v11-rules-frozen` (tag found: True; command `python scripts/run_s4_checks.py`).
 - Holdout unchanged: 41 TP, 1 FP, 0 FN; precision 0.98, recall 1.00; combined tools 11 TP, 4 FP, 30 FN; SENTINEL 3.73x combined (command `python bench/run_holdout.py`).
 <!-- S4-PROOF-END -->

@@ -285,17 +285,53 @@ def fix_sql_injection(text: str, finding: dict) -> tuple[str, str]:
 # ── Core command injection ────────────────────────────────────────────
 
 
+def _php_call_span(line: str, open_idx: int) -> int | None:
+    """Return the index just after the closing paren for a PHP call."""
+    depth = 0
+    quote = ""
+    escaped = False
+    for j in range(open_idx, len(line)):
+        ch = line[j]
+        if quote:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == quote:
+                quote = ""
+            continue
+        if ch in ("'", '"'):
+            quote = ch
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return None
+
+
+def _php_escape_vars(expr: str) -> str:
+    """Wrap only bare PHP variables outside string literals and member access."""
+    token = re.compile(r"'(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|(\$[A-Za-z_]\w*)(?!\s*(?:->|\[|\())")
+    return token.sub(lambda m: f"escapeshellarg({m.group(1)})" if m.group(1) else m.group(0), expr)
+
+
 def _fix_cmdi_php(text: str, finding: dict) -> tuple[str, str]:
     idx = _line_index(text, finding)
     lines = text.splitlines()
     order = ([idx] if idx is not None else []) + [i for i in range(len(lines)) if i != idx]
+    call = re.compile(r"\b(?:shell_exec|system|exec|passthru|popen)\s*\(")
     for i in order:
         line = lines[i]
-        if not re.search(r"\b(?:shell_exec|system|exec|passthru|popen)\s*\(", line):
+        m = call.search(line)
+        if not m or "escapeshellarg" in line:
             continue
-        if "escapeshellarg" in line:
+        end = _php_call_span(line, m.end() - 1)
+        if end is None:
             continue
-        new_line = re.sub(r"(\$[A-Za-z_]\w*)", r"escapeshellarg(\1)", line)
+        args = _php_escape_vars(line[m.end():end - 1])
+        new_line = line[:m.end()] + args + line[end - 1:]
         if new_line != line:
             lines[i] = new_line
             return "\n".join(lines) + ("\n" if text.endswith("\n") else ""), "escape shell arguments with escapeshellarg"
@@ -573,7 +609,23 @@ def fix_hardcoded_secrets(text: str, finding: dict) -> tuple[str, str]:
             if re.search(r"(?i)changeme|example|placeholder|dummy|sample|redacted|your[-_]?|test", value):
                 continue
             lines[i] = line[:m.start()] + repl + line[m.end():]
-            return "\n".join(lines) + ("\n" if text.endswith("\n") else ""), f"load the secret from environment variable {env}"
+            new = "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+            if suffix == "py" and repl.startswith("os.") and not re.search(r"^(?:import\s+os|from\s+os\s+import)\b", new, re.M):
+                imports = list(re.finditer(r"^(?:import\s+\S+|from\s+\S+\s+import\s+.*)$", new, re.M))
+                at = imports[0].end() + 1 if imports and imports[0].group(0).startswith("from __future__") else (imports[-1].end() + 1 if imports else 0)
+                new = new[:at] + "import os\n" + new[at:]
+            if suffix == "go" and repl.startswith("os.") and not re.search(r'^\s*"os"\s*$', new, re.M):
+                imports = list(re.finditer(r'^import\s+(?:\([^)]*\)|"[^"]+")\s*$', new, re.M | re.S))
+                if imports:
+                    imp = imports[-1]
+                    block = imp.group(0)
+                    if block.startswith("import ("):
+                        new = new[:imp.end() - 1] + '\t"os"\n' + new[imp.end() - 1:]
+                    else:
+                        new = new[:imp.end()] + '\nimport "os"' + new[imp.end():]
+                else:
+                    new = 'import "os"\n' + new
+            return new, f"load the secret from environment variable {env}"
     raise FixerError("hardcoded secret literal not found on the flagged line")
 
 

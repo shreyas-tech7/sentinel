@@ -178,7 +178,7 @@ temporary — a documented gap, not a patched one.
 - S4 fix coverage stacks: 5 stacks, 8/8 apps passed (command: python bench/run_holdout.py)
 - S4 proof tests per fix: 39/39 proof tests passed (1.00), 0 unproven fixes (command: python bench/run_holdout.py)
 - S4 proof fixtures per class: 21/21 class fixtures fail before and pass after (command: python scripts/run_s4_checks.py)
-- S4 gate timing 8-app bench: 0.325 s (under 10.0 s) (command: python scripts/run_s4_checks.py; gate: python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>)
+- S4 gate timing 8-app bench: 0.357 s (under 10.0 s) (command: python scripts/run_s4_checks.py; gate: python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>)
 - S4 frozen rules: 0 detection files changed after v11-rules-frozen (command: python scripts/run_s4_checks.py)
 - Holdout stacks: 5
 - Holdout stack names: Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http
@@ -348,7 +348,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 218 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks, S4 fix/proof
+├── tests/                 # 219 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks, S4 fix/proof
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)

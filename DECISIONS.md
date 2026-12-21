@@ -20,6 +20,14 @@ Entry format:
 
 ---
 
+## D-017: S4 judge round 1 fixes PHP command escaping and Python secret imports
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: `_fix_cmdi_php` now escapes only bare variables inside the shell call arguments. It does not wrap the assignment target or member access. `fix_hardcoded_secrets` now adds `import os` for Python and `"os"` for Go when the replacement uses `os`. New test `test_fix_output_is_valid_python_and_php_source` compiles every patched Python core fixture and checks that the PHP command fix keeps the assignment target and wraps only the `$host` argument. Proof runs still pass for the PHP stack app and the secrets fixture.
+- Why: Hostile judge round 1 found that the PHP command fix produced `escapeshellarg($out) = shell_exec(...)` on the PHP stack app and that the Python secrets fix used `os.environ` without an `os` import. Both made generated code invalid.
+- Options we skipped: Leaving invalid generated code and relying on static scanner proof only (rejected by the judge); adding a PHP runtime to tests (not installed); weakening the proof check (forbidden).
+- Undo cost: low. Revert `sentinel/fixers_s4.py` changes and remove the new test and build log row.
+
 ## D-016: S4 adds missing V class and core stack fixers, proof tests, a proof guard, and S4 checks
 - Date: 2026-12-21
 - Status: Accepted
@@ -37,7 +45,8 @@ Entry format:
 | S4-3 | Extended `bench/run_holdout.py` fix proof to all 8 apps and regenerated holdout JSON | `python bench/run_holdout.py` exit 0; 39/39 fixed, 39/39 proof, holdout unchanged 41/1/0 | keep |
 | S4-4 | Added `scripts/run_s4_checks.py` and extended `scripts/finish_check_v11.py` with S4 scope, then regenerated README/BENCHMARKS | `python scripts/run_s4_checks.py` exit 0 (12/12 targets); `python scripts/finish_check_v11.py` exit 0; gate 0.32 s on 8 apps | keep |
 | S4-5 | Synced CLI fixers (`sentinel/fix.py`) and updated the S1 unfixable-class test to a Java command pattern after S4 added the pickle fixer | CLI fix passed on all 8 apps and V proof fixtures; S1 test passed | keep |
-| S4-6 | Final test, lint, security gate and judge pass; docs and PR report from result JSON | see final report and PR body | keep |
+| S4-6 | Judge round 1 fixes: PHP command escape applies only to call arguments; Python secrets fix adds `import os` (Go adds `import "os"`); added source validity test | S4 tests pass; PHP stack output valid; Python compile OK; proof passes | keep |
+| S4-7 | Final test, lint, security gate, judge pass, docs and PR report from result JSON | see final report and PR body | keep |
 
 ## D-015: S3 adds four stack apps under bench/stacks and freezes the rules after merge
 - Date: 2026-12-21

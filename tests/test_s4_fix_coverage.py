@@ -125,6 +125,27 @@ class S4FixerCoverageTests(unittest.TestCase):
                 self.assertTrue(proof["ran"], proof)
                 self.assertTrue(proof["pass"], proof)
 
+    def test_fix_output_is_valid_python_and_php_source(self):
+        for cls in ("sql_injection", "ssrf", "insecure_deserialization", "hardcoded_secrets"):
+            with self.subTest(cls=cls), tempfile.TemporaryDirectory() as td:
+                name, code = CORE_FIXTURES[cls]
+                root = Path(td)
+                (root / name).write_text(code, encoding="utf-8")
+                hits = [f for f in sm.run_audit(root)["findings"] if f["class"] == cls]
+                self.assertTrue(hits)
+                new_text, _patch = sm.FIXERS[cls](code, hits[0])
+                compile(new_text, name, "exec")
+        name, code = CORE_FIXTURES["command_injection"]
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / name).write_text(code, encoding="utf-8")
+            hits = [f for f in sm.run_audit(root)["findings"] if f["class"] == "command_injection"]
+            self.assertTrue(hits)
+            new_text, _patch = sm.FIXERS["command_injection"](code, hits[0])
+        self.assertNotIn("escapeshellarg($out)", new_text)
+        self.assertIn("$out = shell_exec('ping -c 1 ' . escapeshellarg($host))", new_text)
+        self.assertNotRegex(new_text, r"escapeshellarg\([^)]*\)\s*=")
+
     def test_all_stack_apps_fix_every_core_finding_with_proof(self):
         for app in ("s3-01", "s3-02", "s3-03", "s3-04"):
             with self.subTest(app=app), tempfile.TemporaryDirectory() as td:
