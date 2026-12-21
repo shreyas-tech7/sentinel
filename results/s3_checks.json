@@ -1,0 +1,615 @@
+{
+ "after": {
+  "combined": {
+   "f1": 0.3929,
+   "fn": 30,
+   "fp": 4,
+   "precision": 0.7333,
+   "recall": 0.2683,
+   "tp": 11
+  },
+  "comparison": {
+   "recall_ratio": 3.7272,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.2683
+  },
+  "fix_scope": "M4 vibe apps (core stack apps have no skill fixer)",
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 4,
+   "critical_high_before": 31,
+   "critical_high_fixed": 31,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 31,
+   "proof_tests_total": 31
+  },
+  "meta": {
+   "app_ids": [
+    "ho-01",
+    "ho-02",
+    "ho-03",
+    "ho-04",
+    "s3-01",
+    "s3-02",
+    "s3-03",
+    "s3-04"
+   ],
+   "apps": 8,
+   "labels": 41,
+   "stack_ids": [
+    "nextjs-supabase",
+    "python-flask",
+    "php-laravel",
+    "java-spring",
+    "go-nethttp"
+   ],
+   "stacks": 5
+  },
+  "misses": [],
+  "stacks": {
+   "go-nethttp": {
+    "apps": [
+     "s3-04"
+    ],
+    "clean_lookalikes": [
+     {
+      "file": "bench/stacks/apps/s3-04/safe_handlers.go",
+      "findings": 0
+     }
+    ],
+    "combined": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "name": "Go + net/http",
+    "sentinel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "tools": {
+     "gitleaks": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "osv": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "semgrep": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 2
+     },
+     "trufflehog": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     }
+    }
+   },
+   "java-spring": {
+    "apps": [
+     "s3-03"
+    ],
+    "clean_lookalikes": [
+     {
+      "file": "bench/stacks/apps/s3-03/src/main/java/com/example/lostfound/SafeItemController.java",
+      "findings": 0
+     }
+    ],
+    "combined": {
+     "f1": 0.8,
+     "fn": 0,
+     "fp": 1,
+     "precision": 0.6667,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "name": "Java + Spring Boot",
+    "sentinel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "tools": {
+     "gitleaks": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "osv": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "semgrep": {
+      "f1": 0.8,
+      "fn": 0,
+      "fp": 1,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "tp": 2
+     },
+     "trufflehog": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     }
+    }
+   },
+   "nextjs-supabase": {
+    "apps": [
+     "ho-01",
+     "ho-02",
+     "ho-03",
+     "ho-04"
+    ],
+    "clean_lookalikes": [],
+    "combined": {
+     "f1": 0.2162,
+     "fn": 29,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 0.1212,
+     "tp": 4
+    },
+    "name": "Next.js + Supabase",
+    "sentinel": {
+     "f1": 0.9851,
+     "fn": 0,
+     "fp": 1,
+     "precision": 0.9706,
+     "recall": 1.0,
+     "tp": 33
+    },
+    "tools": {
+     "gitleaks": {
+      "f1": 0.0,
+      "fn": 33,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "osv": {
+      "f1": 0.2162,
+      "fn": 29,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.1212,
+      "tp": 4
+     },
+     "semgrep": {
+      "f1": 0.0,
+      "fn": 33,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "trufflehog": {
+      "f1": 0.0,
+      "fn": 33,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     }
+    }
+   },
+   "php-laravel": {
+    "apps": [
+     "s3-02"
+    ],
+    "clean_lookalikes": [
+     {
+      "file": "bench/stacks/apps/s3-02/app/Http/Controllers/SafeReportController.php",
+      "findings": 0
+     }
+    ],
+    "combined": {
+     "f1": 0.5,
+     "fn": 1,
+     "fp": 1,
+     "precision": 0.5,
+     "recall": 0.5,
+     "tp": 1
+    },
+    "name": "PHP + Laravel",
+    "sentinel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "tools": {
+     "gitleaks": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "osv": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "semgrep": {
+      "f1": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "precision": 0.5,
+      "recall": 0.5,
+      "tp": 1
+     },
+     "trufflehog": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     }
+    }
+   },
+   "python-flask": {
+    "apps": [
+     "s3-01"
+    ],
+    "clean_lookalikes": [
+     {
+      "file": "bench/stacks/apps/s3-01/lookalike.py",
+      "findings": 0
+     }
+    ],
+    "combined": {
+     "f1": 0.6667,
+     "fn": 0,
+     "fp": 2,
+     "precision": 0.5,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "name": "Python + Flask",
+    "sentinel": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "tools": {
+     "gitleaks": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "osv": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     },
+     "semgrep": {
+      "f1": 0.6667,
+      "fn": 0,
+      "fp": 2,
+      "precision": 0.5,
+      "recall": 1.0,
+      "tp": 2
+     },
+     "trufflehog": {
+      "f1": 0.0,
+      "fn": 2,
+      "fp": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0
+     }
+    }
+   }
+  },
+  "tools": {
+   "gitleaks": {
+    "f1": 0.0,
+    "fn": 41,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "osv": {
+    "f1": 0.1778,
+    "fn": 37,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.0976,
+    "tp": 4
+   },
+   "semgrep": {
+    "f1": 0.2692,
+    "fn": 34,
+    "fp": 4,
+    "precision": 0.6364,
+    "recall": 0.1707,
+    "tp": 7
+   },
+   "trufflehog": {
+    "f1": 0.0,
+    "fn": 41,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   }
+  },
+  "vibebench_dev": {
+   "apps": {
+    "f1": 0.973,
+    "fn": 1,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.9474,
+    "tp": 18
+   },
+   "fixtures": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 42
+   }
+  },
+  "vibebench_holdout_overall": {
+   "f1": 0.988,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9762,
+   "recall": 1.0,
+   "tp": 41
+  }
+ },
+ "baseline": {
+  "combined": {
+   "f1": 0.2162,
+   "fn": 29,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.1212,
+   "tp": 4
+  },
+  "comparison": {
+   "recall_ratio": 8.2508,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.1212
+  },
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 4,
+   "critical_high_before": 31,
+   "critical_high_fixed": 31,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 31,
+   "proof_tests_total": 31
+  },
+  "misses": [],
+  "tools": {
+   "gitleaks": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "osv": {
+    "f1": 0.2162,
+    "fn": 29,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.1212,
+    "tp": 4
+   },
+   "semgrep": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "trufflehog": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   }
+  },
+  "vibebench_dev": {
+   "apps": {
+    "f1": 0.973,
+    "fn": 1,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.9474,
+    "tp": 18
+   },
+   "fixtures": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 42
+   }
+  },
+  "vibebench_holdout_meta": {
+   "apps": 4,
+   "labels": 33
+  },
+  "vibebench_holdout_overall": {
+   "f1": 0.9851,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9706,
+   "recall": 1.0,
+   "tp": 33
+  }
+ },
+ "gate": {
+  "holdout": {
+   "exit": 1,
+   "seconds": 0.29,
+   "target": "bench/vibe/holdout/apps",
+   "under_10_seconds": true,
+   "verdict": "block"
+  },
+  "max_seconds": 0.29,
+  "stacks": {
+   "exit": 1,
+   "seconds": 0.247,
+   "target": "bench/stacks/apps",
+   "under_10_seconds": true,
+   "verdict": "block"
+  }
+ },
+ "generated": "2026-12-21T05:24:16Z",
+ "milestone": "S3",
+ "stacks_registry": [
+  "nextjs-supabase",
+  "python-flask",
+  "php-laravel",
+  "java-spring",
+  "go-nethttp"
+ ],
+ "targets": {
+  "all_critical_high_fixed_no_new_findings": {
+   "passed": true,
+   "value": [
+    31,
+    31,
+    0
+   ]
+  },
+  "clean_lookalikes_zero_findings": {
+   "passed": true,
+   "value": 0
+  },
+  "each_new_stack_has_tp_and_clean_lookalike": {
+   "passed": true,
+   "value": [
+    "python-flask: tp=2 clean=0",
+    "php-laravel: tp=2 clean=0",
+    "java-spring: tp=2 clean=0",
+    "go-nethttp: tp=2 clean=0"
+   ]
+  },
+  "gate_verdict_under_10_seconds": {
+   "passed": true,
+   "value": 0.29
+  },
+  "holdout_precision_min_0.95": {
+   "passed": true,
+   "value": 0.9762
+  },
+  "holdout_recall_min_0.90": {
+   "passed": true,
+   "value": 1.0
+  },
+  "misses_closed": {
+   "passed": true,
+   "value": []
+  },
+  "per_stack_counts_sum_to_overall": {
+   "passed": true,
+   "value": {
+    "fn": 0,
+    "fp": 1,
+    "tp": 41
+   }
+  },
+  "proof_test_per_critical_high_fix": {
+   "passed": true,
+   "value": 1.0
+  },
+  "sentinel_recall_at_least_3x_combined_four_tools": {
+   "passed": true,
+   "value": 3.7272
+  },
+  "stacks_at_least_5": {
+   "passed": true,
+   "value": 5
+  },
+  "vibebench_dev_exit_zero": {
+   "passed": true,
+   "value": 0
+  }
+ },
+ "unit_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 207
+ },
+ "validation_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 18
+ },
+ "vibebench_dev_exit": 0
+}

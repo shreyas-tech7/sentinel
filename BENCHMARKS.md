@@ -235,3 +235,22 @@ The M4 holdout is 4 fresh Next.js + Supabase apps (`ho-01` .. `ho-04`) generated
 | ho-04 | V03 | `bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql` line 35 | The policy `staff can update tickets` is `FOR UPDATE USING (true)` with no `WITH CHECK`. The frozen SQL analyzer reports the open INSERT policy (V02) but does not flag this UPDATE policy as V03. | V03 is now emitted for any INSERT/UPDATE/ALL policy with no `WITH CHECK`, even when the same policy is also V02 (open write). |
 
 Holdout misses after S2: none. The proof harness now copies the rest of the project as scan context so cross-file rules such as V07 are tested with the same context as the real scan (`tests/test_s2_rules.py::TestS2ProofContext`). Release gates: `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
+
+S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-04`: Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http) and keeps the M4 apps and labels unchanged; see the S3 block below and `results/s3_checks.json`.
+
+<!-- S3-HOLDOUT-START -->
+**After S3 (stack coverage; current `results/vibebench_holdout.json` and `results/headtohead_holdout.json`)**
+
+- SENTINEL: 41 TP, 1 FP, 0 FN; precision 0.98, recall 1.00, F1 0.99 across 8 apps in 5 stacks.
+- Per stack: Next.js + Supabase 33/1/0 (P 0.97, R 1.00); Python + Flask 2/0/0 (P 1.00, R 1.00); PHP + Laravel 2/0/0 (P 1.00, R 1.00); Java + Spring Boot 2/0/0 (P 1.00, R 1.00); Go + net/http 2/0/0 (P 1.00, R 1.00).
+- Clean look-alike files: 0 findings; bench/corpus and bench/vibe unchanged (sha256 manifests in bench/stacks).
+- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 11 TP, 4 FP, 30 FN; precision 0.73, recall 0.27. SENTINEL recall is 3.73x the combined tool recall (target >= 3x).
+- Per tool recall: semgrep 0.17, gitleaks 0.00, osv-scanner 0.10, trufflehog 0.00; precisions 0.64, 0.00, 1.00, 0.00.
+- Fix mode on M4 apps: 31/31 Critical/High fixed, fail-then-pass 31/31, 0 new findings, 4/4 apps passed.
+
+**Baseline before S3 (`results/s3_baseline_*`: M4 holdout before the stack apps existed)**
+
+- SENTINEL: 33 TP, 1 FP, 0 FN; precision 0.97, recall 1.00, F1 0.99 in 1 stack (Next.js + Supabase).
+- Combined free tools: 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12; SENTINEL recall 8.25x combined.
+- Read `results/s3_checks.json` for the per-stack target checks and gate timings.
+<!-- S3-HOLDOUT-END -->

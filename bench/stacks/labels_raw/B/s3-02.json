@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-02",
+  "stack": "php-laravel",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-02/routes/web.php",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 9,
+      "evidence": "$term from $request->query is interpolated into the SQL string passed to DB::select",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/stacks/apps/s3-02/routes/web.php",
+      "class": "command_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 15,
+      "evidence": "$host from $request->query is concatenated into the shell_exec ping command",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

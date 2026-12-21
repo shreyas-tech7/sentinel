@@ -221,8 +221,25 @@ class M3ResultsTests(unittest.TestCase):
             "sentinel/taint.py",
             "sentinel/scanner.py",
         }
-        self.assertEqual(set(), changed - s2_allowed,
-                         f"detection logic changed outside the S2 scope against {tag}")
+        # S3 extends stack coverage: SQL sink aliases/framework idioms for
+        # Python, PHP/Laravel and Java/Spring, and plain-literal taint handling.
+        s3_allowed = {"sentinel/rules/sqli.py"}
+        self.assertEqual(set(), changed - s2_allowed - s3_allowed,
+                         f"detection logic changed outside the S2/S3 scope against {tag}")
+
+    def test_sentinel_is_frozen_against_v11_tag_when_present(self):
+        tag = "v11-rules-frozen"
+        check = subprocess.run(["git", "rev-parse", "--verify", "refs/tags/" + tag],
+                               cwd=ROOT, capture_output=True, text=True)
+        if check.returncode != 0:
+            self.skipTest("tag v11-rules-frozen not present yet")
+        frozen_paths = ("sentinel/rules", "sentinel/taint.py", "sentinel/vibe",
+                        "sentinel/scanner.py", "sentinel/model.py", "sentinel/data")
+        diff = subprocess.run(["git", "diff", "--name-only", tag, "--", *frozen_paths],
+                              cwd=ROOT, capture_output=True, text=True)
+        changed = {line for line in diff.stdout.splitlines() if line.strip()}
+        self.assertEqual(set(), changed,
+                         f"detection logic changed against frozen tag {tag}")
 
 
 if __name__ == "__main__":

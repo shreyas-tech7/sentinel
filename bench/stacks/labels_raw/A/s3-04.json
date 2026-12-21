@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-04",
+  "stack": "go-nethttp",
+  "labeler": "A",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:A",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-04/main.go",
+      "class": "command_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 47,
+      "evidence": "exec.Command(\"sh\", \"-c\", \"ping -c 1 \"+host) passes host from r.FormValue(\"host\") to sh -c",
+      "decided": true,
+      "certified_by": "labeler:A"
+    },
+    {
+      "file": "bench/stacks/apps/s3-04/main.go",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 25,
+      "evidence": "db.Query(query) runs query built by fmt.Sprintf with route from r.URL.Query().Get(\"route\") at line 24",
+      "decided": true,
+      "certified_by": "labeler:A"
+    }
+  ]
+}

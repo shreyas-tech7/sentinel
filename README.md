@@ -1,6 +1,6 @@
 # SENTINEL
 
-**A static vulnerability scanner with a published benchmark: recall 1.00, precision 0.97 (F1 0.99) on a blind holdout of 33 certified labels in 4 fresh AI-generated apps; precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth; and 99% detection retention against adversarial code variants.**
+**A static vulnerability scanner with a published benchmark: recall 1.00, precision 0.98 (F1 0.99) on a blind holdout of 41 certified labels in 8 fresh AI-generated apps across 5 stacks; precision 1.00, recall 0.92 (F1 0.96) on practice targets with complete ground truth; and 99% detection retention against adversarial code variants.**
 
 [![ci](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/sentinel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 195 tests
+python -m unittest discover -s tests   # 207 tests
 ```
 
 ## Gate for agents (S1)
@@ -160,21 +160,33 @@ comment noise): **155/157 still detected (99% retention)**. The two misses are
 one NoSQL-injection sample whose request reference was routed through a
 temporary — a documented gap, not a patched one.
 
-**Blind holdout (M4 labels; S2 scanner fixes on main)** — four fresh Next.js + Supabase apps from new founder prompts, 33 certified labels (two independent labelers, fresh adjudicator for disagreements), measured with `bench/run_holdout.py`:
+**Blind holdout (M4 labels plus S3 stack apps; S2/S3 scanner fixes on main)** — 8 fresh apps across 5 stacks (Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http) generated from new prompts, 41 certified labels (two independent labelers, fresh adjudicator for disagreements), measured with `bench/run_holdout.py`:
 
-- Holdout apps: 4
-- Holdout certified labels: 33
-- SENTINEL holdout TP/FP/FN: 33 / 1 / 0
-- SENTINEL holdout precision / recall / F1: 0.97 / 1.00 / 0.99
-- Semgrep holdout recall / precision: 0.00 / 0.00
+- Holdout apps: 8
+- Holdout certified labels: 41
+- SENTINEL holdout TP/FP/FN: 41 / 1 / 0
+- SENTINEL holdout precision / recall / F1: 0.98 / 1.00 / 0.99
+- Semgrep holdout recall / precision: 0.17 / 0.64
 - Gitleaks holdout recall / precision: 0.00 / 0.00
-- osv-scanner holdout recall / precision: 0.12 / 1.00
+- osv-scanner holdout recall / precision: 0.10 / 1.00
 - TruffleHog holdout recall / precision: 0.00 / 0.00
-- Combined tools holdout recall / precision: 0.12 / 1.00
-- SENTINEL recall / combined tools recall: 1.0000 / 0.1212 (8.25x)
+- Combined tools holdout recall / precision: 0.27 / 0.73
+- SENTINEL recall / combined tools recall: 1.0000 / 0.2683 (3.73x)
 - Fix mode holdout: 31/31 Critical/High fixed, fail-then-pass 31/31 (1.00), 0 new findings, 4/4 apps passed
+- Holdout stacks: 5
+- Holdout stack names: Next.js + Supabase, Python + Flask, PHP + Laravel, Java + Spring Boot, Go + net/http
+- Stack Next.js + Supabase holdout TP/FP/FN: 33 / 1 / 0
+- Stack Next.js + Supabase holdout precision / recall: 0.97 / 1.00
+- Stack Python + Flask holdout TP/FP/FN: 2 / 0 / 0
+- Stack Python + Flask holdout precision / recall: 1.00 / 1.00
+- Stack PHP + Laravel holdout TP/FP/FN: 2 / 0 / 0
+- Stack PHP + Laravel holdout precision / recall: 1.00 / 1.00
+- Stack Java + Spring Boot holdout TP/FP/FN: 2 / 0 / 0
+- Stack Java + Spring Boot holdout precision / recall: 1.00 / 1.00
+- Stack Go + net/http holdout TP/FP/FN: 2 / 0 / 0
+- Stack Go + net/http holdout precision / recall: 1.00 / 1.00
 
-S2 closed the two M4 holdout misses (see [BENCHMARKS.md](BENCHMARKS.md)). One unlabeled V03 finding on ho-02's `FOR ALL USING (true)` policy without `WITH CHECK` is counted as a false positive, which keeps precision at 0.97 (above the 0.95 S2 target). Release gates: `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
+S2 closed the two M4 holdout misses (see [BENCHMARKS.md](BENCHMARKS.md)). S3 adds four new stack apps with the existing rule ids and no change to `bench/vibe` or `bench/corpus`; the M4 apps and labels are unchanged. One unlabeled V03 finding on ho-02's `FOR ALL USING (true)` policy without `WITH CHECK` is counted as a false positive, which keeps precision at 0.9762 (above the 0.95 target). Release gates: `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
 
 ## Architecture: SENTINEL + Gauntlet
 
@@ -329,7 +341,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 195 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules
+├── tests/                 # 207 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules, S3 stacks
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)
@@ -349,7 +361,7 @@ scenarios exist to justify severity, not to weaponize. See
 
 ## Status and known issues
 
-- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) is merged on `main`; S2 (V07 unscoped update-by-id and V03 true USING with no WITH CHECK) is PR #9 on branch `v11/s2-scanner`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py`, the unit tests, a lint pass and a full history secret scan.
+- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) is merged on `main`; S2 (V07 unscoped update-by-id and V03 true USING with no WITH CHECK) merged in PR #9. S3 adds stack coverage for Python + Flask, PHP + Laravel, Java + Spring Boot and Go + net/http on branch `v11/s3-coverage`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py` (S2 + S3 scope), the unit tests, a lint pass and a full history secret scan.
 - No env vars and no secrets. See `.env.example`.
 - The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
 - Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.

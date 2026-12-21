@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-01",
+  "stack": "python-flask",
+  "labeler": "A",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:A",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-01/app.py",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 25,
+      "evidence": "cur.execute(f\"SELECT id, name, status FROM tools WHERE name LIKE '%{q}%'\") interpolates q from request.args.get(\"q\") into the SQL text",
+      "decided": true,
+      "certified_by": "labeler:A"
+    },
+    {
+      "file": "bench/stacks/apps/s3-01/app.py",
+      "class": "ssrf",
+      "catalog_id": "SENT-INJ-07",
+      "line": 34,
+      "evidence": "resp = requests.get(url, timeout=3) fetches url from request.args.get(\"url\") with no allowlist",
+      "decided": true,
+      "certified_by": "labeler:A"
+    }
+  ]
+}

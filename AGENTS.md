@@ -42,6 +42,8 @@ Put rules that are only for this project below this line. The installer keeps th
 | MCP | `python -m sentinel.mcp` (stdio JSON-RPC) |
 | Test | `python -m unittest discover -s tests` |
 | S1 checks | `python scripts/run_s1_checks.py` (writes `results/s1_checks.json`) |
+| S2 checks | `python scripts/run_s2_checks.py` (writes `results/s2_checks.json`) |
+| S3 checks | `python scripts/run_s3_checks.py` (writes `results/s3_checks.json`, README S3 keys, BENCHMARKS S3 block) |
 | Lint | `ruff check --isolated --select F sentinel scripts tests` |
 | Repo checks | `python scripts/check_repo.py` (links, anchors, catalog parity, secret shapes) |
 | Benchmark | `bash bench/fetch_targets.sh`, then `python bench/run_benchmark.py` and `python bench/run_robustness.py` |
@@ -53,7 +55,7 @@ Put rules that are only for this project below this line. The installer keeps th
 |---|---|
 | sentinel/ | The scanner (frozen detection logic) plus gate, fix, explain, SARIF, CLI, MCP server and Python API |
 | skill/ | The Claude Skill (SKILL.md) and its reference catalog and playbooks |
-| bench/ | Labeled corpus, ground truth, Gauntlet mutator, benchmark scripts |
+| bench/ | Labeled corpus, ground truth, Gauntlet mutator, benchmark scripts; `bench/stacks/` holds S3 stack apps, labels and sha256 guards (`bench/vibe` and `bench/corpus` stay unchanged) |
 | tests/ | unittest suite |
 | evals/cases.jsonl | Corpus files and the classes SENTINEL must report, checked by tests/test_evals.py |
 | scripts/check_repo.py | Repo invariants run in CI |

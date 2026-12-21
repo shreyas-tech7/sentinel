@@ -1,0 +1,30 @@
+{
+  "benchmark": "stack-holdout",
+  "kind": "app",
+  "app": "s3-03",
+  "stack": "java-spring",
+  "labeler": "B",
+  "certified": false,
+  "decided": true,
+  "certified_by": "labeler:B",
+  "labels": [
+    {
+      "file": "bench/stacks/apps/s3-03/src/main/java/com/example/lostfound/ItemController.java",
+      "class": "path_traversal",
+      "catalog_id": "SENT-INJ-10",
+      "line": 30,
+      "evidence": "fileName from @RequestParam is concatenated into the new File path under /srv/reports",
+      "decided": true,
+      "certified_by": "labeler:B"
+    },
+    {
+      "file": "bench/stacks/apps/s3-03/src/main/java/com/example/lostfound/ItemController.java",
+      "class": "sql_injection",
+      "catalog_id": "SENT-INJ-01",
+      "line": 25,
+      "evidence": "status from @RequestParam is concatenated into query text built on line 24 and executed by jdbcTemplate.queryForList",
+      "decided": true,
+      "certified_by": "labeler:B"
+    }
+  ]
+}

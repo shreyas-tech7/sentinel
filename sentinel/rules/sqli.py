@@ -24,10 +24,14 @@ from .base import Rule, extract_call_args, make_finding, sink_pattern
 
 # query executors per language
 SQL_SINKS: dict[str, str] = {
-    "php": r"(?:->|::)\s*(?:query|exec|executeQuery)\s*\(|mysqli_query\s*\(|pg_query\s*\(|pg_exec\s*\(|sqlite_query\s*\(",
+    "php": (r"(?:->|::)\s*(?:query|exec|executeQuery)\s*\(|mysqli_query\s*\(|pg_query\s*\(|"
+            r"pg_exec\s*\(|sqlite_query\s*\(|"
+            r"\bDB\s*::\s*(?:select|statement|unprepared)\s*\(|"
+            r"->\s*(?:whereRaw|selectRaw|orderByRaw)\s*\("),
     "js": r"\.(?:query|raw)\s*\(",
-    "py": r"\b(?:cursor|conn|db|session)\s*\.\s*execute\s*\(|\.executemany\s*\(",
-    "java": r"\.(?:executeQuery|executeUpdate|execute|createQuery|createNativeQuery|createSQLQuery)\s*\(",
+    "py": r"\b(?:cur|cursor|conn|db|session)\s*\.\s*execute\s*\(|\.executemany\s*\(",
+    "java": (r"\.(?:executeQuery|executeUpdate|execute|createQuery|createNativeQuery|createSQLQuery)\s*\(|"
+             r"(?i:\bjdbcTemplate\s*\.\s*(?:query|queryForList|queryForObject|update|batchUpdate|execute)\s*\()"),
     "go": r"\.(?:Query|QueryRow|Exec)\s*\(",
 }
 

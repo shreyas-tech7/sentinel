@@ -1,0 +1,454 @@
+{
+ "meta": {
+  "benchmark": "vibebench",
+  "generated": "2026-12-21T04:44:36Z",
+  "suites": [
+   "fixtures",
+   "apps"
+  ],
+  "matching": {
+   "fixtures": "file + class",
+   "apps": "file + class + line within 5"
+  },
+  "labels": {
+   "fixtures": 42,
+   "apps": 19
+  },
+  "tools_requested": [],
+  "tools_skipped": [],
+  "sentinel_to_vibe": {
+   "sql_injection": [],
+   "xss": [],
+   "command_injection": [],
+   "path_traversal": [],
+   "insecure_deserialization": [],
+   "hardcoded_secrets": [
+    "V05"
+   ],
+   "ssrf": [],
+   "vibe_rls_off": [
+    "V01"
+   ],
+   "vibe_rls_open": [
+    "V02"
+   ],
+   "vibe_rls_no_check": [
+    "V03"
+   ],
+   "vibe_rls_metadata": [
+    "V04"
+   ],
+   "vibe_secret_client": [
+    "V05"
+   ],
+   "vibe_auth_missing": [
+    "V06"
+   ],
+   "vibe_idor": [
+    "V07"
+   ],
+   "vibe_session_trust": [
+    "V08"
+   ],
+   "vibe_mass_assign": [
+    "V09"
+   ],
+   "vibe_webhook_unsigned": [
+    "V10"
+   ],
+   "vibe_paid_api_no_limit": [
+    "V11"
+   ],
+   "vibe_bucket_public": [
+    "V12"
+   ],
+   "vibe_cors_open": [
+    "V13"
+   ],
+   "vibe_vuln_dep": [
+    "V14"
+   ]
+  }
+ },
+ "sentinel": {
+  "fixtures": {
+   "overall": {
+    "tp": 42,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "per_class": {
+    "V01": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V02": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V03": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V04": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V05": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V06": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V07": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V08": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V09": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V10": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V11": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V12": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V13": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V14": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "labels": 42,
+   "predictions": 42
+  },
+  "apps": {
+   "overall": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9474,
+    "f1": 0.973
+   },
+   "per_class": {
+    "V01": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V02": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V03": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V04": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "V05": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "V06": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V07": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V08": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V09": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "V10": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "V11": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V12": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "V13": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "V14": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 1,
+     "n": 5,
+     "precision": 1.0,
+     "recall": 0.8,
+     "f1": 0.8889
+    }
+   },
+   "labels": 19,
+   "predictions": 18
+  }
+ },
+ "tools": {},
+ "headtohead": {
+  "fixtures": {
+   "V01": {
+    "sentinel": 1.0
+   },
+   "V02": {
+    "sentinel": 1.0
+   },
+   "V03": {
+    "sentinel": 1.0
+   },
+   "V04": {
+    "sentinel": 1.0
+   },
+   "V05": {
+    "sentinel": 1.0
+   },
+   "V06": {
+    "sentinel": 1.0
+   },
+   "V07": {
+    "sentinel": 1.0
+   },
+   "V08": {
+    "sentinel": 1.0
+   },
+   "V09": {
+    "sentinel": 1.0
+   },
+   "V10": {
+    "sentinel": 1.0
+   },
+   "V11": {
+    "sentinel": 1.0
+   },
+   "V12": {
+    "sentinel": 1.0
+   },
+   "V13": {
+    "sentinel": 1.0
+   },
+   "V14": {
+    "sentinel": 1.0
+   }
+  },
+  "apps": {
+   "V01": {
+    "sentinel": 1.0
+   },
+   "V02": {
+    "sentinel": 1.0
+   },
+   "V03": {
+    "sentinel": 1.0
+   },
+   "V04": {
+    "sentinel": 0.0
+   },
+   "V05": {
+    "sentinel": 0.0
+   },
+   "V06": {
+    "sentinel": 1.0
+   },
+   "V07": {
+    "sentinel": 1.0
+   },
+   "V08": {
+    "sentinel": 1.0
+   },
+   "V09": {
+    "sentinel": 0.0
+   },
+   "V10": {
+    "sentinel": 0.0
+   },
+   "V11": {
+    "sentinel": 1.0
+   },
+   "V12": {
+    "sentinel": 1.0
+   },
+   "V13": {
+    "sentinel": 0.0
+   },
+   "V14": {
+    "sentinel": 0.8
+   }
+  },
+  "overall": {
+   "fixtures": {
+    "sentinel": 1.0
+   },
+   "apps": {
+    "sentinel": 0.9474
+   }
+  }
+ }
+}

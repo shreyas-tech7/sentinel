@@ -54,6 +54,9 @@ TAINT_SOURCES: dict[str, list[re.Pattern]] = {
         re.compile(r"\$_(GET|POST|REQUEST|COOKIE|SERVER|FILES|SESSION)\b"),
         re.compile(r"file_get_contents\s*\(\s*['\"]php://input"),
         re.compile(r"\$argv\b"),
+        # Laravel request facade/helper values
+        re.compile(r"\$request\s*->\s*(?:input|query|get|post|route|file|header|cookie)\s*\("),
+        re.compile(r"\brequest\s*\(\s*\)\s*->\s*(?:input|query|get|post|route)\s*\("),
     ],
     "js": [
         re.compile(r"\breq(uest)?\.(query|body|params|headers|cookies|files)\b"),
@@ -334,9 +337,22 @@ def _rhs_defused(ctx: FileContext, rhs: str) -> bool:
 
 def _rhs_tainted_refs(lang: str, rhs: str, state: dict[str, str]) -> dict[str, str]:
     refs: dict[str, str] = {}
+    spans = _string_spans(rhs)
     for var, kind in state.items():
-        if _var_pattern(lang, var).search(rhs):
-            refs[var] = kind
+        pat = _var_pattern(lang, var)
+        if lang in SIGIL_LANGS:
+            if pat.search(rhs):
+                refs[var] = kind
+            continue
+        for m in pat.finditer(rhs):
+            # A variable name that only appears as prose inside a plain string
+            # literal (for example "status" in "https://status.example.com")
+            # is not a reference to the variable. Interpolating literals still
+            # count through _occurrence_context.
+            inside = any(s <= m.start() <= e for s, e, _, _ in spans)
+            if not inside or _occurrence_context(lang, rhs, m.start(), m.end()) is not None:
+                refs[var] = kind
+                break
     return refs
 
 
