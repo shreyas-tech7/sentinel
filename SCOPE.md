@@ -5,8 +5,9 @@ What SENTINEL is, what it covers and what it does not. Read this with
 
 ## What this repo is
 
-SENTINEL is a defensive security review skill (`skill/`) plus a small reference scanner
-(`sentinel/`, frozen at tag `v10-rules-frozen`) and the harnesses that measure the skill on
+SENTINEL is a defensive security review skill named `sentinel` (`skill/`) plus a small reference scanner
+(`sentinel/`, detection logic frozen at tag `v10-rules-frozen`) with agent interfaces added in S1
+(`sentinel gate`, MCP server, composite action, Python API) and the harnesses that measure the skill on
 vibebench: `bench/run_vibebench.py` and `scripts/skill_modes.py`.
 
 The skill has three modes (see `skill/SKILL.md`):
@@ -46,6 +47,11 @@ The skill has three modes (see `skill/SKILL.md`):
 
 ## Tools and environment
 
+- **Agent interfaces (S1).** `sentinel gate`, `sentinel scan`, `sentinel fix --proof`,
+  `sentinel explain`, the MCP server (`python -m sentinel.mcp`), the composite action and
+  `from sentinel import gate` are standard-library Python only. The MCP server reads only inside
+  the path it gets and rejects symlinks that escape it. The action scans only the checked-out
+  repository. They keep the same rule: scan only code the owner has or the repo's labeled fixtures.
 - **Free tools only.** Sentinel is in this repo; the baseline tools used for comparison
   (`semgrep`, `gitleaks`, `osv-scanner`) are free and open source. Skill scanner checks use
   the free open-source tools SkillSpector and cisco-ai-skill-scanner. No paid service is

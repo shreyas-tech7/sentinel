@@ -60,3 +60,6 @@ results/*.md
 # Local tool settings
 settings.local.json
 .ruff_cache/
+
+# Python packaging metadata
+*.egg-info/

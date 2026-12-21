@@ -71,6 +71,16 @@ you find anything in an example that looks like a live secret or a real, unpatch
 report it under the process above and it will be treated as urgent. See
 [`examples/README.md`](examples/README.md) for the full redaction policy.
 
+## Agent interfaces (S1)
+
+The CLI gate (`sentinel gate`), the MCP server (`python -m sentinel.mcp`), the composite
+`action.yml` and the Python API (`from sentinel import gate`) follow the same scope rule as the
+rest of the project. They scan only the path or checked-out repository they are given. The MCP
+server resolves the path argument and refuses symlinks whose target resolves outside that path.
+The action runs only on the repository that invokes it and reads no other system. Do not point
+any of these interfaces at a system the owner does not own or lack written authorization to
+review. Nothing in `SECURITY.md` is relaxed by S1.
+
 ## Supported versions
 
 The methodology is stable; security-relevant updates (framework-mapping refreshes, remediation

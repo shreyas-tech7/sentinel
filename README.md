@@ -72,8 +72,70 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 152 tests
+python -m unittest discover -s tests   # 179 tests
 ```
+
+## Gate for agents (S1)
+
+One command for an agent or CI: install the package and run the gate on changes.
+
+```bash
+pip install -e .                       # console script `sentinel`; stdlib only
+sentinel gate . --changed-only origin/main   # 0 pass, 1 blocked, 2 error
+sentinel gate path/to/code --json --sarif out.sarif
+sentinel fix path/to/code --proof      # fixes on a temp copy, fail-then-pass proof per fix
+sentinel explain SENT-VIBE-07          # rule id, V-class or catalog id
+python -m sentinel.mcp                 # MCP server over stdio
+```
+
+- **Python API:** `from sentinel import gate`; `gate(path, changed_only=None)` returns a dict with
+  `verdict` (`pass` or `block`), `exit_code`, `blocking` and `findings`.
+- **MCP server** (`python -m sentinel.mcp`): tools `scan`, `gate`, `fix_plan`, `explain` and
+  `checklist`. It reads only inside the path argument it gets and refuses symlinks that escape it.
+- **GitHub Action** ([action.yml](action.yml), composite, Python only, third-party actions pinned by
+  commit SHA): runs the gate on pull requests. Public repos upload SARIF to code scanning. Private
+  repos write a job summary and a PR comment, because code scanning is paid there. Caller workflow
+  needs `permissions: contents: read`, plus `security-events: write` on public repos or
+  `pull-requests: write` on private repos, and `actions/checkout` with `fetch-depth: 0` for
+  changed-only mode:
+
+  ```yaml
+  name: sentinel-gate
+  on: pull_request
+  permissions:
+    contents: read
+    pull-requests: write
+  jobs:
+    gate:
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+          with:
+            fetch-depth: 0
+        - uses: shreyas-tech7/sentinel@main   # pin a tag instead of main when available
+  ```
+
+- **Agent skill `sentinel`:** the skill was renamed from `security-audit` to avoid the name clash
+  with other skills. Install it with:
+
+  ```bash
+  npx -y skills add shreyas-tech7/sentinel --skill sentinel
+  ```
+
+- **Pre-commit hook:** `.pre-commit-config.yaml` and `.pre-commit-hooks.yaml` define the
+  `sentinel-gate` hook (`sentinel gate . --changed-only origin/main`). AGENTS.md tells agents:
+  "Before you open a PR, run `sentinel gate . --changed-only origin/main`. Fix every block."
+- **S1 checks:** `python scripts/run_s1_checks.py` writes `results/s1_checks.json`; the numbers
+  below equal that file:
+
+  - S1 unit tests: 179
+  - S1 validation tests: 18
+  - S1 MCP smoke: pass
+  - S1 action seeded PR exit: 1
+  - S1 action clean PR exit: 0
+  - S1 taint rules / vibe rules: 7 / 14
+
+Details: [docs/gate.md](docs/gate.md).
 
 ## Headline metrics
 
@@ -256,7 +318,7 @@ not greppable, which is the original reason SENTINEL exists.
 
 ```
 sentinel/
-├── sentinel/              # the scanner: taint model, 7 rules, CLI, JSON API
+├── sentinel/              # scanner (frozen rules), gate, fix, explain, CLI, MCP server, Python API
 ├── bench/
 │   ├── corpus/            # 46 labeled practice samples (38 vulnerable / 8 clean)
 │   ├── groundtruth/       # labels for corpus + DVWA + Juice Shop + WebGoat
@@ -266,9 +328,11 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 152 tests: rules, taint, scanner, CLI, mutator, v10 skill/vibe
+├── tests/                 # 179 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
+├── action.yml             # composite gate action (public SARIF, private summary + PR comment)
+├── pyproject.toml         # console script `sentinel`
 └── .github/workflows/     # CI: structural integrity + secret scan
 ```
 
@@ -284,7 +348,7 @@ scenarios exist to justify severity, not to weaponize. See
 
 ## Status and known issues
 
-- Maintained. Release version 10.0.0. The frozen scanner package still reports `sentinel.__version__` 4.1.0 (tag `v10-rules-frozen`); CI runs the repo checks, the finish check, the unit tests, a lint pass and a full history secret scan.
+- Maintained. Release version 10.0.0. The agent interfaces (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) are milestone S1 on branch `v11/s1-gate`; the 7 taint rules and 14 vibe rules' detection logic stay unchanged, so `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, the finish check, the unit tests, a lint pass and a full history secret scan.
 - No env vars and no secrets. See `.env.example`.
 - The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
 - Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.

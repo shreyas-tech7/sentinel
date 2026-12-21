@@ -20,6 +20,46 @@ Entry format:
 
 ---
 
+## D-012: S1 check harness and results JSON drive README numbers
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: `scripts/run_s1_checks.py` runs the S1 checks (unit tests, validation tests, MCP smoke, action seeded/clean fixtures, finish_check, rule counts) and writes `results/s1_checks.json`. README carries an S1 block whose values must equal that file, checked by `tests/test_s1.py`.
+- Why: The S1 brief requires real numbers in the PR body and README numbers that equal a JSON file in the repo. One script produces both from the same run.
+- Options we skipped: Editing `finish_check.py` to also check the S1 block (keeps the v10 release gate unchanged and low risk); hardcoding counts in the README (drifts and fails the equality test).
+- Undo cost: low. Delete `scripts/run_s1_checks.py`, `results/s1_checks.json`, the README S1 block and `S1ReportTests`.
+
+## D-011: Skill renamed to `sentinel`; pre-commit hook and AGENTS.md snippet
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: The skill frontmatter name changes from `security-audit` to `sentinel`, matching the install line `npx -y skills add shreyas-tech7/sentinel --skill sentinel`. `skill/SKILL.md` stays at the existing `skill/` path because the `skills` CLI discovers it there (verified locally with `npx -y skills add . --list`). `scripts/check_skill_package.py` and `scripts/skill_modes.py` use the new name. Add `.pre-commit-hooks.yaml`, `.pre-commit-config.yaml` and the AGENTS.md snippet as requested.
+- Why: S1 requires one agent skill named `sentinel` to remove the name clash, plus a pre-commit hook and an AGENTS.md instruction.
+- Options we skipped: Moving the skill to `skills/sentinel/SKILL.md` (would break every repo link, test path and check_repo anchor); keeping the old name with an alias (does not remove the clash).
+- Undo cost: low. Revert the frontmatter name, checker constant, `scripts/skill_modes.py` name, hook files and the AGENTS.md bullet.
+
+## D-010: Composite action splits public SARIF and private summary/comment
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: `action.yml` is a composite action (Python only) with `actions/setup-python` and `github/codeql-action/upload-sarif` pinned by commit SHA. On pull requests it defaults the changed-only base to `origin/<base branch>`. Public repos upload SARIF to code scanning. Private repos skip SARIF (paid there) and instead write a job summary and post or update a PR comment through the GitHub REST API using the workflow token. The gate step keeps exit 1/2 so the job fails on a block or error.
+- Why: S1 requires the public/private split and SHA pins, and $0 means no paid code scanning on private repos.
+- Options we skipped: A JavaScript action (needs a Node build step and node_modules); posting comments with a third-party action (extra unpinned dependency); `gh pr comment` (not a Python call and depends on runner tooling).
+- Undo cost: low. Delete `action.yml` and `scripts/action_gate.py`.
+
+## D-009: MCP server is stdlib JSON-RPC over stdio with a path boundary
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: `python -m sentinel.mcp` implements initialize, notifications/initialized, ping, tools/list and tools/call as line-delimited JSON-RPC 2.0 with tools `scan`, `gate`, `fix_plan`, `explain` and `checklist`. The path argument is resolved and any symlink that resolves outside that path is rejected before scanning. `fix_plan` never writes; it runs fix mode on a temp copy.
+- Why: S1 requires a stdlib MCP server that reads only inside the path it gets, and fix mode must default to read-only like the skill.
+- Options we skipped: Adding the `mcp` SDK dependency (violates stdlib only); network/SSE transport (stdio is required and simpler); allowing `--changed-only` in MCP gate (it would run git and read repo metadata outside the given path).
+- Undo cost: low. Delete `sentinel/mcp.py` and the MCP tests.
+
+## D-008: S1 interfaces live under sentinel/; frozen-tag test scopes to detection paths
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: The CLI (`sentinel/cli.py`), gate (`sentinel/gate.py`), fix (`sentinel/fix.py`), explain (`sentinel/explain.py`), SARIF (`sentinel/sarif.py`), MCP (`sentinel/mcp.py`) and API re-export (`sentinel/__init__.py`) live in the `sentinel` package, with `pyproject.toml` defining the `sentinel` console script and no dependencies. The existing frozen-tag test now compares only the detection paths (`sentinel/rules`, `sentinel/taint.py`, `sentinel/vibe`, `sentinel/scanner.py`, `sentinel/model.py`, `sentinel/data`) against tag `v10-rules-frozen`; rule counts are pinned separately at 7 taint and 14 vibe. Versions stay `sentinel.__version__` 4.1.0 and skill metadata.version 10.0.0.
+- Why: S1 requires `sentinel gate`, `python -m sentinel.mcp`, `from sentinel import gate` and the `sentinel` console script, which necessarily add files under `sentinel/`. The brief permits interface work in S1 and only forbids changing the rule detection logic, which stays byte-identical to the frozen tag.
+- Options we skipped: A separate top-level package (breaks the required import and module paths); bumping versions to 11.0.0 (would require editing v10 version assertions across tests and docs, and S1 is not a release); changing the test to skip the diff (would be a real weakening; scoping keeps the freeze check on detection logic).
+- Undo cost: low. Delete the new interface modules, `pyproject.toml`, restore the frozen-tag test and revert `__init__.py`.
+
 ## D-007: M4 blind holdout scope and freeze-respecting label lines
 - Date: 2026-12-20
 - Status: Accepted

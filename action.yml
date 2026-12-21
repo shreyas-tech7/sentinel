@@ -1,0 +1,71 @@
+name: SENTINEL gate
+description: Run the SENTINEL gate on a pull request. Blocks on Critical or High findings. Public repos upload SARIF to code scanning; private repos write a job summary and a PR comment.
+
+inputs:
+  path:
+    description: Path to scan, inside the checked-out repository.
+    required: false
+    default: "."
+  base:
+    description: Git base ref for changed-only mode. Defaults to origin/<base branch> on pull requests.
+    required: false
+    default: ""
+  python-version:
+    description: Python version (standard library only).
+    required: false
+    default: "3.11"
+
+outputs:
+  verdict:
+    description: pass, block or error.
+    value: ${{ steps.gate.outputs.verdict }}
+  exit-code:
+    description: 0 pass, 1 blocked, 2 error.
+    value: ${{ steps.gate.outputs.exit_code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Run SENTINEL gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_BASE: ${{ inputs.base }}
+        PRIVATE_REPO: ${{ github.event.repository.private }}
+        EVENT_NAME: ${{ github.event_name }}
+        BASE_REF: ${{ github.base_ref }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        set +e
+        BASE="${INPUT_BASE}"
+        if [ -z "$BASE" ] && [ "$EVENT_NAME" = "pull_request" ] && [ -n "$BASE_REF" ]; then
+          BASE="origin/${BASE_REF}"
+        fi
+        if [ -n "$BASE" ] && ! git rev-parse --verify --quiet "$BASE" >/dev/null; then
+          git fetch --no-tags origin "${BASE#origin/}:refs/remotes/${BASE}" >/dev/null 2>&1 || true
+        fi
+        args=(--path "$INPUT_PATH"
+              --json-out "$RUNNER_TEMP/sentinel-gate.json"
+              --sarif-out "$RUNNER_TEMP/sentinel-gate.sarif")
+        if [ -n "$BASE" ]; then
+          args+=(--base "$BASE")
+        fi
+        if [ "$PRIVATE_REPO" = "true" ]; then
+          args+=(--post-comment)
+        fi
+        python "${{ github.action_path }}/scripts/action_gate.py" "${args[@]}"
+        rc=$?
+        exit $rc
+
+    - name: Upload SARIF to code scanning (public repos)
+      if: always() && github.event.repository.private == false
+      uses: github/codeql-action/upload-sarif@107d1bed955603d0450c957e04541fd3660ec063 # v3
+      with:
+        sarif_file: ${{ runner.temp }}/sentinel-gate.sarif
+        category: sentinel
