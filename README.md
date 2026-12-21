@@ -72,7 +72,7 @@ bash bench/fetch_targets.sh            # clones pinned DVWA / Juice Shop / WebGo
 python bench/run_benchmark.py          # writes results/ + tables
 python bench/run_robustness.py         # adversarial-variant retention (§ below)
 python bench/make_charts.py            # renders charts from the results files
-python -m unittest discover -s tests   # 194 tests
+python -m unittest discover -s tests   # 195 tests
 ```
 
 ## Gate for agents (S1)
@@ -329,7 +329,7 @@ sentinel/
 │   ├── run_robustness.py  # adversarial-variant retention harness
 │   └── make_charts.py     # SVG charts rendered from the results JSON
 ├── results/               # generated (gitignored): JSON, tables, charts
-├── tests/                 # 194 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules
+├── tests/                 # 195 tests: rules, taint, scanner, CLI, MCP, action, mutator, v10 skill/vibe, S2 rules
 ├── skill/ prompts/ docs/ examples/   # methodology, catalog, playbooks, audits
 ├── scripts/check_repo.py  # link/anchor/parity/secret invariants
 ├── action.yml             # composite gate action (public SARIF, private summary + PR comment)
@@ -349,7 +349,7 @@ scenarios exist to justify severity, not to weaponize. See
 
 ## Status and known issues
 
-- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) and S2 (V07 unscoped update-by-id and V03 true USING with no WITH CHECK) are merged on `main`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py`, the unit tests, a lint pass and a full history secret scan.
+- Maintained. Release version 10.0.0. S1 (gate CLI, MCP server, composite action, `sentinel` skill, pre-commit hook, Python API) is merged on `main`; S2 (V07 unscoped update-by-id and V03 true USING with no WITH CHECK) is PR #9 on branch `v11/s2-scanner`. The rule set stays at 7 taint and 14 vibe rules, and `sentinel.__version__` still reports 4.1.0. CI runs the repo checks, `finish_check.py`, `finish_check_v11.py`, the unit tests, a lint pass and a full history secret scan.
 - No env vars and no secrets. See `.env.example`.
 - The Netlify site `sentinel-x-security` was a hand upload in July 2026. It is not built from this repo.
 - Branches `claude/sentinel-v5` to `v9` hold a separate v5 to v9 line from July 2026 that never merged into `main`.

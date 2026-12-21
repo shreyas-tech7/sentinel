@@ -197,7 +197,14 @@ class TestS2Results(unittest.TestCase):
         h2h = json.loads((REPO / "results" / "s2_after_headtohead_holdout.json").read_text(encoding="utf-8"))
         for tool in ("semgrep", "gitleaks", "osv", "trufflehog"):
             self.assertIn(tool, h2h["tools"])
+        self.assertLessEqual(h2h["comparison"]["tools_combined_recall"], 0.20)
         self.assertGreaterEqual(h2h["comparison"]["recall_ratio"], 3.0)
+
+    def test_trufflehog_map_lives_outside_bench_vibe(self):
+        tmap = json.loads((REPO / "bench" / "vibe" / "tool_map.json").read_text(encoding="utf-8"))
+        self.assertNotIn("trufflehog", tmap)
+        from bench import run_vibebench as vb
+        self.assertIn("trufflehog", vb.tool_rules())
 
 
 if __name__ == "__main__":

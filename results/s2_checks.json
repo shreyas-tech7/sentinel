@@ -143,12 +143,12 @@
  },
  "gate": {
   "exit": 1,
-  "seconds": 0.275,
+  "seconds": 0.38,
   "target": "bench/vibe/holdout/apps",
   "under_10_seconds": true,
   "verdict": "block"
  },
- "generated": "2026-12-21T04:08:34Z",
+ "generated": "2026-12-21T04:23:17Z",
  "milestone": "S2",
  "targets": {
   "all_critical_high_fixed_no_new_findings": {
@@ -161,7 +161,7 @@
   },
   "gate_verdict_under_10_seconds": {
    "passed": true,
-   "value": 0.275
+   "value": 0.38
   },
   "holdout_precision_min_0.95": {
    "passed": true,
@@ -187,7 +187,7 @@
  "unit_tests": {
   "exit": 0,
   "ok": true,
-  "ran": 194
+  "ran": 195
  },
  "validation_tests": {
   "exit": 0,

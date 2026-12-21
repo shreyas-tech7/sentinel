@@ -171,6 +171,18 @@ def run_sentinel(target_rel: str) -> list[dict]:
 
 TOOL_BINARIES = {"semgrep": "semgrep", "gitleaks": "gitleaks", "osv": "osv-scanner", "trufflehog": "trufflehog"}
 
+# TruffleHog detector names that map to the V05 public-secret class. Kept in
+# the runner so bench/vibe (fixtures, labels, holdout and tool map) stays unchanged.
+TRUFFLEHOG_RULES = {
+    "rules": [
+        {
+            "pattern": "(?i)stripe|openai|privatekey|aws|github|supabase|slack|twilio|sendgrid|anthropic|generic",
+            "class": "V05",
+            "note": "secret detectors that map to the public-secret class",
+        }
+    ]
+}
+
 
 def find_tool(name: str) -> str | None:
     binary = TOOL_BINARIES.get(name, name)
@@ -184,7 +196,9 @@ def find_tool(name: str) -> str | None:
 
 
 def tool_rules() -> dict:
-    return load_json(VIBE / "tool_map.json")
+    tmap = load_json(VIBE / "tool_map.json")
+    tmap.setdefault("trufflehog", TRUFFLEHOG_RULES)
+    return tmap
 
 
 def map_rule(tool: str, rule_ids: list[str], tmap: dict) -> list[str]:

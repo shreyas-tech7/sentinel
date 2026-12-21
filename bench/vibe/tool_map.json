@@ -78,14 +78,5 @@
         "class": "V14"
       }
     ]
-  },
-  "trufflehog": {
-    "rules": [
-      {
-        "pattern": "(?i)stripe|openai|privatekey|aws|github|supabase|slack|twilio|sendgrid|anthropic|generic",
-        "class": "V05",
-        "note": "secret detectors that map to the public-secret class"
-      }
-    ]
   }
 }
