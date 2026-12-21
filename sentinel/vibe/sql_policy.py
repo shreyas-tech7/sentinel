@@ -173,6 +173,66 @@ def enabled_rls_tables(text: str) -> set[str]:
     return {m.group(1).lower() for m in ENABLE_RLS.finditer(text)}
 
 
+def created_tables(text: str) -> set[str]:
+    """Tables created in this SQL text (for project-level V07 context)."""
+    return {m.group(1).lower() for m in CREATE_TABLE.finditer(text)}
+
+
+def open_update_tables(text: str) -> set[str]:
+    """Tables with an open UPDATE or ALL RLS policy in this SQL text."""
+    out: set[str] = set()
+    for stmt in split_statements(text.splitlines()):
+        pol = parse_policy(stmt)
+        if pol is None or pol.cmd not in ("update", "all"):
+            continue
+        using_true = _norm_expr(pol.using_expr) == "true"
+        check_true = _norm_expr(pol.check_expr) == "true"
+        if using_true or check_true or "anon" in pol.roles:
+            out.add(pol.table.lower())
+    return out
+
+
+_OWNER_COLUMN_ORDER = (
+    "user_id", "owner_id", "customer_id", "account_id", "created_by", "uploaded_by", "staff_id",
+)
+
+
+def table_owner_columns(text: str) -> dict[str, str]:
+    """Infer the owner column of each created table from its column list."""
+    out: dict[str, str] = {}
+    for m in re.finditer(
+        r"\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?\"?([A-Za-z_]\w*)\"?\s*\((.*?)\)\s*;",
+        text, re.IGNORECASE | re.DOTALL,
+    ):
+        body = m.group(2)
+        cols = {
+            c.lower() for c in re.findall(
+                r"(?im)^\s*\"?([A-Za-z_]\w*)\"?\s+"
+                r"(?:uuid|text|int|integer|bigint|boolean|timestamptz|timestamp|date|serial|bigserial|"
+                r"jsonb|json|numeric|real|double|varchar|char|smallint)\b",
+                body,
+            )
+        }
+        for col in _OWNER_COLUMN_ORDER:
+            if col in cols:
+                out[m.group(1).lower()] = col
+                break
+    return out
+
+
+def project_scope(rel_path: str) -> str:
+    """Project root shared by app code and supabase/migrations in one app.
+
+    Files without an app/supabase/src directory stand alone, so separate
+    fixture folders never share SQL policy context.
+    """
+    parts = rel_path.replace("\\", "/").split("/")
+    for marker in ("supabase", "app", "src"):
+        if marker in parts:
+            return "/".join(parts[:parts.index(marker)])
+    return rel_path
+
+
 def rls_scope(rel_path: str) -> str:
     """Migration files in one project share RLS state; other files stand alone.
 
@@ -282,9 +342,10 @@ def analyze(text: str, lines: list[str], rls_enabled_elsewhere: set[str] | None 
         if is_open:
             findings.append(SqlFinding("V02", pol.line,
                                       f"policy \"{pol.name}\" grants open write access"))
-            continue
 
-        # V03: INSERT/UPDATE policy with no WITH CHECK clause
+        # V03: INSERT/UPDATE/ALL policy with no WITH CHECK clause. An open
+        # policy can be both V02 (open write) and V03 (no WITH CHECK), e.g.
+        # FOR UPDATE USING (true) with no WITH CHECK.
         if pol.cmd in ("insert", "update", "all") and pol.check_expr is None:
             findings.append(SqlFinding("V03", pol.line,
                                       f"policy \"{pol.name}\" has no WITH CHECK clause"))

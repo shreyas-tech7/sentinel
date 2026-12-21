@@ -1,0 +1,676 @@
+{
+ "fix": {
+  "apps": {
+   "ho-01": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 5,
+     "high": 4,
+     "low": 0,
+     "medium": 0,
+     "total": 9
+    },
+    "critical_high_before": 9,
+    "critical_high_fixed": 9,
+    "exit_code": 0,
+    "fixes": [
+     {
+      "class": "V08",
+      "file": "app/api/visits/route.ts",
+      "line": 6,
+      "patch": "replace auth.getSession() with auth.getUser() for the auth decision",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-08/SESSION-TRUST"
+     },
+     {
+      "class": "V06",
+      "file": "app/api/visits/route.ts",
+      "line": 22,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V09",
+      "file": "app/api/visits/route.ts",
+      "line": 22,
+      "patch": "insert only allowlisted fields of body into visits",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-09/MASS-ASSIGN"
+     },
+     {
+      "class": "V06",
+      "file": "app/book/actions.ts",
+      "line": 12,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V07",
+      "file": "app/book/actions.ts",
+      "line": 12,
+      "patch": "bind customer_id to user.id instead of the request value",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-07/IDOR"
+     },
+     {
+      "class": "V14",
+      "file": "package.json",
+      "line": 13,
+      "patch": "bump next 14.2.15 -> 14.2.25",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-14/VULN-DEP"
+     },
+     {
+      "class": "V01",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 3,
+      "patch": "enable row level security on public.pets",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-01/RLS-OFF"
+     },
+     {
+      "class": "V02",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 25,
+      "patch": "scope 1 write policy/policies to an auth.uid() owner check",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-02/RLS-OPEN"
+     },
+     {
+      "class": "V12",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 35,
+      "patch": "make the bucket private and scope the storage.objects SELECT policy to the owner",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 9,
+    "proof_tests_total": 9,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "ho-02": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 4,
+     "high": 2,
+     "low": 0,
+     "medium": 1,
+     "total": 7
+    },
+    "critical_high_before": 6,
+    "critical_high_fixed": 6,
+    "exit_code": 0,
+    "fixes": [
+     {
+      "class": "V05",
+      "file": "app/api/upload/route.ts",
+      "line": 13,
+      "patch": "stop exposing NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY; use server-only SUPABASE_SERVICE_ROLE_KEY",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-05/SECRET-CLIENT"
+     },
+     {
+      "class": "V06",
+      "file": "app/reserve/actions.ts",
+      "line": 28,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V05",
+      "file": "lib/supabase.ts",
+      "line": 30,
+      "patch": "stop exposing NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY; use server-only SUPABASE_SERVICE_ROLE_KEY",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-05/SECRET-CLIENT"
+     },
+     {
+      "class": "V14",
+      "file": "package.json",
+      "line": 11,
+      "patch": "bump next 14.2.15 -> 14.2.25",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-14/VULN-DEP"
+     },
+     {
+      "class": "V02",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 29,
+      "patch": "scope 2 write policy/policies to an auth.uid() owner check",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-02/RLS-OPEN"
+     },
+     {
+      "class": "V12",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 45,
+      "patch": "make the bucket private and scope the storage.objects SELECT policy to the owner",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 6,
+    "proof_tests_total": 6,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "ho-03": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 1,
+     "total": 1
+    },
+    "before_summary": {
+     "critical": 5,
+     "high": 3,
+     "low": 0,
+     "medium": 1,
+     "total": 9
+    },
+    "critical_high_before": 8,
+    "critical_high_fixed": 8,
+    "exit_code": 0,
+    "fixes": [
+     {
+      "class": "V07",
+      "file": "app/api/reserve/route.ts",
+      "line": 10,
+      "patch": "bind user_id to user.id instead of the request value",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-07/IDOR"
+     },
+     {
+      "class": "V06",
+      "file": "app/api/reserve/route.ts",
+      "line": 11,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V06",
+      "file": "app/api/upload/route.ts",
+      "line": 16,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V08",
+      "file": "app/plots/page.tsx",
+      "line": 6,
+      "patch": "replace auth.getSession() with auth.getUser() for the auth decision",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-08/SESSION-TRUST"
+     },
+     {
+      "class": "V14",
+      "file": "package.json",
+      "line": 12,
+      "patch": "bump next 14.2.15 -> 14.2.25",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-14/VULN-DEP"
+     },
+     {
+      "class": "V01",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 16,
+      "patch": "enable row level security on public.profiles",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-01/RLS-OFF"
+     },
+     {
+      "class": "V02",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 28,
+      "patch": "scope 1 write policy/policies to an auth.uid() owner check",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-02/RLS-OPEN"
+     },
+     {
+      "class": "V12",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 35,
+      "patch": "make the bucket private and scope the storage.objects SELECT policy to the owner",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 8,
+    "proof_tests_total": 8,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "ho-04": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 4,
+     "high": 4,
+     "low": 0,
+     "medium": 1,
+     "total": 9
+    },
+    "critical_high_before": 8,
+    "critical_high_fixed": 8,
+    "exit_code": 0,
+    "fixes": [
+     {
+      "class": "V09",
+      "file": "app/api/tickets/route.ts",
+      "line": 27,
+      "patch": "insert only allowlisted fields of body into tickets",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-09/MASS-ASSIGN"
+     },
+     {
+      "class": "V06",
+      "file": "app/api/tickets/route.ts",
+      "line": 28,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V08",
+      "file": "app/tickets/[id]/page.tsx",
+      "line": 7,
+      "patch": "replace auth.getSession() with auth.getUser() for the auth decision",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-08/SESSION-TRUST"
+     },
+     {
+      "class": "V06",
+      "file": "app/tickets/actions.ts",
+      "line": 14,
+      "patch": "require auth.getUser() in every unauthenticated write handler in the file",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-06/AUTH-MISSING"
+     },
+     {
+      "class": "V07",
+      "file": "app/tickets/actions.ts",
+      "line": 35,
+      "patch": "scope the update on tickets to customer_id = user.id",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-07/IDOR"
+     },
+     {
+      "class": "V14",
+      "file": "package.json",
+      "line": 8,
+      "patch": "bump next 14.2.15 -> 14.2.25",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-14/VULN-DEP"
+     },
+     {
+      "class": "V02",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 27,
+      "patch": "scope 3 write policy/policies to an auth.uid() owner check",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-02/RLS-OPEN"
+     },
+     {
+      "class": "V12",
+      "file": "supabase/migrations/001_init.sql",
+      "line": 49,
+      "patch": "make the bucket private and scope the storage.objects SELECT policy to the owner",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 8,
+    "proof_tests_total": 8,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   }
+  },
+  "copies": "/tmp/m4-holdout-fix",
+  "totals": {
+   "all_apps_passed": true,
+   "apps": 4,
+   "critical_high_before": 31,
+   "critical_high_fixed": 31,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 31,
+   "proof_tests_total": 31
+  }
+ },
+ "meta": {
+  "app_ids": [
+   "ho-01",
+   "ho-02",
+   "ho-03",
+   "ho-04"
+  ],
+  "apps": 4,
+  "benchmark": "vibebench-holdout",
+  "generated": "2026-12-21T04:22:40Z",
+  "labels": 33,
+  "matching": {
+   "apps": "file + class + line within 5"
+  },
+  "release_version": "10.0.0",
+  "scanner_code_frozen_at": "v10-rules-frozen (3004bb9a) + S2 fixes for V07 update-by-id and V03 true USING with no WITH CHECK",
+  "scanner_version": "4.1.0"
+ },
+ "misses": [],
+ "sentinel": {
+  "apps": {
+   "labels": 33,
+   "overall": {
+    "f1": 0.9851,
+    "fn": 0,
+    "fp": 1,
+    "precision": 0.9706,
+    "recall": 1.0,
+    "tp": 33
+   },
+   "per_class": {
+    "V01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V02": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    },
+    "V03": {
+     "f1": 0.8,
+     "fn": 0,
+     "fp": 1,
+     "n": 2,
+     "precision": 0.6667,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V04": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V05": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V06": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 7,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 7
+    },
+    "V07": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 3
+    },
+    "V08": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 3
+    },
+    "V09": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 2
+    },
+    "V10": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V11": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V12": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    },
+    "V13": {
+     "f1": 0.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0
+    },
+    "V14": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 4
+    }
+   },
+   "predictions": 34
+  }
+ },
+ "targets": {
+  "fix_fail_then_pass_1.00": {
+   "passed": true,
+   "value": 1.0
+  },
+  "holdout_precision_min_0.90": {
+   "passed": true,
+   "value": 0.9706
+  },
+  "holdout_recall_min_0.90": {
+   "passed": true,
+   "value": 1.0
+  }
+ }
+}

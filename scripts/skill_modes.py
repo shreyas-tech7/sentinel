@@ -364,6 +364,27 @@ def _fix_v12(text: str, finding: dict) -> tuple[str, str]:
 
 def _fix_v07(text: str, finding: dict) -> tuple[str, str]:
     """Bind the request-sourced owner id to the signed-in user, or add an ownership pre-check."""
+    msg = finding.get("message", "")
+    um = re.search(
+        r"(update|delete) on (\w+) filters by id from the request \((\w+)\) "
+        r"with no owner filter \((\w+) = user\.id\)", msg,
+    )
+    if um:
+        op, table, var, owner_col = um.groups()
+        pat = re.compile(
+            r"(\.from\(\s*['\"]" + re.escape(table) + r"['\"]\s*\)[\s\S]{0,300}?"
+            r"\.(?:update|delete)\([\s\S]{0,300}?\.eq\(\s*['\"]id['\"]\s*,\s*"
+            + re.escape(var) + r"\s*\))"
+        )
+        mm = pat.search(text)
+        if not mm:
+            raise FixError(f"unscoped {op} by id on {table} not found")
+        eq_start = text.rfind("\n", 0, mm.end(1)) + 1
+        indent = re.match(r"\s*", text[eq_start:]).group(0)
+        quote = '"' if ('"' in mm.group(1) and "'" not in mm.group(1)) else "'"
+        addition = f"\n{indent}.eq({quote}{owner_col}{quote}, user.id)"
+        new_text = text[:mm.end(1)] + addition + text[mm.end(1):]
+        return new_text, f"scope the {op} on {table} to {owner_col} = user.id"
     inserts = list(re.finditer(
         r"await\s+supabase(?:\s*\.\s*from\(\s*['\"](\w+)['\"]\s*\))?\s*\.insert\(\{(.*?)\n\s*\}\)", text, re.S))
     if not inserts:
@@ -458,9 +479,17 @@ FIXERS = {"V14": _fix_v14, "V08": _fix_v08, "V06": _fix_v06, "V02": _fix_v02, "V
 
 
 def _proof_test(target: Path, rel_file: str, cls: str, before_text: str, after_text: str) -> dict:
-    """Fail-then-pass: the same input is flagged before the patch and clean after it."""
+    """Fail-then-pass: the same input is flagged before the patch and clean after it.
+
+    Copies the rest of the project as scan context so cross-file rules (for
+    example V07 reading the project's RLS policies) see the same context as
+    the real scan, but counts only findings in the file being patched.
+    """
+    rel_norm = rel_file.replace("\\", "/")
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
+        if target.exists():
+            shutil.copytree(target, base, dirs_exist_ok=True)
         path = base / rel_file
         path.parent.mkdir(parents=True, exist_ok=True)
         before_flagged = False
@@ -468,7 +497,11 @@ def _proof_test(target: Path, rel_file: str, cls: str, before_text: str, after_t
         for phase, text in (("before", before_text), ("after", after_text)):
             path.write_text(text, encoding="utf-8")
             raw, stats = scan(base)
-            flagged = any(cls in CLASS_MAP.get(f.get("vuln_class", ""), []) for f in raw)
+            flagged = any(
+                f.get("file", "").replace("\\", "/") == rel_norm
+                and cls in CLASS_MAP.get(f.get("vuln_class", ""), [])
+                for f in raw
+            )
             if phase == "before":
                 before_flagged = flagged
             else:

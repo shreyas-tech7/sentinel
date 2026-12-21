@@ -71,6 +71,9 @@ jobs:
       - name: M4 release finish check
         run: python scripts/finish_check.py
 
+      - name: v11 S2 finish check
+        run: python scripts/finish_check_v11.py
+
       - name: Lint (pyflakes rules)
         run: |
           pip install ruff==0.16.9

@@ -1,0 +1,197 @@
+{
+ "after": {
+  "combined": {
+   "f1": 0.2162,
+   "fn": 29,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.1212,
+   "tp": 4
+  },
+  "comparison": {
+   "recall_ratio": 8.2508,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.1212
+  },
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 4,
+   "critical_high_before": 31,
+   "critical_high_fixed": 31,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 31,
+   "proof_tests_total": 31
+  },
+  "misses": [],
+  "tools": {
+   "gitleaks": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "osv": {
+    "f1": 0.2162,
+    "fn": 29,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.1212,
+    "tp": 4
+   },
+   "semgrep": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "trufflehog": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   }
+  },
+  "vibebench_overall": {
+   "f1": 0.9851,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9706,
+   "recall": 1.0,
+   "tp": 33
+  }
+ },
+ "baseline": {
+  "combined": {
+   "f1": 0.2162,
+   "fn": 29,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.1212,
+   "tp": 4
+  },
+  "comparison": {
+   "recall_ratio": 7.7508,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_recall": 0.9394,
+   "tools_combined_recall": 0.1212
+  },
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 4,
+   "critical_high_before": 30,
+   "critical_high_fixed": 30,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 30,
+   "proof_tests_total": 30
+  },
+  "misses": [
+   [
+    "ho-04",
+    "V07",
+    34
+   ],
+   [
+    "ho-04",
+    "V03",
+    35
+   ]
+  ],
+  "tools": {
+   "gitleaks": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   },
+   "osv": {
+    "f1": 0.2162,
+    "fn": 29,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 0.1212,
+    "tp": 4
+   },
+   "semgrep": {
+    "f1": 0.0,
+    "fn": 33,
+    "fp": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "tp": 0
+   }
+  },
+  "vibebench_overall": {
+   "f1": 0.9688,
+   "fn": 2,
+   "fp": 0,
+   "precision": 1.0,
+   "recall": 0.9394,
+   "tp": 31
+  }
+ },
+ "gate": {
+  "exit": 1,
+  "seconds": 0.38,
+  "target": "bench/vibe/holdout/apps",
+  "under_10_seconds": true,
+  "verdict": "block"
+ },
+ "generated": "2026-12-21T04:23:17Z",
+ "milestone": "S2",
+ "targets": {
+  "all_critical_high_fixed_no_new_findings": {
+   "passed": true,
+   "value": [
+    31,
+    31,
+    0
+   ]
+  },
+  "gate_verdict_under_10_seconds": {
+   "passed": true,
+   "value": 0.38
+  },
+  "holdout_precision_min_0.95": {
+   "passed": true,
+   "value": 0.9706
+  },
+  "holdout_recall_min_0.90": {
+   "passed": true,
+   "value": 1.0
+  },
+  "misses_closed": {
+   "passed": true,
+   "value": []
+  },
+  "proof_test_per_critical_high_fix": {
+   "passed": true,
+   "value": 1.0
+  },
+  "sentinel_recall_at_least_3x_combined_four_tools": {
+   "passed": true,
+   "value": 8.2508
+  }
+ },
+ "unit_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 195
+ },
+ "validation_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 18
+ }
+}

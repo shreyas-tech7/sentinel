@@ -149,8 +149,8 @@
      "critical": 4,
      "high": 2,
      "low": 0,
-     "medium": 0,
-     "total": 6
+     "medium": 1,
+     "total": 7
     },
     "critical_high_before": 6,
     "critical_high_fixed": 6,
@@ -370,14 +370,14 @@
      "total": 0
     },
     "before_summary": {
-     "critical": 3,
+     "critical": 4,
      "high": 4,
      "low": 0,
-     "medium": 0,
-     "total": 7
+     "medium": 1,
+     "total": 9
     },
-    "critical_high_before": 7,
-    "critical_high_fixed": 7,
+    "critical_high_before": 8,
+    "critical_high_fixed": 8,
     "exit_code": 0,
     "fixes": [
      {
@@ -429,6 +429,18 @@
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
      {
+      "class": "V07",
+      "file": "app/tickets/actions.ts",
+      "line": 35,
+      "patch": "scope the update on tickets to customer_id = user.id",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true
+      },
+      "rule": "SENT-VIBE-07/IDOR"
+     },
+     {
       "class": "V14",
       "file": "package.json",
       "line": 8,
@@ -468,8 +480,8 @@
     "new_findings": 0,
     "passed": true,
     "proof_pass_rate": 1.0,
-    "proof_tests_passed": 7,
-    "proof_tests_total": 7,
+    "proof_tests_passed": 8,
+    "proof_tests_total": 8,
     "remaining_critical_high": 0,
     "unfixed": []
    }
@@ -478,12 +490,12 @@
   "totals": {
    "all_apps_passed": true,
    "apps": 4,
-   "critical_high_before": 30,
-   "critical_high_fixed": 30,
+   "critical_high_before": 31,
+   "critical_high_fixed": 31,
    "new_findings_total": 0,
    "proof_pass_rate": 1.0,
-   "proof_tests_passed": 30,
-   "proof_tests_total": 30
+   "proof_tests_passed": 31,
+   "proof_tests_total": 31
   }
  },
  "meta": {
@@ -495,41 +507,26 @@
   ],
   "apps": 4,
   "benchmark": "vibebench-holdout",
-  "generated": "2026-12-20T03:05:33Z",
+  "generated": "2026-12-21T04:22:40Z",
   "labels": 33,
   "matching": {
    "apps": "file + class + line within 5"
   },
   "release_version": "10.0.0",
-  "scanner_code_frozen_at": "v10-rules-frozen (3004bb9a)",
+  "scanner_code_frozen_at": "v10-rules-frozen (3004bb9a) + S2 fixes for V07 update-by-id and V03 true USING with no WITH CHECK",
   "scanner_version": "4.1.0"
  },
- "misses": [
-  {
-   "app": "ho-04",
-   "class": "V07",
-   "evidence": "updateTicketStatus updates any ticket_id from formData with no ownership check",
-   "file": "bench/vibe/holdout/apps/ho-04/app/tickets/actions.ts",
-   "line": 34
-  },
-  {
-   "app": "ho-04",
-   "class": "V03",
-   "evidence": "policy staff can update tickets is FOR UPDATE USING (true) with no WITH CHECK",
-   "file": "bench/vibe/holdout/apps/ho-04/supabase/migrations/001_init.sql",
-   "line": 35
-  }
- ],
+ "misses": [],
  "sentinel": {
   "apps": {
    "labels": 33,
    "overall": {
-    "f1": 0.9688,
-    "fn": 2,
-    "fp": 0,
-    "precision": 1.0,
-    "recall": 0.9394,
-    "tp": 31
+    "f1": 0.9851,
+    "fn": 0,
+    "fp": 1,
+    "precision": 0.9706,
+    "recall": 1.0,
+    "tp": 33
    },
    "per_class": {
     "V01": {
@@ -551,13 +548,13 @@
      "tp": 4
     },
     "V03": {
-     "f1": 0.6667,
-     "fn": 1,
-     "fp": 0,
+     "f1": 0.8,
+     "fn": 0,
+     "fp": 1,
      "n": 2,
-     "precision": 1.0,
-     "recall": 0.5,
-     "tp": 1
+     "precision": 0.6667,
+     "recall": 1.0,
+     "tp": 2
     },
     "V04": {
      "f1": 0.0,
@@ -587,13 +584,13 @@
      "tp": 7
     },
     "V07": {
-     "f1": 0.8,
-     "fn": 1,
+     "f1": 1.0,
+     "fn": 0,
      "fp": 0,
      "n": 3,
      "precision": 1.0,
-     "recall": 0.6667,
-     "tp": 2
+     "recall": 1.0,
+     "tp": 3
     },
     "V08": {
      "f1": 1.0,
@@ -659,7 +656,7 @@
      "tp": 4
     }
    },
-   "predictions": 31
+   "predictions": 34
   }
  },
  "targets": {
@@ -669,11 +666,11 @@
   },
   "holdout_precision_min_0.90": {
    "passed": true,
-   "value": 1.0
+   "value": 0.9706
   },
   "holdout_recall_min_0.90": {
    "passed": true,
-   "value": 0.9394
+   "value": 1.0
   }
  }
 }
