@@ -19,6 +19,7 @@
     "critical_high_before": 9,
     "critical_high_fixed": 9,
     "exit_code": 0,
+    "fix_scope_ok": true,
     "fixes": [
      {
       "class": "V08",
@@ -28,7 +29,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-08/SESSION-TRUST"
      },
@@ -40,7 +42,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -52,7 +55,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-09/MASS-ASSIGN"
      },
@@ -64,7 +68,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -76,7 +81,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-07/IDOR"
      },
@@ -88,7 +94,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-14/VULN-DEP"
      },
@@ -100,7 +107,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-01/RLS-OFF"
      },
@@ -112,7 +120,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-02/RLS-OPEN"
      },
@@ -124,13 +133,79 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
      }
     ],
     "new_findings": 0,
     "passed": true,
+    "proof_log": [
+     {
+      "class": "V08",
+      "file": "/tmp/m4-holdout-fix/ho-01/app/api/visits/route.ts",
+      "line": 6,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-01/app/api/visits/route.ts",
+      "line": 22,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V09",
+      "file": "/tmp/m4-holdout-fix/ho-01/app/api/visits/route.ts",
+      "line": 22,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-01/app/book/actions.ts",
+      "line": 12,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V07",
+      "file": "/tmp/m4-holdout-fix/ho-01/app/book/actions.ts",
+      "line": 12,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V14",
+      "file": "/tmp/m4-holdout-fix/ho-01/package.json",
+      "line": 13,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V01",
+      "file": "/tmp/m4-holdout-fix/ho-01/supabase/migrations/001_init.sql",
+      "line": 3,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V02",
+      "file": "/tmp/m4-holdout-fix/ho-01/supabase/migrations/001_init.sql",
+      "line": 25,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V12",
+      "file": "/tmp/m4-holdout-fix/ho-01/supabase/migrations/001_init.sql",
+      "line": 35,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
     "proof_pass_rate": 1.0,
     "proof_tests_passed": 9,
     "proof_tests_total": 9,
@@ -155,6 +230,7 @@
     "critical_high_before": 6,
     "critical_high_fixed": 6,
     "exit_code": 0,
+    "fix_scope_ok": true,
     "fixes": [
      {
       "class": "V05",
@@ -164,7 +240,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-05/SECRET-CLIENT"
      },
@@ -176,7 +253,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -188,7 +266,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-05/SECRET-CLIENT"
      },
@@ -200,7 +279,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-14/VULN-DEP"
      },
@@ -212,7 +292,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-02/RLS-OPEN"
      },
@@ -224,13 +305,58 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
      }
     ],
     "new_findings": 0,
     "passed": true,
+    "proof_log": [
+     {
+      "class": "V05",
+      "file": "/tmp/m4-holdout-fix/ho-02/app/api/upload/route.ts",
+      "line": 13,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-02/app/reserve/actions.ts",
+      "line": 28,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V05",
+      "file": "/tmp/m4-holdout-fix/ho-02/lib/supabase.ts",
+      "line": 30,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V14",
+      "file": "/tmp/m4-holdout-fix/ho-02/package.json",
+      "line": 11,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V02",
+      "file": "/tmp/m4-holdout-fix/ho-02/supabase/migrations/001_init.sql",
+      "line": 29,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V12",
+      "file": "/tmp/m4-holdout-fix/ho-02/supabase/migrations/001_init.sql",
+      "line": 45,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
     "proof_pass_rate": 1.0,
     "proof_tests_passed": 6,
     "proof_tests_total": 6,
@@ -255,6 +381,7 @@
     "critical_high_before": 8,
     "critical_high_fixed": 8,
     "exit_code": 0,
+    "fix_scope_ok": true,
     "fixes": [
      {
       "class": "V07",
@@ -264,7 +391,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-07/IDOR"
      },
@@ -276,7 +404,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -288,7 +417,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -300,7 +430,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-08/SESSION-TRUST"
      },
@@ -312,7 +443,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-14/VULN-DEP"
      },
@@ -324,7 +456,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-01/RLS-OFF"
      },
@@ -336,7 +469,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-02/RLS-OPEN"
      },
@@ -348,13 +482,72 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
      }
     ],
     "new_findings": 0,
     "passed": true,
+    "proof_log": [
+     {
+      "class": "V07",
+      "file": "/tmp/m4-holdout-fix/ho-03/app/api/reserve/route.ts",
+      "line": 10,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-03/app/api/reserve/route.ts",
+      "line": 11,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-03/app/api/upload/route.ts",
+      "line": 16,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V08",
+      "file": "/tmp/m4-holdout-fix/ho-03/app/plots/page.tsx",
+      "line": 6,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V14",
+      "file": "/tmp/m4-holdout-fix/ho-03/package.json",
+      "line": 12,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V01",
+      "file": "/tmp/m4-holdout-fix/ho-03/supabase/migrations/001_init.sql",
+      "line": 16,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V02",
+      "file": "/tmp/m4-holdout-fix/ho-03/supabase/migrations/001_init.sql",
+      "line": 28,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V12",
+      "file": "/tmp/m4-holdout-fix/ho-03/supabase/migrations/001_init.sql",
+      "line": 35,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
     "proof_pass_rate": 1.0,
     "proof_tests_passed": 8,
     "proof_tests_total": 8,
@@ -379,6 +572,7 @@
     "critical_high_before": 8,
     "critical_high_fixed": 8,
     "exit_code": 0,
+    "fix_scope_ok": true,
     "fixes": [
      {
       "class": "V09",
@@ -388,7 +582,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-09/MASS-ASSIGN"
      },
@@ -400,7 +595,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -412,7 +608,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-08/SESSION-TRUST"
      },
@@ -424,7 +621,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-06/AUTH-MISSING"
      },
@@ -436,7 +634,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-07/IDOR"
      },
@@ -448,7 +647,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-14/VULN-DEP"
      },
@@ -460,7 +660,8 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-02/RLS-OPEN"
      },
@@ -472,31 +673,374 @@
       "proof_test": {
        "after_flagged": false,
        "before_flagged": true,
-       "pass": true
+       "pass": true,
+       "ran": true
       },
       "rule": "SENT-VIBE-12/BUCKET-PUBLIC"
      }
     ],
     "new_findings": 0,
     "passed": true,
+    "proof_log": [
+     {
+      "class": "V09",
+      "file": "/tmp/m4-holdout-fix/ho-04/app/api/tickets/route.ts",
+      "line": 27,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-04/app/api/tickets/route.ts",
+      "line": 28,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V08",
+      "file": "/tmp/m4-holdout-fix/ho-04/app/tickets/[id]/page.tsx",
+      "line": 7,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V06",
+      "file": "/tmp/m4-holdout-fix/ho-04/app/tickets/actions.ts",
+      "line": 14,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V07",
+      "file": "/tmp/m4-holdout-fix/ho-04/app/tickets/actions.ts",
+      "line": 35,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V14",
+      "file": "/tmp/m4-holdout-fix/ho-04/package.json",
+      "line": 8,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V02",
+      "file": "/tmp/m4-holdout-fix/ho-04/supabase/migrations/001_init.sql",
+      "line": 27,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "V12",
+      "file": "/tmp/m4-holdout-fix/ho-04/supabase/migrations/001_init.sql",
+      "line": 49,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
     "proof_pass_rate": 1.0,
     "proof_tests_passed": 8,
     "proof_tests_total": 8,
     "remaining_critical_high": 0,
     "unfixed": []
+   },
+   "s3-01": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 0,
+     "high": 2,
+     "low": 0,
+     "medium": 0,
+     "total": 2
+    },
+    "critical_high_before": 2,
+    "critical_high_fixed": 2,
+    "exit_code": 0,
+    "fix_scope_ok": true,
+    "fixes": [
+     {
+      "class": "sql_injection",
+      "file": "app.py",
+      "line": 25,
+      "patch": "parameterize 1 SQL query/queries",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/SQLI"
+     },
+     {
+      "class": "ssrf",
+      "file": "app.py",
+      "line": 34,
+      "patch": "validate the outbound URL against an https host allowlist",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-07/SSRF"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_log": [
+     {
+      "class": "sql_injection",
+      "file": "/tmp/m4-holdout-fix/s3-01/app.py",
+      "line": 25,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "ssrf",
+      "file": "/tmp/m4-holdout-fix/s3-01/app.py",
+      "line": 34,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 2,
+    "proof_tests_total": 2,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "s3-02": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 1,
+     "high": 1,
+     "low": 0,
+     "medium": 0,
+     "total": 2
+    },
+    "critical_high_before": 2,
+    "critical_high_fixed": 2,
+    "exit_code": 0,
+    "fix_scope_ok": true,
+    "fixes": [
+     {
+      "class": "sql_injection",
+      "file": "routes/web.php",
+      "line": 9,
+      "patch": "parameterize 1 SQL query/queries",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/SQLI"
+     },
+     {
+      "class": "command_injection",
+      "file": "routes/web.php",
+      "line": 15,
+      "patch": "escape shell arguments with escapeshellarg",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/CMDI"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_log": [
+     {
+      "class": "sql_injection",
+      "file": "/tmp/m4-holdout-fix/s3-02/routes/web.php",
+      "line": 9,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "command_injection",
+      "file": "/tmp/m4-holdout-fix/s3-02/routes/web.php",
+      "line": 15,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 2,
+    "proof_tests_total": 2,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "s3-03": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 0,
+     "high": 2,
+     "low": 0,
+     "medium": 0,
+     "total": 2
+    },
+    "critical_high_before": 2,
+    "critical_high_fixed": 2,
+    "exit_code": 0,
+    "fix_scope_ok": true,
+    "fixes": [
+     {
+      "class": "sql_injection",
+      "file": "src/main/java/com/example/lostfound/ItemController.java",
+      "line": 25,
+      "patch": "parameterize 1 SQL query/queries",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/SQLI"
+     },
+     {
+      "class": "path_traversal",
+      "file": "src/main/java/com/example/lostfound/ItemController.java",
+      "line": 30,
+      "patch": "resolve the path and check containment under the base directory",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-10/PATH"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_log": [
+     {
+      "class": "sql_injection",
+      "file": "/tmp/m4-holdout-fix/s3-03/src/main/java/com/example/lostfound/ItemController.java",
+      "line": 25,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "path_traversal",
+      "file": "/tmp/m4-holdout-fix/s3-03/src/main/java/com/example/lostfound/ItemController.java",
+      "line": 30,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 2,
+    "proof_tests_total": 2,
+    "remaining_critical_high": 0,
+    "unfixed": []
+   },
+   "s3-04": {
+    "after_summary": {
+     "critical": 0,
+     "high": 0,
+     "low": 0,
+     "medium": 0,
+     "total": 0
+    },
+    "before_summary": {
+     "critical": 1,
+     "high": 1,
+     "low": 0,
+     "medium": 0,
+     "total": 2
+    },
+    "critical_high_before": 2,
+    "critical_high_fixed": 2,
+    "exit_code": 0,
+    "fix_scope_ok": true,
+    "fixes": [
+     {
+      "class": "sql_injection",
+      "file": "main.go",
+      "line": 25,
+      "patch": "parameterize the SQL query with a bound argument",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/SQLI"
+     },
+     {
+      "class": "command_injection",
+      "file": "main.go",
+      "line": 47,
+      "patch": "drop sh -c and pass each command argument directly",
+      "proof_test": {
+       "after_flagged": false,
+       "before_flagged": true,
+       "pass": true,
+       "ran": true
+      },
+      "rule": "SENT-INJ-01/CMDI"
+     }
+    ],
+    "new_findings": 0,
+    "passed": true,
+    "proof_log": [
+     {
+      "class": "sql_injection",
+      "file": "/tmp/m4-holdout-fix/s3-04/main.go",
+      "line": 25,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     },
+     {
+      "class": "command_injection",
+      "file": "/tmp/m4-holdout-fix/s3-04/main.go",
+      "line": 47,
+      "reason": "fail-then-pass",
+      "status": "passed"
+     }
+    ],
+    "proof_pass_rate": 1.0,
+    "proof_tests_passed": 2,
+    "proof_tests_total": 2,
+    "remaining_critical_high": 0,
+    "unfixed": []
    }
   },
   "copies": "/tmp/m4-holdout-fix",
-  "scope": "M4 vibe apps (core stack apps have no skill fixer)",
+  "scope": "all 8 holdout apps across 5 stacks (V01..V14 plus the core stack classes)",
   "totals": {
    "all_apps_passed": true,
-   "apps": 4,
-   "critical_high_before": 31,
-   "critical_high_fixed": 31,
+   "apps": 8,
+   "critical_high_before": 39,
+   "critical_high_fixed": 39,
    "new_findings_total": 0,
    "proof_pass_rate": 1.0,
-   "proof_tests_passed": 31,
-   "proof_tests_total": 31
+   "proof_tests_passed": 39,
+   "proof_tests_total": 39
   }
  },
  "meta": {
@@ -512,7 +1056,7 @@
   ],
   "apps": 8,
   "benchmark": "vibebench-holdout",
-  "generated": "2026-12-21T05:23:34Z",
+  "generated": "2026-12-21T05:43:49Z",
   "labels": 41,
   "matching": {
    "apps": "file + class + line within 5"

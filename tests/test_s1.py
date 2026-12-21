@@ -216,9 +216,19 @@ class FixTests(unittest.TestCase):
             self.assertEqual(VULN_SQL, (root / "bad.sql").read_text())
 
     def test_fix_json_reports_unfixed_for_class_without_fixer(self):
+        # S4 added fixers for every V class and the seven core classes (including
+        # Python pickle in UNFIXABLE_PY). Use a Java shell command pattern that
+        # has no deterministic patch, so the CLI still reports it as unfixed.
+        java = (
+            "public class App {\n"
+            "  public void run(@RequestParam String cmd) throws Exception {\n"
+            '    Runtime.getRuntime().exec("sh -c " + cmd);\n'
+            "  }\n"
+            "}\n"
+        )
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "app.py").write_text(UNFIXABLE_PY)
+            (root / "App.java").write_text(java)
             rc, out, _ = _run_cli(["fix", str(root), "--proof", "--json"])
             self.assertEqual(1, rc)
             result = json.loads(out)

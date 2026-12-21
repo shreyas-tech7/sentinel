@@ -20,6 +20,25 @@ Entry format:
 
 ---
 
+## D-016: S4 adds missing V class and core stack fixers, proof tests, a proof guard, and S4 checks
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: Fix mode keeps its Critical/High scope. New deterministic fixers live in `sentinel/fixers_s4.py` and are registered in both `scripts/skill_modes.py` and `sentinel/fix.py`: V03 (add WITH CHECK), V04 (use app_metadata), V10 (verify webhook signature), V11 (rate limit paid API route), V13 (explicit CORS origin), plus all seven core classes (sql_injection, command_injection, path_traversal, ssrf, xss, insecure_deserialization, hardcoded_secrets) with a language dispatch for the stack where the class occurs. Existing V02, V06, V07 and V09 fixers now also handle the proof-test inputs. `scripts/skill_modes.py` classifies the seven core classes directly without changing `bench/vibe/class_map.json` or any detection rule; this makes fix mode cover the four stack apps. `_proof_test` in both fix modes returns `ran=False` and the error when a proof cannot run; `run_fix` writes a patch only when the proof ran and passed, keeps the finding open with the reason in `unfixed`/`proof_log` otherwise, and checks that only flagged files changed and no test file was deleted. `bench/run_holdout.py` runs fix proof on all 8 apps (39/39 Critical/High, 8/8 apps passed, 39/39 proof). `scripts/run_s4_checks.py` writes `results/s4_gate_timing.json`, `results/s4_frozen_rules.json` and `results/s4_checks.json`, and updates README and BENCHMARKS from those files; the 8-app gate is staged into one temp dir and timed with `python -m sentinel gate`. `scripts/finish_check_v11.py` checks S4 scope: coverage per class, proof per fix, no unproven fix, gate under 10.0 s, frozen rules, and README/BENCHMARKS equality. No detection file changed against `v11-rules-frozen`.
+- Why: S4 requires every Critical/High class SENTINEL reports to have a fix and a proof test across the 5 benchmark stacks, all 14 V classes to have a fixer, proof safety when proof cannot run, a recorded gate under 10 s, and finish checks that enforce these. Temporary V fixture gaps were closed by generalising existing fixers instead of editing frozen rules. Core classification in the skill layer avoids changing `class_map.json`, which belongs to the frozen benchmark path.
+- Options we skipped: Editing `bench/vibe/class_map.json` or rule files (frozen); raising the gate limit (forbidden); running fix mode on medium findings (would change the existing Critical/High fix contract checked by `finish_check.py`); adding a paid provider for a cross-family judge (no key; same-family judge used).
+- Undo cost: medium. Remove `sentinel/fixers_s4.py`, `scripts/run_s4_checks.py`, `tests/test_s4_fix_coverage.py`, the `results/s4_*` files, revert `scripts/skill_modes.py`, `sentinel/fix.py`, `bench/run_holdout.py`, README/BENCHMARKS and the S4 scope in `scripts/finish_check_v11.py`.
+
+## Build log
+
+| loop | change | verify | keep/revert |
+|---|---|---|---|
+| S4-1 | Wrote failing proof/coverage/guard tests and measured the before cut (11 tests: 17 failures, 15 errors) | `python -m unittest tests.test_s4_fix_coverage -v` failed as expected | keep the test file |
+| S4-2 | Added `sentinel/fixers_s4.py`, core class classification, V proof fixture fixes, proof guard and scope guard in both fix modes | S4 test file passed; stack apps fixed 2/2 each with proof | keep |
+| S4-3 | Extended `bench/run_holdout.py` fix proof to all 8 apps and regenerated holdout JSON | `python bench/run_holdout.py` exit 0; 39/39 fixed, 39/39 proof, holdout unchanged 41/1/0 | keep |
+| S4-4 | Added `scripts/run_s4_checks.py` and extended `scripts/finish_check_v11.py` with S4 scope, then regenerated README/BENCHMARKS | `python scripts/run_s4_checks.py` exit 0 (12/12 targets); `python scripts/finish_check_v11.py` exit 0; gate 0.32 s on 8 apps | keep |
+| S4-5 | Synced CLI fixers (`sentinel/fix.py`) and updated the S1 unfixable-class test to a Java command pattern after S4 added the pickle fixer | CLI fix passed on all 8 apps and V proof fixtures; S1 test passed | keep |
+| S4-6 | Final test, lint, security gate and judge pass; docs and PR report from result JSON | see final report and PR body | keep |
+
 ## D-015: S3 adds four stack apps under bench/stacks and freezes the rules after merge
 - Date: 2026-12-21
 - Status: Accepted

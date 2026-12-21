@@ -1,0 +1,961 @@
+{
+ "fix_coverage": {
+  "classes": [
+   {
+    "class": "V01",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V02",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V03",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V04",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V05",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V06",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V07",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V08",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V09",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V10",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V11",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V12",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V13",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "V14",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "vibe",
+    "observed_stacks": [
+     "nextjs-supabase"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "nextjs-supabase"
+   },
+   {
+    "class": "sql_injection",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [
+     "python-flask",
+     "php-laravel",
+     "java-spring",
+     "go-nethttp"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "python-flask"
+   },
+   {
+    "class": "command_injection",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [
+     "php-laravel",
+     "go-nethttp"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "php-laravel"
+   },
+   {
+    "class": "path_traversal",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [
+     "java-spring"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "php-laravel"
+   },
+   {
+    "class": "ssrf",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [
+     "python-flask"
+    ],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "python-flask"
+   },
+   {
+    "class": "xss",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "php-laravel"
+   },
+   {
+    "class": "insecure_deserialization",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "python-flask"
+   },
+   {
+    "class": "hardcoded_secrets",
+    "error": "",
+    "fixer_cli": true,
+    "fixer_skill": true,
+    "kind": "core",
+    "observed_stacks": [],
+    "proof": {
+     "after_flagged": false,
+     "before_flagged": true,
+     "pass": true,
+     "ran": true
+    },
+    "proof_test": true,
+    "stack": "python-flask"
+   }
+  ],
+  "core_classes": [
+   "command_injection",
+   "hardcoded_secrets",
+   "insecure_deserialization",
+   "path_traversal",
+   "sql_injection",
+   "ssrf",
+   "xss"
+  ],
+  "observed_stacks": {
+   "V01": [
+    "nextjs-supabase"
+   ],
+   "V02": [
+    "nextjs-supabase"
+   ],
+   "V05": [
+    "nextjs-supabase"
+   ],
+   "V06": [
+    "nextjs-supabase"
+   ],
+   "V07": [
+    "nextjs-supabase"
+   ],
+   "V08": [
+    "nextjs-supabase"
+   ],
+   "V09": [
+    "nextjs-supabase"
+   ],
+   "V12": [
+    "nextjs-supabase"
+   ],
+   "V14": [
+    "nextjs-supabase"
+   ],
+   "command_injection": [
+    "php-laravel",
+    "go-nethttp"
+   ],
+   "path_traversal": [
+    "java-spring"
+   ],
+   "sql_injection": [
+    "python-flask",
+    "php-laravel",
+    "java-spring",
+    "go-nethttp"
+   ],
+   "ssrf": [
+    "python-flask"
+   ]
+  },
+  "proof_per_fix": {
+   "detail": [
+    {
+     "app": "ho-01",
+     "class": "V08",
+     "file": "app/api/visits/route.ts",
+     "line": 6,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V06",
+     "file": "app/api/visits/route.ts",
+     "line": 22,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V09",
+     "file": "app/api/visits/route.ts",
+     "line": 22,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V06",
+     "file": "app/book/actions.ts",
+     "line": 12,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V07",
+     "file": "app/book/actions.ts",
+     "line": 12,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V14",
+     "file": "package.json",
+     "line": 13,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V01",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 3,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V02",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 25,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-01",
+     "class": "V12",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 35,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V05",
+     "file": "app/api/upload/route.ts",
+     "line": 13,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V06",
+     "file": "app/reserve/actions.ts",
+     "line": 28,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V05",
+     "file": "lib/supabase.ts",
+     "line": 30,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V14",
+     "file": "package.json",
+     "line": 11,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V02",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 29,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-02",
+     "class": "V12",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 45,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V07",
+     "file": "app/api/reserve/route.ts",
+     "line": 10,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V06",
+     "file": "app/api/reserve/route.ts",
+     "line": 11,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V06",
+     "file": "app/api/upload/route.ts",
+     "line": 16,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V08",
+     "file": "app/plots/page.tsx",
+     "line": 6,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V14",
+     "file": "package.json",
+     "line": 12,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V01",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 16,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V02",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 28,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-03",
+     "class": "V12",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 35,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V09",
+     "file": "app/api/tickets/route.ts",
+     "line": 27,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V06",
+     "file": "app/api/tickets/route.ts",
+     "line": 28,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V08",
+     "file": "app/tickets/[id]/page.tsx",
+     "line": 7,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V06",
+     "file": "app/tickets/actions.ts",
+     "line": 14,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V07",
+     "file": "app/tickets/actions.ts",
+     "line": 35,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V14",
+     "file": "package.json",
+     "line": 8,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V02",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 27,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "ho-04",
+     "class": "V12",
+     "file": "supabase/migrations/001_init.sql",
+     "line": 49,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-01",
+     "class": "sql_injection",
+     "file": "app.py",
+     "line": 25,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-01",
+     "class": "ssrf",
+     "file": "app.py",
+     "line": 34,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-02",
+     "class": "sql_injection",
+     "file": "routes/web.php",
+     "line": 9,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-02",
+     "class": "command_injection",
+     "file": "routes/web.php",
+     "line": 15,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-03",
+     "class": "sql_injection",
+     "file": "src/main/java/com/example/lostfound/ItemController.java",
+     "line": 25,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-03",
+     "class": "path_traversal",
+     "file": "src/main/java/com/example/lostfound/ItemController.java",
+     "line": 30,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-04",
+     "class": "sql_injection",
+     "file": "main.go",
+     "line": 25,
+     "pass": true,
+     "ran": true
+    },
+    {
+     "app": "s3-04",
+     "class": "command_injection",
+     "file": "main.go",
+     "line": 47,
+     "pass": true,
+     "ran": true
+    }
+   ],
+   "proven": 39,
+   "total": 39,
+   "unproven": 0
+  },
+  "v_classes": [
+   "V01",
+   "V02",
+   "V03",
+   "V04",
+   "V05",
+   "V06",
+   "V07",
+   "V08",
+   "V09",
+   "V10",
+   "V11",
+   "V12",
+   "V13",
+   "V14"
+  ]
+ },
+ "frozen_rules": {
+  "changed_after_tag": [],
+  "detection_files": 19,
+  "matches_manifest": true,
+  "passed": true,
+  "tag": "v11-rules-frozen",
+  "tag_commit": "9fbb503f188aa4f0859d29f84a22cfc2695612dc",
+  "tag_found": true
+ },
+ "gate": {
+  "bench_8_apps": {
+   "apps": [
+    "ho-01",
+    "ho-02",
+    "ho-03",
+    "ho-04",
+    "s3-01",
+    "s3-02",
+    "s3-03",
+    "s3-04"
+   ],
+   "command": "python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>",
+   "exit": 1,
+   "outer_command": "python scripts/run_s4_checks.py",
+   "seconds": 0.325,
+   "staging": "ho-01..ho-04 copied from bench/vibe/holdout/apps and s3-01..s3-04 copied from bench/stacks/apps into one temp dir",
+   "target": "8-app bench",
+   "under_10_seconds": true,
+   "verdict": "block"
+  },
+  "command": "python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>",
+  "generated": "2026-12-21T05:57:18Z",
+  "holdout": {
+   "command": "python -m sentinel gate bench/vibe/holdout/apps",
+   "exit": 1,
+   "seconds": 0.302,
+   "target": "bench/vibe/holdout/apps",
+   "under_10_seconds": true,
+   "verdict": "block"
+  },
+  "max_seconds": 0.325,
+  "milestone": "S4",
+  "outer_command": "python scripts/run_s4_checks.py",
+  "seconds": 0.325,
+  "stacks": {
+   "command": "python -m sentinel gate bench/stacks/apps",
+   "exit": 1,
+   "seconds": 0.274,
+   "target": "bench/stacks/apps",
+   "under_10_seconds": true,
+   "verdict": "block"
+  },
+  "under_10_seconds": true
+ },
+ "generated": "2026-12-21T05:58:20Z",
+ "holdout": {
+  "combined": {
+   "f1": 0.3929,
+   "fn": 30,
+   "fp": 4,
+   "precision": 0.7333,
+   "recall": 0.2683,
+   "tp": 11
+  },
+  "comparison": {
+   "recall_ratio": 3.7272,
+   "sentinel_at_least_2x_tools": true,
+   "sentinel_at_least_3x_tools": true,
+   "sentinel_recall": 1.0,
+   "tools_combined_recall": 0.2683
+  },
+  "fix_scope": "all 8 holdout apps across 5 stacks (V01..V14 plus the core stack classes)",
+  "fix_scope_ok": true,
+  "fix_totals": {
+   "all_apps_passed": true,
+   "apps": 8,
+   "critical_high_before": 39,
+   "critical_high_fixed": 39,
+   "new_findings_total": 0,
+   "proof_pass_rate": 1.0,
+   "proof_tests_passed": 39,
+   "proof_tests_total": 39
+  },
+  "overall": {
+   "f1": 0.988,
+   "fn": 0,
+   "fp": 1,
+   "precision": 0.9762,
+   "recall": 1.0,
+   "tp": 41
+  },
+  "stacks": [
+   "nextjs-supabase",
+   "python-flask",
+   "php-laravel",
+   "java-spring",
+   "go-nethttp"
+  ]
+ },
+ "milestone": "S4",
+ "readme_values": {
+  "Fix mode holdout": "39/39 Critical/High fixed, fail-then-pass 39/39 (1.00), 0 new findings, 8/8 apps passed",
+  "S4 fix coverage classes": "21 classes (14 V classes + 7 core classes) (command: python scripts/run_s4_checks.py)",
+  "S4 fix coverage stacks": "5 stacks, 8/8 apps passed (command: python bench/run_holdout.py)",
+  "S4 fix mode source": "python bench/run_holdout.py -> results/vibebench_holdout.json",
+  "S4 frozen rules": "0 detection files changed after v11-rules-frozen (command: python scripts/run_s4_checks.py)",
+  "S4 gate timing 8-app bench": "0.325 s (under 10.0 s) (command: python scripts/run_s4_checks.py; gate: python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>)",
+  "S4 proof fixtures per class": "21/21 class fixtures fail before and pass after (command: python scripts/run_s4_checks.py)",
+  "S4 proof tests per fix": "39/39 proof tests passed (1.00), 0 unproven fixes (command: python bench/run_holdout.py)"
+ },
+ "targets": {
+  "fix_coverage_all_14_v_classes": {
+   "passed": true,
+   "value": [
+    14,
+    14
+   ]
+  },
+  "fix_coverage_all_7_core_classes": {
+   "passed": true,
+   "value": [
+    7,
+    7
+   ]
+  },
+  "fix_mode_all_8_apps_across_5_stacks": {
+   "passed": true,
+   "value": [
+    8,
+    39,
+    39
+   ]
+  },
+  "fix_scope_only_flagged_file_and_no_test_deleted": {
+   "passed": true,
+   "value": true
+  },
+  "frozen_rules_no_detection_change_after_tag": {
+   "passed": true,
+   "value": []
+  },
+  "gate_seconds_under_10": {
+   "passed": true,
+   "value": 0.325
+  },
+  "holdout_precision_min_0.9706": {
+   "passed": true,
+   "value": 0.9762
+  },
+  "holdout_recall_min_1.0": {
+   "passed": true,
+   "value": 1.0
+  },
+  "no_unproven_fix": {
+   "passed": true,
+   "value": {
+    "guard_tests": [
+     "test_fix_ignores_proof_result_that_did_not_run",
+     "test_fix_never_marks_fixed_when_proof_cannot_run"
+    ],
+    "unproven": 0
+   }
+  },
+  "proof_fixture_per_class_21": {
+   "passed": true,
+   "value": [
+    21,
+    21
+   ]
+  },
+  "proof_present_per_critical_high_fix": {
+   "passed": true,
+   "value": [
+    39,
+    39
+   ]
+  },
+  "sentinel_3x_comparison_min_3.73": {
+   "passed": true,
+   "value": 3.73
+  }
+ },
+ "unit_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 218
+ },
+ "unproven_fix_guard": {
+  "guard_tests": [
+   "test_fix_ignores_proof_result_that_did_not_run",
+   "test_fix_never_marks_fixed_when_proof_cannot_run"
+  ],
+  "keeps_finding_open_when_proof_not_run": true,
+  "test_file": "tests/test_s4_fix_coverage.py"
+ },
+ "validation_tests": {
+  "exit": 0,
+  "ok": true,
+  "ran": 18
+ }
+}

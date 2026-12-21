@@ -246,7 +246,7 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 - Clean look-alike files: 0 findings; bench/corpus and bench/vibe unchanged (sha256 manifests in bench/stacks).
 - Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 11 TP, 4 FP, 30 FN; precision 0.73, recall 0.27. SENTINEL recall is 3.73x the combined tool recall (target >= 3x).
 - Per tool recall: semgrep 0.17, gitleaks 0.00, osv-scanner 0.10, trufflehog 0.00; precisions 0.64, 0.00, 1.00, 0.00.
-- Fix mode on M4 apps: 31/31 Critical/High fixed, fail-then-pass 31/31, 0 new findings, 4/4 apps passed.
+- Fix mode on all 8 holdout apps: 39/39 Critical/High fixed, fail-then-pass 39/39, 0 new findings, 8/8 apps passed (command: `python bench/run_holdout.py`).
 
 **Baseline before S3 (`results/s3_baseline_*`: M4 holdout before the stack apps existed)**
 
@@ -254,3 +254,15 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 - Combined free tools: 4 TP, 0 FP, 29 FN; precision 1.00, recall 0.12; SENTINEL recall 8.25x combined.
 - Read `results/s3_checks.json` for the per-stack target checks and gate timings.
 <!-- S3-HOLDOUT-END -->
+
+<!-- S4-PROOF-START -->
+**After S4 (proof and fix; `results/s4_checks.json`, `results/s4_gate_timing.json` from `python scripts/run_s4_checks.py`)**
+
+- Fix coverage: 21 classes (14 V classes V01..V14 on Next.js + Supabase and 7 core classes where they occur on the stack apps) across 5 stacks and 8 apps.
+- Fix mode on all 8 holdout apps: 39/39 Critical/High fixed, fail-then-pass 39/39, 0 new findings, 8/8 apps passed (command `python bench/run_holdout.py`).
+- Proof fixtures: 21/21 class fixtures fail before the fix and pass after it (command `python scripts/run_s4_checks.py`).
+- Unproven-fix guard: proof not run or failed keeps the finding open and logs why; guard tests: test_fix_ignores_proof_result_that_did_not_run, test_fix_never_marks_fixed_when_proof_cannot_run (command `python -m unittest tests.test_s4_fix_coverage`).
+- Gate timing on the 8-app bench: 0.325 s (under 10.0 s; command `python scripts/run_s4_checks.py`, gate command `python -m sentinel gate <staged 8-app bench copy of bench/vibe/holdout/apps + bench/stacks/apps>`).
+- Frozen rules: 0 detection files changed after `v11-rules-frozen` (tag found: True; command `python scripts/run_s4_checks.py`).
+- Holdout unchanged: 41 TP, 1 FP, 0 FN; precision 0.98, recall 1.00; combined tools 11 TP, 4 FP, 30 FN; SENTINEL 3.73x combined (command `python bench/run_holdout.py`).
+<!-- S4-PROOF-END -->

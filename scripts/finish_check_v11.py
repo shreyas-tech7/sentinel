@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SENTINEL v11 finish check, S2 + S3 scope.
+"""SENTINEL v11 finish check, S2 + S3 + S4 scope.
 
 S2 scope:
   1. holdout recall >= 0.90 and precision >= 0.95 (results/vibebench_holdout.json)
@@ -25,7 +25,18 @@ S3 scope:
   12. a live `sentinel gate` verdict on the S3 stack apps takes under 10 seconds
   13. README stack numbers and per-stack lines equal the result JSON
 
-Not in S2/S3 scope (reported as SKIP, not failures):
+S4 scope:
+  14. fix coverage per class: all 14 V classes V01..V14 and all 7 core classes
+      have a fixer in both fix modes and a failing-before/passing-after proof
+  15. proof present per fix and no unproven fix: every Critical/High fix on all
+      8 apps has a proof test that ran and passed; proof-not-run guard test exists
+  16. gate timing on the 8-app bench is under 10.0 seconds (results/s4_gate_timing.json)
+  17. frozen-rules check: 0 detection files changed after v11-rules-frozen
+      (current sha256 matches the frozen manifest, and git diff is empty when the tag exists)
+  18. README and BENCHMARKS S4 values equal results/s4_checks.json and match the
+      command that made each number
+
+Not in S2/S3/S4 scope (reported as SKIP, not failures):
   - cross-family judge dispatch (.github/workflows/judge.yml in TITAN-Runner;
     needs a provider key the owner has not added)
   - V1 / Track T and later milestone checks
@@ -47,6 +58,11 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 STACKS = ROOT / "bench" / "stacks"
 TOOLS = ("semgrep", "gitleaks", "osv", "trufflehog")
+FROZEN_TAG = "v11-rules-frozen"
+DETECTION_PATHS = (
+    "sentinel/rules", "sentinel/taint.py", "sentinel/vibe",
+    "sentinel/scanner.py", "sentinel/model.py", "sentinel/data",
+)
 failures: list[str] = []
 
 
@@ -141,6 +157,64 @@ def check_readme_s3(vibe: dict) -> tuple[bool, str]:
     return not bad, ("; ".join(bad) if bad else f"{len(expected)} README stack values match JSON and headline names apps/labels/stacks")
 
 
+def check_readme_s4(s4_checks: dict) -> tuple[bool, str]:
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    lines: dict[str, str] = {}
+    for line in text.splitlines():
+        m = re.match(r"^- ([^:]+): (.*)$", line)
+        if m:
+            lines.setdefault(m.group(1), m.group(2))
+    expected = s4_checks.get("readme_values", {})
+    bad = []
+    for key, want in expected.items():
+        got = lines.get(key)
+        if got != want:
+            bad.append(f"{key!r} README={got!r} JSON={want!r}")
+    bench = (ROOT / "BENCHMARKS.md").read_text(encoding="utf-8")
+    if "<!-- S4-PROOF-START -->" not in bench or "<!-- S4-PROOF-END -->" not in bench:
+        bad.append("BENCHMARKS.md missing S4 markers")
+    else:
+        block = bench.split("<!-- S4-PROOF-START -->", 1)[1].split("<!-- S4-PROOF-END -->", 1)[0]
+        fx = s4_checks["holdout"]["fix_totals"]
+        timing = s4_checks["gate"]
+        needs = [
+            f"{fx['critical_high_fixed']}/{fx['critical_high_before']} Critical/High fixed",
+            f"{fx['proof_tests_passed']}/{fx['proof_tests_total']}",
+            f"{timing['seconds']:.3f} s",
+            f"{len(s4_checks['fix_coverage']['classes'])} classes",
+            f"0 detection files changed after `{FROZEN_TAG}`",
+            "python scripts/run_s4_checks.py",
+            "python bench/run_holdout.py",
+        ]
+        for needle in needs:
+            if needle not in block:
+                bad.append(f"BENCHMARKS S4 block missing {needle!r}")
+    return not bad, ("; ".join(bad) if bad else f"{len(expected)} README S4 values and BENCHMARKS S4 block match JSON")
+
+
+def check_frozen_rules(s4_checks: dict) -> tuple[bool, str]:
+    manifest = load(RESULTS / "s4_frozen_rules.json")
+    files = manifest.get("files", {})
+    bad = []
+    for rel, digest in files.items():
+        p = ROOT / rel
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != digest:
+            bad.append(rel)
+    tag = subprocess.run(["git", "rev-parse", "--verify", "refs/tags/" + FROZEN_TAG],
+                         cwd=ROOT, capture_output=True, text=True)
+    changed: list[str] = []
+    tag_present = tag.returncode == 0
+    if tag_present:
+        diff = subprocess.run(["git", "diff", "--name-only", FROZEN_TAG, "--", *DETECTION_PATHS],
+                              cwd=ROOT, capture_output=True, text=True)
+        changed = sorted(ln for ln in diff.stdout.splitlines() if ln.strip())
+    fr = s4_checks.get("frozen_rules", {})
+    ok = (not bad and not changed and bool(fr.get("passed")) and fr.get("changed_after_tag") == []
+          and fr.get("matches_manifest") and len(files) > 0)
+    return ok, (f"{len(files)} detection files checked, bad_manifest={bad}, changed_after_tag={changed}, "
+                f"tag_present={tag_present}, json_changed={fr.get('changed_after_tag')}")
+
+
 def main() -> int:
     s2_paths = [RESULTS / "vibebench_holdout.json", RESULTS / "headtohead_holdout.json",
                 RESULTS / "s2_baseline_vibebench_holdout.json", RESULTS / "s2_baseline_headtohead_holdout.json"]
@@ -148,7 +222,8 @@ def main() -> int:
                 RESULTS / "s3_baseline_vibebench.json", RESULTS / "s3_after_vibebench_holdout.json",
                 RESULTS / "s3_after_headtohead_holdout.json", RESULTS / "s3_after_vibebench.json",
                 RESULTS / "s3_checks.json"]
-    missing = [p.name for p in s2_paths + s3_paths if not p.exists()]
+    s4_paths = [RESULTS / "s4_checks.json", RESULTS / "s4_gate_timing.json", RESULTS / "s4_frozen_rules.json"]
+    missing = [p.name for p in s2_paths + s3_paths + s4_paths if not p.exists()]
     if missing:
         report("v11 result JSON files exist", False, f"missing: {', '.join(missing)}")
         print("finish_check_v11: FAILED")
@@ -161,6 +236,8 @@ def main() -> int:
     s3_base_dev = load(RESULTS / "s3_baseline_vibebench.json")
     s3_after_dev = load(RESULTS / "s3_after_vibebench.json")
     s3_checks = load(RESULTS / "s3_checks.json")
+    s4_checks = load(RESULTS / "s4_checks.json")
+    s4_timing = load(RESULTS / "s4_gate_timing.json")
 
     # ── S2 scope ────────────────────────────────────────────────────────
     o = vibe["sentinel"]["apps"]["overall"]
@@ -185,7 +262,7 @@ def main() -> int:
     report("fix mode proof test for every Critical/High fix, 0 new findings", fix_ok,
            f"{fx['critical_high_fixed']}/{fx['critical_high_before']} Critical/High fixed, "
            f"proof {fx['proof_tests_passed']}/{fx['proof_tests_total']} ({fx['proof_pass_rate']:.2f}), "
-           f"new {fx['new_findings_total']}, M4 apps {fx['apps']}/{fx['apps']}")
+           f"new {fx['new_findings_total']}, holdout apps {fx['apps']}/{fx['apps']}")
 
     bo = base_vibe["sentinel"]["apps"]["overall"]
     improved = o["recall"] >= bo["recall"] and o["fn"] <= bo["fn"] and o["tp"] >= bo["tp"]
@@ -308,6 +385,71 @@ def main() -> int:
     ok_r, detail_r = check_readme_s3(vibe)
     report("S3 README stack numbers equal result JSON", ok_r, detail_r)
 
+    # ── S4 scope ────────────────────────────────────────────────────────
+    cov = s4_checks.get("fix_coverage", {})
+    classes = cov.get("classes", [])
+    v_classes = [c for c in classes if c.get("kind") == "vibe"]
+    core_classes = [c for c in classes if c.get("kind") == "core"]
+    coverage_ok = (
+        len(v_classes) == 14 and len(core_classes) == 7
+        and all(c.get("fixer_skill") and c.get("fixer_cli") and c.get("proof_test") for c in classes)
+    )
+    observed_stacks = {s for c in classes for s in c.get("observed_stacks", [])}
+    report("S4 fix coverage per class across the 5 stacks (14 V + 7 core)", coverage_ok,
+           f"classes={len(classes)} (vibe={len(v_classes)}, core={len(core_classes)}); "
+           f"observed fix stacks={sorted(observed_stacks)}; "
+           f"missing_fixers={[c['class'] for c in classes if not (c.get('fixer_skill') and c.get('fixer_cli'))]}")
+
+    pf = cov.get("proof_per_fix", {})
+    fix_entries = [fx_item for info in vibe["fix"]["apps"].values() for fx_item in info.get("fixes", [])]
+    all_proof = (len(fix_entries) == pf.get("total") == pf.get("proven") == 39
+                 and all(f.get("proof_test", {}).get("ran") and f.get("proof_test", {}).get("pass")
+                         for f in fix_entries))
+    report("S4 proof present per Critical/High fix", all_proof and pf.get("unproven") == 0,
+           f"fix entries={len(fix_entries)}, proven={pf.get('proven')}/{pf.get('total')}, "
+           f"unproven={pf.get('unproven')}, apps={vibe['fix']['totals']['apps']}/8")
+
+    guard = s4_checks.get("unproven_fix_guard", {})
+    guard_tests = guard.get("guard_tests", [])
+    test_src = (ROOT / "tests" / "test_s4_fix_coverage.py").read_text(encoding="utf-8")
+    guard_ok = (
+        len(guard_tests) >= 2 and guard.get("keeps_finding_open_when_proof_not_run")
+        and all(name in test_src for name in guard_tests)
+        and s4_checks.get("holdout", {}).get("fix_scope_ok", False)
+    )
+    report("S4 no unproven fix: proof not run keeps finding open", guard_ok,
+           f"guard_tests={guard_tests}; scope_ok={s4_checks.get('holdout', {}).get('fix_scope_ok')}; "
+           f"test_file={guard.get('test_file')}")
+
+    live_started = time.monotonic()
+    live = subprocess.run([sys.executable, "-m", "sentinel", "gate", "bench"], cwd=ROOT,
+                          capture_output=True, text=True, timeout=120)
+    live_seconds = round(time.monotonic() - live_started, 3)
+    gate_ok = (
+        s4_timing.get("seconds", 99.0) < 10.0
+        and s4_timing.get("max_seconds", 99.0) < 10.0
+        and bool(s4_timing.get("under_10_seconds"))
+        and bool(s4_timing.get("command"))
+        and s4_checks.get("gate", {}).get("seconds") == s4_timing.get("seconds")
+        and live.returncode in (0, 1) and live_seconds < 10.0
+    )
+    report("S4 gate seconds under 10.0 on the 8-app bench", gate_ok,
+           f"recorded 8-app gate {s4_timing.get('seconds')}s (max {s4_timing.get('max_seconds')}s) "
+           f"command={s4_timing.get('command')!r}; live gate bench {live_seconds}s exit {live.returncode}")
+
+    frozen_ok, frozen_detail = check_frozen_rules(s4_checks)
+    report(f"S4 frozen rules: no detection file changed after {FROZEN_TAG}", frozen_ok, frozen_detail)
+
+    readme_s4_ok, readme_s4_detail = check_readme_s4(s4_checks)
+    report("S4 README and BENCHMARKS values equal result JSON with commands", readme_s4_ok, readme_s4_detail)
+
+    bad_s4 = [k for k, v in s4_checks.get("targets", {}).items() if not v.get("passed")]
+    report("S4 checks JSON targets all passed", not bad_s4 and s4_checks["unit_tests"]["ok"]
+           and s4_checks["validation_tests"]["ok"],
+           f"targets={len(s4_checks.get('targets', {}))}, failed={bad_s4}; "
+           f"unit {s4_checks['unit_tests']['ran']} ok={s4_checks['unit_tests']['ok']}, "
+           f"validation {s4_checks['validation_tests']['ran']} ok={s4_checks['validation_tests']['ok']}")
+
     checks = subprocess.run([sys.executable, "scripts/finish_check.py"], cwd=ROOT,
                             capture_output=True, text=True, timeout=900)
     tail = [ln for ln in (checks.stdout or "").strip().splitlines() if ln.startswith("[")]
@@ -315,12 +457,12 @@ def main() -> int:
            f"exit {checks.returncode}; " + ("; ".join(tail[-3:]) if tail else (checks.stderr or "").strip()[-200:]))
 
     print("[SKIP] cross-family judge: .github/workflows/judge.yml in TITAN-Runner needs a provider key (owner has not added one)")
-    print("[SKIP] V1 / Track T checks: not in S2/S3 scope")
+    print("[SKIP] V1 / Track T checks: not in S2/S3/S4 scope")
 
     if failures:
         print(f"finish_check_v11: FAILED ({len(failures)} check(s): {', '.join(failures)})")
         return 1
-    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 scope)")
+    print("finish_check_v11: ALL v11 CHECKS PASSED (S2 + S3 + S4 scope)")
     return 0
 
 
