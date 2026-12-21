@@ -4,17 +4,17 @@
   "root": "bench/s5_blind/apps",
   "include": [],
   "stats": {
-    "files_scanned": 32,
-    "lines_scanned": 394,
-    "findings": 26,
+    "files_scanned": 38,
+    "lines_scanned": 479,
+    "findings": 28,
     "skipped": [],
-    "duration_seconds": 0.028,
+    "duration_seconds": 0.029,
     "scanner_version": "4.1.0"
   },
   "findings_by_class": {
-    "sql_injection": 4,
+    "sql_injection": 5,
     "insecure_deserialization": 1,
-    "command_injection": 1,
+    "command_injection": 2,
     "vibe_auth_missing": 2,
     "vibe_idor": 2,
     "vibe_mass_assign": 2,
@@ -59,6 +59,18 @@
       "confidence": "firm",
       "file": "s5-go-01/main.go",
       "line": 22,
+      "message": "SQL/NoSQL injection: unparameterized query built from attacker-controlled data (query text built from attacker-controlled data)",
+      "snippet": "rows, err := db.Query(query)",
+      "language": "go"
+    },
+    {
+      "rule_id": "SENT-INJ-01/SQLI",
+      "vuln_class": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "confidence": "firm",
+      "file": "s5-go-02/berths.go",
+      "line": 14,
       "message": "SQL/NoSQL injection: unparameterized query built from attacker-controlled data (query text built from attacker-controlled data)",
       "snippet": "rows, err := db.Query(query)",
       "language": "go"
@@ -337,6 +349,18 @@
       "line": 9,
       "message": "SQL/NoSQL injection: unparameterized query built from attacker-controlled data (query text built from attacker-controlled data)",
       "snippet": "$rows = DB::select(\"SELECT id, subject FROM tickets WHERE subject LIKE '%$query%'\");",
+      "language": "php"
+    },
+    {
+      "rule_id": "SENT-INJ-01/CMDI",
+      "vuln_class": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "critical",
+      "confidence": "firm",
+      "file": "s5-php-02/routes/api.php",
+      "line": 8,
+      "message": "Command injection: shell command built from attacker-controlled data (shell command assembled from attacker-controlled data)",
+      "snippet": "$output = shell_exec('ping -c 1 ' . $host);",
       "language": "php"
     }
   ]

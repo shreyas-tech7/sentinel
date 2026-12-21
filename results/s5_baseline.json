@@ -1,30 +1,30 @@
 {
  "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
- "generated": "2026-12-21T06:52:18Z",
+ "generated": "2026-12-21T07:13:10Z",
  "labels_path": "bench/s5_blind/labels/labels.json",
- "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
+ "labels_sha256": "151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248",
  "milestone": "S5",
  "raw_scan": "results/s5_baseline_raw.json",
  "raw_stats": {
-  "duration_seconds": 0.027,
-  "files_scanned": 32,
-  "findings": 26,
-  "lines_scanned": 394,
+  "duration_seconds": 0.036,
+  "files_scanned": 38,
+  "findings": 28,
+  "lines_scanned": 479,
   "scanner_version": "4.1.0",
   "skipped": []
  },
  "scan_meta": {
   "command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
   "exit": 0,
-  "finished_utc": "2026-12-21T06:31:22Z",
+  "finished_utc": "2026-12-21T07:08:54Z",
   "labels_opened_before_scan": false,
   "labels_path": "bench/s5_blind/labels/labels.json",
   "labels_present_before_scan": false,
-  "started_utc": "2026-12-21T06:31:21Z"
+  "started_utc": "2026-12-21T07:08:53Z"
  },
  "score": {
   "false_positives": [],
-  "labels": 26,
+  "labels": 28,
   "misses": [],
   "overall": {
    "f1": 1.0,
@@ -32,7 +32,7 @@
    "fp": 0,
    "precision": 1.0,
    "recall": 1.0,
-   "tp": 26
+   "tp": 28
   },
   "per_app": {
    "s5-dj-01": {
@@ -52,6 +52,14 @@
     "tp": 1
    },
    "s5-go-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-go-02": {
     "f1": 1.0,
     "fn": 0,
     "fp": 0,
@@ -92,6 +100,14 @@
     "tp": 10
    },
    "s5-php-01": {
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 1
+   },
+   "s5-php-02": {
     "f1": 1.0,
     "fn": 0,
     "fp": 0,
@@ -231,10 +247,10 @@
     "f1": 1.0,
     "fn": 0,
     "fp": 0,
-    "n": 1,
+    "n": 2,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 1
+    "tp": 2
    },
    "hardcoded_secrets": {
     "f1": 0.0,
@@ -267,10 +283,10 @@
     "f1": 1.0,
     "fn": 0,
     "fp": 0,
-    "n": 4,
+    "n": 5,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 4
+    "tp": 5
    },
    "ssrf": {
     "f1": 0.0,
@@ -298,7 +314,7 @@
     "fp": 0,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 1
+    "tp": 2
    },
    "nextjs-supabase": {
     "f1": 1.0,
@@ -322,7 +338,7 @@
     "fp": 0,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 1
+    "tp": 2
    },
    "python-django": {
     "f1": 1.0,
@@ -333,6 +349,6 @@
     "tp": 2
    }
   },
-  "predictions": 26
+  "predictions": 28
  }
 }

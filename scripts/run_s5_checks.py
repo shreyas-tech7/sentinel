@@ -2,7 +2,7 @@
 """Run the S5 blind holdout checks and write the S5 result JSON files.
 
 Inputs:
-  bench/s5_blind/apps                       8 new blind apps across 5 stacks
+  bench/s5_blind/apps                       10 new blind apps across 5 stacks, 2 apps per stack
   bench/s5_blind/labels/labels.json         labels written after the baseline scan
   results/s5_baseline_raw.json              official blind baseline scan JSON
   results/s5_baseline_meta.json             baseline command and timestamps
@@ -324,6 +324,8 @@ def update_release_notes(payload: dict) -> None:
     s4 = payload["s4"]
     s2 = payload["s2"]
     label_hash = blind["labels_sha256"]
+    per_stack = payload["meta"]["stack_counts"]
+    per_stack_text = ", ".join(f"{sid} {n}" for sid, n in per_stack.items())
     rows = []
     for app in payload["meta"]["app_ids"]:
         sid = payload["meta"]["app_stacks"][app]
@@ -343,10 +345,11 @@ def update_release_notes(payload: dict) -> None:
         "- Holdout coverage for 5 stacks, including stack apps and clean look-alikes. Rules froze at tag `v11-rules-frozen`.",
         "- Proof and fix coverage for 14 V classes and 7 core classes, with a fail-then-pass proof test for every Critical/High fix.",
         "- Fix safety guard: a finding stays open and logs why when its proof cannot run.",
-        "- A new 8-app S5 blind holdout across 5 stacks, with labels written after the baseline blind scan finished.",
+        f"- A new {payload['meta']['apps']}-app S5 blind holdout across {payload['meta']['stacks']} stacks, with 2 apps per stack and labels written after the baseline blind scan finished.",
         "",
         "## S5 blind holdout",
         "",
+        f"Stack shape: {payload['meta']['apps']} apps across {payload['meta']['stacks']} stacks, {min(payload['meta']['stack_counts'].values())} apps per stack minimum ({per_stack_text}). Command: `python scripts/run_s5_checks.py`.",
         f"Labels file: `{LABELS_REL}`. SHA256: `{label_hash}`.",
         "",
         f"Command: `python scripts/run_s5_checks.py`. Baseline scan command: `{blind['baseline_scan_command']}`. After scan command: `{payload['after']['command']}`.",
@@ -381,7 +384,7 @@ def update_release_notes(payload: dict) -> None:
         "",
         "- Fix mode auto-fixes Critical and High findings only. Medium V03, V11 and V13 fixers exist and have proof tests.",
         "- Rules are frozen at `v11-rules-frozen`. This release does not change detection rules.",
-        "- The S5 blind holdout has 26 planted labels on 8 apps across 5 stacks. It is a new sample, not a guarantee for every stack or coding style.",
+        f"- The S5 blind holdout has {payload['meta']['labels']} planted labels on {payload['meta']['apps']} apps across {payload['meta']['stacks']} stacks, 2 apps per stack. It is a new sample, not a guarantee for every stack or coding style.",
         "- No paid API is used and the scanner makes no network call at scan time.",
         "- The hostile judge uses the same model family because no cross-family provider key is available.",
         "- Labels in `bench/s5_blind/apps` are deliberate vulnerable test data. Do not deploy these apps.",
@@ -532,9 +535,18 @@ def main() -> int:
 
     new_stacks = [sid for sid in labels["stacks"] if sid not in OLD_STACKS]
     app_stacks = {app: sid for sid, apps in labels["stacks"].items() for app in apps}
+    per_stack = {sid: len(apps) for sid, apps in labels["stacks"].items()}
+    per_stack_text = ", ".join(f"{sid} {n}" for sid, n in per_stack.items())
+    per_stack_ok = (
+        len(per_stack) >= 5 and all(n >= 2 for n in per_stack.values())
+        and sum(per_stack.values()) == len(labels["apps"])
+    )
     targets = {
-        "blind_holdout_8_apps": {"value": len(labels["apps"]), "passed": len(labels["apps"]) == 8},
+        "blind_holdout_10_apps": {"value": len(labels["apps"]), "passed": len(labels["apps"]) == 10},
         "blind_holdout_stacks_min_5": {"value": len(labels["stacks"]), "passed": len(labels["stacks"]) >= 5},
+        "blind_holdout_at_least_2_apps_per_stack": {
+            "value": per_stack, "passed": per_stack_ok,
+        },
         "blind_holdout_new_stacks_min_2": {"value": new_stacks, "passed": len(new_stacks) >= 2},
         "blind_holdout_recall_min_0.90": {"value": sb["recall"], "passed": sb["recall"] >= 0.90},
         "blind_holdout_precision_min_0.95": {"value": sb["precision"], "passed": sb["precision"] >= 0.95},
@@ -548,7 +560,7 @@ def main() -> int:
             and baseline_meta.get("labels_opened_before_scan") is False
             and baseline_raw.get("stats", {}).get("files_scanned", 0) > 0,
         },
-        "clean_lookalikes_zero_findings": {"value": len(clean_hits), "passed": not clean_hits and len(clean) >= 8},
+        "clean_lookalikes_zero_findings": {"value": len(clean_hits), "passed": not clean_hits and len(clean) >= 10},
         "blind_holdout_gate_under_10_seconds": {"value": gsec, "passed": gate["under_10_seconds"]},
         "frozen_rules_no_detection_change_after_tag": {"value": frozen["changed_after_tag"], "passed": frozen["passed"]},
     }
@@ -556,6 +568,7 @@ def main() -> int:
     readme_values = {
         "S5 blind holdout apps": f"{len(labels['apps'])} (command: python scripts/run_s5_checks.py)",
         "S5 blind holdout stacks": f"{len(labels['stacks'])} ({', '.join(labels['stacks'])}) (command: python scripts/run_s5_checks.py)",
+        "S5 blind holdout apps per stack": f"{min(per_stack.values())} apps per stack minimum ({per_stack_text}) (command: python scripts/run_s5_checks.py)",
         "S5 blind holdout new stacks": f"{', '.join(new_stacks)} (command: python scripts/run_s5_checks.py)",
         "S5 blind holdout labels": f"{len(truth)} (command: python scripts/run_s5_checks.py)",
         "S5 blind holdout label sha256": f"{label_hash} (command: sha256sum {LABELS_REL})",
@@ -581,7 +594,7 @@ def main() -> int:
         "<!-- S5-BLIND-START -->",
         "**After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**",
         "",
-        f"- Blind holdout: {len(labels['apps'])} new apps, {len(labels['stacks'])} stacks ({', '.join(labels['stacks'])}), {len(truth)} labels. New stacks: {', '.join(new_stacks)}.",
+        f"- Blind holdout: {len(labels['apps'])} new apps, {len(labels['stacks'])} stacks ({', '.join(labels['stacks'])}), {min(per_stack.values())} apps per stack minimum ({per_stack_text}), {len(truth)} labels. New stacks: {', '.join(new_stacks)} (command: python scripts/run_s5_checks.py).",
         f"- Labels SHA256: `{label_hash}`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `{baseline_meta['command']}`. After scan command: `{after_meta['command']}`.",
         f"- SENTINEL after: {sb['tp']} TP, {sb['fp']} FP, {sb['fn']} FN; precision {fmt4(sb['precision'])}, recall {fmt4(sb['recall'])}, F1 {fmt4(sb['f1'])} (command `python scripts/run_s5_checks.py`).",
         f"- SENTINEL baseline: {baseline_score['overall']['tp']} TP, {baseline_score['overall']['fp']} FP, {baseline_score['overall']['fn']} FN; precision {fmt4(baseline_score['overall']['precision'])}, recall {fmt4(baseline_score['overall']['recall'])}.",
@@ -606,6 +619,7 @@ def main() -> int:
             "labels": len(truth),
             "stacks": len(labels["stacks"]),
             "stack_ids": list(labels["stacks"]),
+            "stack_counts": per_stack,
             "new_stacks": new_stacks,
             "clean_lookalikes": len(clean),
         },

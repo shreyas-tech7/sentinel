@@ -28,12 +28,15 @@ class S5BlindHoldoutTests(unittest.TestCase):
         self.tools = load(RESULTS / "s5_tools.json")
         self.base_meta = load(RESULTS / "s5_baseline_meta.json")
 
-    def test_blind_holdout_has_8_apps_5_stacks_and_2_new_stacks(self) -> None:
-        self.assertEqual(self.s5["meta"]["apps"], 8)
-        self.assertEqual(len(self.labels["apps"]), 8)
-        self.assertEqual(len(set(self.labels["apps"])), 8)
+    def test_blind_holdout_has_10_apps_5_stacks_2_per_stack_and_2_new_stacks(self) -> None:
+        self.assertEqual(self.s5["meta"]["apps"], 10)
+        self.assertEqual(len(self.labels["apps"]), 10)
+        self.assertEqual(len(set(self.labels["apps"])), 10)
         self.assertGreaterEqual(self.s5["meta"]["stacks"], 5)
-        self.assertEqual(sum(len(v) for v in self.labels["stacks"].values()), 8)
+        self.assertEqual(sum(len(v) for v in self.labels["stacks"].values()), 10)
+        self.assertGreaterEqual(len(self.labels["stacks"]), 5)
+        self.assertTrue(all(len(v) >= 2 for v in self.labels["stacks"].values()))
+        self.assertEqual(self.s5["meta"]["stack_counts"], {k: len(v) for k, v in self.labels["stacks"].items()})
         self.assertGreaterEqual(len(self.s5["meta"]["new_stacks"]), 2)
         self.assertTrue(set(self.s5["meta"]["new_stacks"]).isdisjoint(OLD_STACKS))
         for app in self.labels["apps"]:
@@ -41,8 +44,8 @@ class S5BlindHoldoutTests(unittest.TestCase):
             self.assertTrue(any((BLIND / "apps" / app).rglob("*")), app)
 
     def test_labels_are_critical_high_and_have_clean_lookalikes(self) -> None:
-        self.assertEqual(len(self.labels["labels"]), 26)
-        self.assertGreaterEqual(len(self.labels["clean_lookalikes"]), 8)
+        self.assertEqual(len(self.labels["labels"]), 28)
+        self.assertGreaterEqual(len(self.labels["clean_lookalikes"]), 10)
         for rel in self.labels["clean_lookalikes"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
         for item in self.labels["labels"]:
@@ -84,6 +87,7 @@ class S5BlindHoldoutTests(unittest.TestCase):
         self.assertEqual(sum(v["fp"] for v in self.after["score"]["per_stack"].values()), sa["fp"])
         self.assertEqual(sum(v["fn"] for v in self.after["score"]["per_stack"].values()), sa["fn"])
         self.assertEqual(sb["tp"] + sb["fn"], len(self.labels["labels"]))
+        self.assertEqual(sb, sa)
         self.assertEqual(self.after["score"]["false_positives"], [])
         self.assertEqual(self.after["score"]["misses"], [])
         self.assertEqual(self.s5["clean_lookalike_hits"], [])
@@ -139,6 +143,7 @@ class S5BlindHoldoutTests(unittest.TestCase):
         block = bench.split("<!-- S5-BLIND-START -->", 1)[1].split("<!-- S5-BLIND-END -->", 1)[0]
         self.assertIn(self.s5["blind"]["labels_sha256"], block)
         self.assertIn("python scripts/run_s5_checks.py", block)
+        self.assertIn("2 apps per stack", block)
         self.assertIn(self.s5["blind"]["baseline_scan_command"], block)
         self.assertIn("0 detection files changed after `v11-rules-frozen`", block)
         self.assertIn("0 findings", block)
@@ -147,6 +152,8 @@ class S5BlindHoldoutTests(unittest.TestCase):
                         "Gate time", "Known limits", "Upgrade steps"):
             self.assertIn("## " + heading, release)
         self.assertIn(self.s5["blind"]["labels_sha256"], release)
+        self.assertIn("2 apps per stack", release)
+        self.assertIn(f"{self.s5['meta']['apps']}-app S5 blind holdout", release)
         self.assertIn(self.s5["blind"]["baseline_scan_command"], release)
         self.assertIn(self.after["command"], release)
         for app in self.labels["apps"]:

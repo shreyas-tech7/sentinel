@@ -37,17 +37,19 @@ S4 scope:
       command that made each number
 
 S5 scope:
-  19. new blind holdout has 8 apps, at least 5 stacks and at least 2 stacks not in
-      the current bench; labels live in bench/s5_blind/labels and labels are
-      written after the baseline blind scan finishes
+  19. new blind holdout has 10 apps across at least 5 stacks and at least 2
+      stacks not in the current bench; every stack has at least 2 apps; labels
+      live in bench/s5_blind/labels and labels are written after the baseline
+      blind scan finishes
   20. label SHA256 is recorded in results/s5_blind.json and matches the labels
       file and the baseline/after result JSON
   21. baseline scan ran before the labels existed; baseline and after JSON exist
-      with the command that made each; recall >= 0.90 and precision >= 0.95
+      with the command that made each; baseline equals after because rules are
+      frozen; recall >= 0.90 and precision >= 0.95
   22. clean look-alike files have zero findings; per-app and per-stack scores
       exist and sum to the overall score
   23. combined free tools (semgrep + gitleaks + osv-scanner + trufflehog) run on
-      the same blind holdout; SENTINEL recall is at least 3x their combined recall
+      the same 10-app blind holdout; SENTINEL recall is at least 3x their combined recall
   24. live gate on the blind holdout apps takes under 10 seconds
   25. frozen-rules check: 0 detection files changed after v11-rules-frozen
   26. README, BENCHMARKS and docs/RELEASE-v11.md values equal the S5 JSON and
@@ -232,6 +234,8 @@ def check_readme_s5(s5: dict) -> tuple[bool, str]:
         cb = s5["tools"]["combined"]["overall"]
         comp = s5["comparison"]
         needs = [
+            f"{s5['meta']['apps']} new apps",
+            "2 apps per stack",
             s5["blind"]["labels_sha256"],
             s5["blind"]["baseline_scan_command"],
             s5["after"]["command"],
@@ -257,7 +261,8 @@ def check_readme_s5(s5: dict) -> tuple[bool, str]:
                 bad.append(f"RELEASE-v11 missing section {heading!r}")
         for needle in (s5["blind"]["labels_sha256"], s5["blind"]["baseline_scan_command"],
                        s5["after"]["command"], f"{s5['comparison']['recall_ratio']:.4f}x",
-                       f"{s5['gate']['seconds']:.3f} s", "39/39"):
+                       f"{s5['gate']['seconds']:.3f} s", "39/39", "2 apps per stack",
+                       f"{s5['meta']['apps']}-app S5 blind holdout"):
             if needle not in release:
                 bad.append(f"RELEASE-v11 missing {needle!r}")
         for app in s5["meta"]["app_ids"]:
@@ -536,18 +541,24 @@ def main() -> int:
     # ── S5 scope ────────────────────────────────────────────────────────
     s5m = s5["meta"]
     new_stacks = list(s5m.get("new_stacks", []))
-    labels_ok = (
-        s5m["apps"] == 8 and len(s5_labels["apps"]) == 8 and len(set(s5_labels["apps"])) == 8
+    s5_per_stack = {sid: len(v) for sid, v in s5_labels["stacks"].items()}
+    per_stack_ok = (
+        len(s5_per_stack) >= 5 and all(n >= 2 for n in s5_per_stack.values())
+        and sum(s5_per_stack.values()) == 10
+    )
+    stack_shape_ok = (
+        s5m["apps"] == 10 and len(s5_labels["apps"]) == 10 and len(set(s5_labels["apps"])) == 10
         and s5m["stacks"] >= 5 and len(s5_labels["stacks"]) >= 5
         and len(new_stacks) >= 2 and set(new_stacks).isdisjoint(set(OLD_STACKS))
-        and sum(len(v) for v in s5_labels["stacks"].values()) == 8
         and all((ROOT / "bench" / "s5_blind" / "apps" / app).is_dir() for app in s5_labels["apps"])
         and len(s5_labels["labels"]) == s5m["labels"]
-        and len(s5_labels.get("clean_lookalikes", [])) >= 8
+        and len(s5_labels.get("clean_lookalikes", [])) >= 10
     )
-    report("S5 blind holdout has 8 apps, >= 5 stacks and >= 2 stacks not in the current bench", labels_ok,
+    report("S5 blind holdout has 10 apps, >= 5 stacks and >= 2 stacks not in the current bench", stack_shape_ok,
            f"apps={s5m['apps']}, stacks={s5m['stacks']} {s5m.get('stack_ids')}, new_stacks={new_stacks}, "
            f"labels={s5m['labels']}, clean_lookalikes={s5m.get('clean_lookalikes')}")
+    report("S5 each stack has at least 2 apps", per_stack_ok,
+           f"stack_counts={s5_per_stack}, total={sum(s5_per_stack.values())}")
 
     s5_label_path = ROOT / "bench" / "s5_blind" / "labels" / "labels.json"
     s5_label_hash = hashlib.sha256(s5_label_path.read_bytes()).hexdigest()
@@ -574,12 +585,13 @@ def main() -> int:
     sb = s5_base["score"]["overall"]
     score_ok = (
         sa["recall"] >= 0.90 and sa["precision"] >= 0.95
+        and sb == sa
         and sa["tp"] + sa["fn"] == s5m["labels"] and sb["tp"] + sb["fn"] == s5m["labels"]
         and sum(v["tp"] for v in s5_after["score"]["per_stack"].values()) == sa["tp"]
         and sum(v["fp"] for v in s5_after["score"]["per_stack"].values()) == sa["fp"]
         and sum(v["fn"] for v in s5_after["score"]["per_stack"].values()) == sa["fn"]
     )
-    report("S5 blind holdout recall >= 0.90 and precision >= 0.95", score_ok,
+    report("S5 blind holdout recall >= 0.90, precision >= 0.95 and baseline equals after", score_ok,
            f"baseline TP/FP/FN {sb['tp']}/{sb['fp']}/{sb['fn']} P {sb['precision']:.4f} R {sb['recall']:.4f}; "
            f"after TP/FP/FN {sa['tp']}/{sa['fp']}/{sa['fn']} P {sa['precision']:.4f} R {sa['recall']:.4f} F1 {sa['f1']:.4f}; "
            f"baseline raw={s5['baseline']['raw_scan']}, after raw={s5['after']['raw_scan']}")
@@ -594,7 +606,7 @@ def main() -> int:
         if rel in clean_set:
             raw_clean_hits.append(rel)
     clean_ok = (
-        len(clean_set) >= 8 and not raw_clean_hits and not s5.get("clean_lookalike_hits")
+        len(clean_set) >= 10 and not raw_clean_hits and not s5.get("clean_lookalike_hits")
         and not s5_after["score"].get("false_positives")
     )
     report("S5 clean look-alike files have zero findings", clean_ok,

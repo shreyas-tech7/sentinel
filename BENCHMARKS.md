@@ -270,14 +270,14 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 <!-- S5-BLIND-START -->
 **After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**
 
-- Blind holdout: 8 new apps, 5 stacks (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp), 26 labels. New stacks: node-express, python-django.
-- Labels SHA256: `de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.
-- SENTINEL after: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).
-- SENTINEL baseline: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.
-- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 3 TP, 1 FP, 23 FN; precision 0.7500, recall 0.1154. SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple (target >= 3x).
-- Per tool recall: semgrep 0.1154, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.
-- Gate on the blind holdout apps: 0.270 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).
-- Clean look-alike files: 8 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.
+- Blind holdout: 10 new apps, 5 stacks (go-nethttp, nextjs-supabase, node-express, php-laravel, python-django), 2 apps per stack minimum (go-nethttp 2, nextjs-supabase 2, node-express 2, php-laravel 2, python-django 2), 28 labels. New stacks: node-express, python-django (command: python scripts/run_s5_checks.py).
+- Labels SHA256: `151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.
+- SENTINEL after: 28 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).
+- SENTINEL baseline: 28 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.
+- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 5 TP, 2 FP, 23 FN; precision 0.7143, recall 0.1786. SENTINEL recall is 1.0000 vs combined 0.1786, a 5.5991x multiple (target >= 3x).
+- Per tool recall: semgrep 0.1786, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.
+- Gate on the blind holdout apps: 0.306 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).
+- Clean look-alike files: 10 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.
 
 | App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |
 |---|---|---|---|---|---|---|---|---|
@@ -289,4 +289,6 @@ S3 extends the holdout with four new stack apps (`bench/stacks/apps/s3-01`..`s3-
 | s5-nx-02 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | s5-php-01 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 | s5-go-01 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-php-02 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
+| s5-go-02 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |
 <!-- S5-BLIND-END -->

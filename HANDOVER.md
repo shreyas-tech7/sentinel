@@ -1,23 +1,31 @@
 # HANDOVER.md
 
-## S5 open item (PR #12, branch v11/s5-holdout)
+## S5 Option B update (PR #12, branch v11/s5-holdout)
 
-PR #12 is open. Do not merge until the owner resolves the item below and the hostile judge gives all YES.
+The owner chose Option B for the S5 brief conflict. The blind holdout now has 10 apps across 5 stacks with 2 apps per stack. The prior open item is resolved by D-019.
 
-Hostile judge rounds 1, 2 and 3:
-- Round 1: items 2, 3, 4, 5, 7 YES. Item 1 NO (2 stacks had 1 app and a scratch fixture-shape scan ran before baseline). Item 6 NO (draft release not created yet).
-- Round 1 fixes: created unpublished GitHub draft release 490813257 for tag v11.0.0 targeting main. No tag exists yet. Kept existing V-class tool map plus S3 core rules in the free-tool comparison. Fixed ruff F841. Hosted CI 3/3 green.
-- Round 2: items 2, 3, 4, 5, 6, 7 YES. Item 1 NO: 8 apps across 5 stacks cannot give at least 2 apps per stack because 5 x 2 = 10. The holdout has 8 apps and 5 stacks, with 1 app each in php-laravel and go-nethttp.
-- Round 2 fixes: D-018 draft-release and gate-time text corrected; FOOTGUNS.md and HANDOVER.md open item added; hosted CI 3/3 green.
-- Round 3 (second re-judge): items 2, 3, 4, 5, 6, 7 YES. Item 1 still NO for the same impossible 8-app vs 2-per-stack conflict. PR #12 stays open.
+New apps:
+- `s5-php-02` CrateTrack (php-laravel): planted command injection in `routes/api.php` line 8, clean `SafeCrateController.php` and `config/warehouse.php`.
+- `s5-go-02` HarborLink (go-nethttp): planted SQL injection in `berths.go` line 14, clean `health.go` and `go.mod`.
 
-Exact next step for the owner or a new sub-chat:
-1. Choose one reading of the S5 brief. Option A is to keep the 8-app holdout across 5 stacks with 2 stacks at 1 app, as recorded in ASSUMPTIONS and D-018. Option B is to add 2 apps (one php-laravel, one go-nethttp) for 10 apps total, then regenerate labels, baseline raw scan, baseline/after JSON, tools JSON, README, BENCHMARKS and RELEASE notes. If Option B is chosen, write a new unfreeze decision only if a rule must change. Do not edit detection files unless the owner unfreezes first.
-2. Re-run `python scripts/run_s5_checks.py`, `python scripts/finish_check.py` and `python scripts/finish_check_v11.py`.
-3. Run one fresh hostile judge with only the S5 milestone rubric, the PR diff and the draft report. Merge only when all rubric checks are YES and CI is green under the MERGE RULE.
-4. Never publish the draft release from this run. Draft release 490813257 is unpublished. Tag v11.0.0 does not exist. Publishing later creates it from main.
+Blind proof:
+- Old labels were moved out of the repo while the new apps were written.
+- Baseline scan ran with no labels in reach: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`, 38 files, 479 lines, 28 findings, finished 2026-12-21T07:08:54Z.
+- New labels were added after the scan finished. Labels file: `bench/s5_blind/labels/labels.json`. SHA256: `151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248`. 28 labels (20 V + 8 core), 10 clean look-alikes.
+- Baseline and after: 28 TP, 0 FP, 0 FN, precision 1.0000, recall 1.0000, F1 1.0000. Baseline equals after with frozen rules.
+- Free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 5 TP, 2 FP, 23 FN, recall 0.1786, precision 0.7143. SENTINEL multiple 5.5991x (target 3x or better).
+- Gate on blind apps: 0.306 s, exit 1 BLOCK expected.
+- Unit tests 227 pass, validation tests 18 pass. `scripts/finish_check.py` exit 0. `scripts/finish_check_v11.py` exit 0.
+- Security: gitleaks S5 paths 0, semgrep product paths 3 warnings and 0 Critical/High, osv-scanner S5 0 results, sentinel gate changed-only BLOCK has 28 findings all in labeled fixture apps and 0 product findings.
+- Frozen rules: 0 detection files changed after `v11-rules-frozen`. Tag object SHA is `b8bca8fe5fb64da819d494a7351418c33306fba1`.
+- Draft release 490813257 for `v11.0.0` stays draft, target main, body updated from `docs/RELEASE-v11.md`. No tag `v11.0.0` exists. No release was published.
 
-Do not weaken a check or test to raise a score. Never move or delete tag v11-rules-frozen.
+Next steps:
+1. Run hosted CI on the new head. CI must be 3/3 green.
+2. Run one fresh hostile judge with the S5 milestone rubric. Rubric item 1 is: the blind holdout has at least 2 apps per stack across at least 5 stacks, labels were hashed after the blind scan, and the PR states the counts.
+3. Merge PR #12 (squash) only when every rubric check is YES and the MERGE RULE holds.
+4. If any round still fails, keep PR #12 open and write the open item in FOOTGUNS.md and HANDOVER.md.
+5. Never publish release 490813257 from this run. Never create or move tag `v11.0.0`. Never move or delete tag `v11-rules-frozen`.
 
 ## Next milestone
 

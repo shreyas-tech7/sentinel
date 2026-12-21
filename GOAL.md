@@ -2,17 +2,18 @@
 
 Read AGENTS.md before you do anything.
 
-GOAL: A new 8-app blind holdout across at least 5 stacks, with at least 2 stacks not in the current bench, labels written only after the baseline blind scan finishes, SENTINEL recall >= 0.90 and precision >= 0.95, SENTINEL recall >= 3x combined free tools on the same holdout, label SHA256 recorded in `results/s5_blind.json`, gate under 10.0 seconds, and frozen rules unchanged. Release notes are a draft only.
+GOAL: A new 10-app blind holdout across 5 stacks with 2 apps per stack, at least 2 stacks not in the current bench, labels written only after the baseline blind scan finishes, SENTINEL recall >= 0.90 and precision >= 0.95, SENTINEL recall >= 3x combined free tools on the same holdout, label SHA256 recorded in `results/s5_blind.json`, gate under 10.0 seconds, and frozen rules unchanged. Release notes are a draft only.
 FINISH WHEN: `python scripts/run_s5_checks.py` exits 0, `python scripts/finish_check.py` exits 0, `python scripts/finish_check_v11.py` exits 0 for the S2 + S3 + S4 + S5 scope, and all tests pass; PR merged under the MERGE RULE.
 ROLE: execution assistant for Track S (SENTINEL), milestone S5 only. Judge: fresh sub-chat, same model family when no provider key is available.
 CHECKS:
-- blind holdout size 8 new apps, >= 5 stacks, >= 2 new stacks (`node-express`, `python-django`), 8 clean look-alike files with 0 findings
-- labels live in `bench/s5_blind/labels/labels.json`; label SHA256 recorded in `results/s5_blind.json`; labels absent when the baseline blind scan ran
-- baseline and after JSON with commands in `results/`; 26 TP / 0 FP / 0 FN, precision 1.0000, recall 1.0000, F1 1.0000
-- free-tool comparison on the same holdout: semgrep, gitleaks, osv-scanner, trufflehog; combined recall 0.1154 and SENTINEL multiple 8.6655x (target >= 3x)
-- `scripts/finish_check_v11.py` S5 scope: size and stacks, scores, 3x comparison, label hash, blind proof, frozen rules, README/BENCHMARKS/RELEASE-v11 values from JSON
+- blind holdout size 10 new apps, 5 stacks, 2 apps per stack, >= 2 new stacks (`node-express`, `python-django`), 10 clean look-alike files with 0 findings
+- labels live in `bench/s5_blind/labels/labels.json`; label SHA256 `151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248` recorded in `results/s5_blind.json`; labels absent when the baseline blind scan ran
+- baseline and after JSON with commands in `results/`; 28 TP / 0 FP / 0 FN, precision 1.0000, recall 1.0000, F1 1.0000
+- free-tool comparison on the same holdout: semgrep, gitleaks, osv-scanner, trufflehog; combined 5 TP / 2 FP / 23 FN, combined recall 0.1786 and SENTINEL multiple 5.5991x (target >= 3x)
+- `scripts/finish_check_v11.py` S5 scope: 10 apps, 5 stacks, 2 apps per stack, scores, 3x comparison, label hash, blind proof, frozen rules, README/BENCHMARKS/RELEASE-v11 values from JSON
 - frozen rules unchanged against tag `v11-rules-frozen`; no detection file edit
-- draft `docs/RELEASE-v11.md` and unpublished GitHub draft release for `v11.0.0` only if a tag can be made without publishing
+- gate on the blind holdout apps: 0.306 s
+- draft `docs/RELEASE-v11.md` and unpublished GitHub draft release 490813257 for `v11.0.0` only if a tag can be made without publishing
 STOP RULES:
 - One change per loop. Verify. Keep or revert. One row in DECISIONS.md under Build log.
 - Same error 3 times: write FOOTGUNS.md and HANDOVER.md, stop that item and report.

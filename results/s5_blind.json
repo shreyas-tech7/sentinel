@@ -4,7 +4,7 @@
   "raw_scan": "results/s5_after_raw.json",
   "score": {
    "false_positives": [],
-   "labels": 26,
+   "labels": 28,
    "misses": [],
    "overall": {
     "f1": 1.0,
@@ -12,7 +12,7 @@
     "fp": 0,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 26
+    "tp": 28
    },
    "per_app": {
     "s5-dj-01": {
@@ -32,6 +32,14 @@
      "tp": 1
     },
     "s5-go-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-go-02": {
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
@@ -72,6 +80,14 @@
      "tp": 10
     },
     "s5-php-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-php-02": {
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
@@ -211,10 +227,10 @@
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
-     "n": 1,
+     "n": 2,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "hardcoded_secrets": {
      "f1": 0.0,
@@ -247,10 +263,10 @@
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
-     "n": 4,
+     "n": 5,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 4
+     "tp": 5
     },
     "ssrf": {
      "f1": 0.0,
@@ -278,7 +294,7 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "nextjs-supabase": {
      "f1": 1.0,
@@ -302,7 +318,7 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "python-django": {
      "f1": 1.0,
@@ -313,7 +329,7 @@
      "tp": 2
     }
    },
-   "predictions": 26
+   "predictions": 28
   }
  },
  "baseline": {
@@ -321,7 +337,7 @@
   "raw_scan": "results/s5_baseline_raw.json",
   "score": {
    "false_positives": [],
-   "labels": 26,
+   "labels": 28,
    "misses": [],
    "overall": {
     "f1": 1.0,
@@ -329,7 +345,7 @@
     "fp": 0,
     "precision": 1.0,
     "recall": 1.0,
-    "tp": 26
+    "tp": 28
    },
    "per_app": {
     "s5-dj-01": {
@@ -349,6 +365,14 @@
      "tp": 1
     },
     "s5-go-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-go-02": {
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
@@ -389,6 +413,14 @@
      "tp": 10
     },
     "s5-php-01": {
+     "f1": 1.0,
+     "fn": 0,
+     "fp": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 1
+    },
+    "s5-php-02": {
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
@@ -528,10 +560,10 @@
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
-     "n": 1,
+     "n": 2,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "hardcoded_secrets": {
      "f1": 0.0,
@@ -564,10 +596,10 @@
      "f1": 1.0,
      "fn": 0,
      "fp": 0,
-     "n": 4,
+     "n": 5,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 4
+     "tp": 5
     },
     "ssrf": {
      "f1": 0.0,
@@ -595,7 +627,7 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "nextjs-supabase": {
      "f1": 1.0,
@@ -619,7 +651,7 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 1
+     "tp": 2
     },
     "python-django": {
      "f1": 1.0,
@@ -630,35 +662,35 @@
      "tp": 2
     }
    },
-   "predictions": 26
+   "predictions": 28
   }
  },
- "benchmarks_block": "<!-- S5-BLIND-START -->\n**After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**\n\n- Blind holdout: 8 new apps, 5 stacks (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp), 26 labels. New stacks: node-express, python-django.\n- Labels SHA256: `de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.\n- SENTINEL after: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).\n- SENTINEL baseline: 26 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.\n- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 3 TP, 1 FP, 23 FN; precision 0.7500, recall 0.1154. SENTINEL recall is 1.0000 vs combined 0.1154, a 8.6655x multiple (target >= 3x).\n- Per tool recall: semgrep 0.1154, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.\n- Gate on the blind holdout apps: 0.270 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).\n- Clean look-alike files: 8 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.\n\n| App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |\n|---|---|---|---|---|---|---|---|---|\n| s5-ne-01 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-ne-02 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-01 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-02 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-01 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-02 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-php-01 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-go-01 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n<!-- S5-BLIND-END -->",
+ "benchmarks_block": "<!-- S5-BLIND-START -->\n**After S5 (new blind holdout; `results/s5_blind.json`, `results/s5_baseline.json`, `results/s5_after.json` from `python scripts/run_s5_checks.py`)**\n\n- Blind holdout: 10 new apps, 5 stacks (go-nethttp, nextjs-supabase, node-express, php-laravel, python-django), 2 apps per stack minimum (go-nethttp 2, nextjs-supabase 2, node-express 2, php-laravel 2, python-django 2), 28 labels. New stacks: node-express, python-django (command: python scripts/run_s5_checks.py).\n- Labels SHA256: `151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248`. Labels were written after the baseline blind scan finished. Baseline raw scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json`. After scan command: `python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json`.\n- SENTINEL after: 28 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000, F1 1.0000 (command `python scripts/run_s5_checks.py`).\n- SENTINEL baseline: 28 TP, 0 FP, 0 FN; precision 1.0000, recall 1.0000.\n- Combined free tools (semgrep + gitleaks + osv-scanner + trufflehog, union): 5 TP, 2 FP, 23 FN; precision 0.7143, recall 0.1786. SENTINEL recall is 1.0000 vs combined 0.1786, a 5.5991x multiple (target >= 3x).\n- Per tool recall: semgrep 0.1786, gitleaks 0.0000, osv 0.0000, trufflehog 0.0000.\n- Gate on the blind holdout apps: 0.306 s (under 10.0 s; command `python -m sentinel gate bench/s5_blind/apps`).\n- Clean look-alike files: 10 files, 0 findings. Frozen rules: 0 detection files changed after `v11-rules-frozen`.\n\n| App | Stack | Labels | TP | FP | FN | Precision | Recall | F1 |\n|---|---|---|---|---|---|---|---|---|\n| s5-ne-01 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-ne-02 | node-express | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-01 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-dj-02 | python-django | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-01 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-nx-02 | nextjs-supabase | 10 | 10 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-php-01 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-go-01 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-php-02 | php-laravel | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n| s5-go-02 | go-nethttp | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 |\n<!-- S5-BLIND-END -->",
  "blind": {
   "baseline_raw_stats": {
-   "duration_seconds": 0.027,
-   "files_scanned": 32,
-   "findings": 26,
-   "lines_scanned": 394,
+   "duration_seconds": 0.036,
+   "files_scanned": 38,
+   "findings": 28,
+   "lines_scanned": 479,
    "scanner_version": "4.1.0",
    "skipped": []
   },
   "baseline_scan_command": "python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json",
-  "baseline_scan_finished_utc": "2026-12-21T06:31:22Z",
-  "baseline_scan_started_utc": "2026-12-21T06:31:21Z",
+  "baseline_scan_finished_utc": "2026-12-21T07:08:54Z",
+  "baseline_scan_started_utc": "2026-12-21T07:08:53Z",
   "labels_created_after_baseline_scan": true,
   "labels_opened_before_scan": false,
   "labels_path": "bench/s5_blind/labels/labels.json",
   "labels_present_before_scan": false,
-  "labels_sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117",
+  "labels_sha256": "151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248",
   "statement": "Labels file did not exist when the baseline blind scan ran. I did not open labels before the scan finished."
  },
  "clean_lookalike_hits": [],
  "comparison": {
-  "recall_ratio": 8.6655,
+  "recall_ratio": 5.5991,
   "sentinel_at_least_3x_tools": true,
   "sentinel_recall": 1.0,
-  "tools_combined_recall": 0.1154
+  "tools_combined_recall": 0.1786
  },
  "frozen_rules": {
   "changed_after_tag": [],
@@ -672,11 +704,11 @@
  "gate": {
   "command": "python -m sentinel gate bench/s5_blind/apps",
   "exit": 1,
-  "seconds": 0.27,
+  "seconds": 0.306,
   "under_10_seconds": true,
   "verdict": "block"
  },
- "generated": "2026-12-21T06:53:07Z",
+ "generated": "2026-12-21T07:13:57Z",
  "meta": {
   "app_ids": [
    "s5-ne-01",
@@ -686,47 +718,59 @@
    "s5-nx-01",
    "s5-nx-02",
    "s5-php-01",
-   "s5-go-01"
+   "s5-go-01",
+   "s5-php-02",
+   "s5-go-02"
   ],
   "app_stacks": {
    "s5-dj-01": "python-django",
    "s5-dj-02": "python-django",
    "s5-go-01": "go-nethttp",
+   "s5-go-02": "go-nethttp",
    "s5-ne-01": "node-express",
    "s5-ne-02": "node-express",
    "s5-nx-01": "nextjs-supabase",
    "s5-nx-02": "nextjs-supabase",
-   "s5-php-01": "php-laravel"
+   "s5-php-01": "php-laravel",
+   "s5-php-02": "php-laravel"
   },
-  "apps": 8,
-  "clean_lookalikes": 8,
-  "labels": 26,
+  "apps": 10,
+  "clean_lookalikes": 10,
+  "labels": 28,
   "new_stacks": [
    "node-express",
    "python-django"
   ],
+  "stack_counts": {
+   "go-nethttp": 2,
+   "nextjs-supabase": 2,
+   "node-express": 2,
+   "php-laravel": 2,
+   "python-django": 2
+  },
   "stack_ids": [
-   "node-express",
-   "python-django",
+   "go-nethttp",
    "nextjs-supabase",
+   "node-express",
    "php-laravel",
-   "go-nethttp"
+   "python-django"
   ],
   "stacks": 5
  },
  "milestone": "S5",
  "readme_values": {
-  "S5 SENTINEL recall / combined tools recall": "1.0000 / 0.1154 (8.67x) (command: python scripts/run_s5_checks.py)",
-  "S5 blind holdout TP/FP/FN": "26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json)",
-  "S5 blind holdout apps": "8 (command: python scripts/run_s5_checks.py)",
-  "S5 blind holdout baseline TP/FP/FN": "26 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json)",
-  "S5 blind holdout gate seconds": "0.270 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)",
-  "S5 blind holdout label sha256": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117 (command: sha256sum bench/s5_blind/labels/labels.json)",
-  "S5 blind holdout labels": "26 (command: python scripts/run_s5_checks.py)",
+  "S5 SENTINEL recall / combined tools recall": "1.0000 / 0.1786 (5.60x) (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout TP/FP/FN": "28 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_after_raw.json)",
+  "S5 blind holdout apps": "10 (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout apps per stack": "2 apps per stack minimum (go-nethttp 2, nextjs-supabase 2, node-express 2, php-laravel 2, python-django 2) (command: python scripts/run_s5_checks.py)",
+  "S5 blind holdout baseline TP/FP/FN": "28 / 0 / 0 (command: python -m sentinel scan bench/s5_blind/apps --json results/s5_baseline_raw.json)",
+  "S5 blind holdout gate seconds": "0.306 s (under 10.0 s) (command: python -m sentinel gate bench/s5_blind/apps)",
+  "S5 blind holdout label sha256": "151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248 (command: sha256sum bench/s5_blind/labels/labels.json)",
+  "S5 blind holdout labels": "28 (command: python scripts/run_s5_checks.py)",
   "S5 blind holdout new stacks": "node-express, python-django (command: python scripts/run_s5_checks.py)",
   "S5 blind holdout precision / recall / F1": "1.00 / 1.00 / 1.00 (command: python scripts/run_s5_checks.py)",
-  "S5 blind holdout stacks": "5 (node-express, python-django, nextjs-supabase, php-laravel, go-nethttp) (command: python scripts/run_s5_checks.py)",
-  "S5 combined free tools recall": "0.1154 (command: python scripts/run_s5_checks.py)"
+  "S5 blind holdout stacks": "5 (go-nethttp, nextjs-supabase, node-express, php-laravel, python-django) (command: python scripts/run_s5_checks.py)",
+  "S5 combined free tools recall": "0.1786 (command: python scripts/run_s5_checks.py)"
  },
  "s2": {
   "comparison": {
@@ -772,7 +816,7 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 26
+     "tp": 28
     },
     {
      "f1": 1.0,
@@ -780,21 +824,31 @@
      "fp": 0,
      "precision": 1.0,
      "recall": 1.0,
-     "tp": 26
+     "tp": 28
     }
    ]
   },
-  "blind_holdout_8_apps": {
+  "blind_holdout_10_apps": {
    "passed": true,
-   "value": 8
+   "value": 10
+  },
+  "blind_holdout_at_least_2_apps_per_stack": {
+   "passed": true,
+   "value": {
+    "go-nethttp": 2,
+    "nextjs-supabase": 2,
+    "node-express": 2,
+    "php-laravel": 2,
+    "python-django": 2
+   }
   },
   "blind_holdout_gate_under_10_seconds": {
    "passed": true,
-   "value": 0.27
+   "value": 0.306
   },
   "blind_holdout_label_sha256_recorded": {
    "passed": true,
-   "value": "de11626bf32898617be976919cc182ec9c750c90cc2ad7a045def1f7dd8e7117"
+   "value": "151c0db5e43271e813e1f9fb2a464643c7079b87ae02ca04a64ccb23135e7248"
   },
   "blind_holdout_new_stacks_min_2": {
    "passed": true,
@@ -813,7 +867,7 @@
   },
   "blind_holdout_sentinel_3x_combined_tools": {
    "passed": true,
-   "value": 8.6655
+   "value": 5.5991
   },
   "blind_holdout_stacks_min_5": {
    "passed": true,
@@ -831,29 +885,29 @@
  "tools": {
   "combined": {
    "overall": {
-    "f1": 0.2,
+    "f1": 0.2857,
     "fn": 23,
-    "fp": 1,
-    "precision": 0.75,
-    "recall": 0.1154,
-    "tp": 3
+    "fp": 2,
+    "precision": 0.7143,
+    "recall": 0.1786,
+    "tp": 5
    },
-   "predictions": 4
+   "predictions": 7
   },
   "command": "python scripts/run_s5_checks.py",
   "comparison": {
-   "recall_ratio": 8.6655,
+   "recall_ratio": 5.5991,
    "sentinel_at_least_3x_tools": true,
    "sentinel_recall": 1.0,
-   "tools_combined_recall": 0.1154
+   "tools_combined_recall": 0.1786
   },
-  "generated": "2026-12-21T06:52:25Z",
+  "generated": "2026-12-21T07:13:19Z",
   "milestone": "S5",
   "tools": {
    "gitleaks": {
     "overall": {
      "f1": 0.0,
-     "fn": 26,
+     "fn": 28,
      "fp": 0,
      "precision": 0.0,
      "recall": 0.0,
@@ -864,7 +918,7 @@
    "osv": {
     "overall": {
      "f1": 0.0,
-     "fn": 26,
+     "fn": 28,
      "fp": 0,
      "precision": 0.0,
      "recall": 0.0,
@@ -874,19 +928,19 @@
    },
    "semgrep": {
     "overall": {
-     "f1": 0.2,
+     "f1": 0.2857,
      "fn": 23,
-     "fp": 1,
-     "precision": 0.75,
-     "recall": 0.1154,
-     "tp": 3
+     "fp": 2,
+     "precision": 0.7143,
+     "recall": 0.1786,
+     "tp": 5
     },
-    "predictions": 8
+    "predictions": 12
    },
    "trufflehog": {
     "overall": {
      "f1": 0.0,
-     "fn": 26,
+     "fn": 28,
      "fp": 0,
      "precision": 0.0,
      "recall": 0.0,
