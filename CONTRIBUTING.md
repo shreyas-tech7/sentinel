@@ -9,6 +9,111 @@ addition be **defensible** (a technically literate reader should agree with it) 
 Please read the [Code of Conduct](CODE_OF_CONDUCT.md) and the defensive-use terms in
 [SECURITY.md](SECURITY.md) first.
 
+## Setup (five commands)
+
+Python 3.10 or newer, standard library only. No install step is needed to run from
+the source tree.
+
+```bash
+git clone https://github.com/shreyas-tech7/sentinel.git
+cd sentinel
+pip install -e .                                  # optional: adds the `sentinel` command
+python -m sentinel scan bench/corpus/sql_injection/sqli_php_mysqli_01.php --table
+python -m unittest discover -s tests              # full unit suite
+```
+
+If only `python3` exists on your system, use `python3` in place of `python`.
+
+## How to add one scanner rule (with fixtures)
+
+One rule per pull request. Open a request issue first with the
+[feature or rule request template](.github/ISSUE_TEMPLATE/feature-or-rule-request.md).
+Do not tune a rule to a benchmark target. Write the fixture first, then make the
+smallest rule change that catches the general shape and stays quiet on the safe
+counterpart.
+
+1. **Find the shape.** Read [`sentinel/rules/base.py`](sentinel/rules/base.py),
+   [`sentinel/rules/__init__.py`](sentinel/rules/__init__.py),
+   [`sentinel/taint.py`](sentinel/taint.py) and the closest existing rule file.
+2. **Add the vulnerable fixture and its safe twin.** A rule needs two inputs:
+   - a fixture under `bench/corpus/<class>/` that is vulnerable, plus a clean
+     look-alike;
+   - a label for the fixture in `bench/groundtruth/corpus.json` with the class
+     in `classes` (and `[]` for the clean file);
+   - unit tests in [`tests/test_rules.py`](tests/test_rules.py) that use the
+     existing `check(rule, code, lang)` helper: one test that the vulnerable
+     shape fires, one that the safe counterpart does not.
+
+   The unit tests are the primary fixtures. The corpus file is the benchmark
+   fixture and must stay consistent with its label. Adding a file under
+   `bench/corpus/` also changes `bench/stacks/BENCH_CORPUS.sha256`; update that
+   manifest only with the owner's agreement.
+3. **Implement the rule.** Put it in `sentinel/rules/<class>.py` with the
+   existing `Rule` shape: `rule_id`, `vuln_class`, `cwe`, `severity`,
+   `confidence`, `message`, `languages`, `check`. Register a new core rule in
+   `ALL_RULES` in `sentinel/rules/__init__.py`. Note that
+   `tests/test_rules.py::TestRegistry` pins the core rule count at 7 and checks
+   rule IDs against the catalog; update it only when the change is agreed.
+   If the rule adds a new vulnerability class, add the catalog entry and its
+   remediation together (see below).
+4. **Check the evals.** `evals/cases.jsonl` is capped at 10 cases by
+   `tests/test_evals.py`. If you add or replace a case, keep its expected
+   classes exact.
+5. **Run the checks.** Do not weaken any check to make a change pass:
+   ```bash
+   python -m unittest discover -s tests
+   python scripts/check_repo.py
+   python bench/run_benchmark.py --only corpus
+   sentinel gate . --changed-only origin/main
+   ```
+   The corpus benchmark must stay at 39 TP / 0 FP / 0 FN. A detection change
+   must not add false positives on the clean corpus files.
+6. **Respect the rule freeze.** Detection files are frozen at tag
+   `v11-rules-frozen`. A change to them needs an owner decision in
+   `DECISIONS.md`, a full benchmark rerun, and the build manifests refreshed.
+   Never edit `bench/vibe`, `bench/stacks/apps` or `bench/s5_blind` to make a
+   result pass.
+
+For real gaps to start from, see [docs/starter-issues.md](docs/starter-issues.md).
+
+## How review works
+
+1. Open one focused PR from a branch off `main`, fill
+   [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md), and
+   link the issue it closes.
+2. CI runs on every PR ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):
+   - **structure**: `check_repo.py` (links, anchors, catalog/remediation parity,
+     secret shapes), `check_schema.py`, `check_skill_package.py`,
+     `check_encoding.py`, `check_standards_currency.py`;
+   - **tests**: validation tests, unit tests, `finish_check.py`,
+     `finish_check_v11.py`, and `ruff check --isolated --select F sentinel
+     scripts tests validation`;
+   - **secret-scan**: gitleaks over the full history.
+3. The owner reviews every line. Expect questions on the detection claim, the
+   safe counterpart, false-positive risk, and the benchmark effect. A change
+   that makes a number look better by removing a miss from the labels, skipping
+   a test, or editing a manifest is rejected.
+4. The owner may ask for a smaller PR, a failing-before/passing-after proof, or
+   a rerun of the corpus benchmark.
+5. **Merge rule:** squash merge by the owner only, after every check passes and
+   the owner's judge review passes. Do not merge your own PR.
+
+## AI help policy
+
+AI help is allowed, but it is never invisible.
+
+- **State it in the PR.** Every PR, including the owner's, must say whether AI
+  help was used, which tool, and what part it helped with. Use the AI help
+  section in the PR template. "No AI help" is a valid statement.
+- **Review every line yourself.** The contributor who opens the PR must read
+  and understand every line, including AI-written lines, and must be able to
+  explain every line in review. If you cannot explain a line, remove it or ask
+  for help before you open the PR.
+- **Do not paste sensitive material.** Never send secrets, private code, or
+  third-party data to an AI tool.
+- **A false AI help statement blocks review.** If AI help is found later and
+  was not stated, the owner closes the PR until it is corrected.
+
 ## Ground rules
 
 - **The six-phase workflow in [`skill/SKILL.md`](skill/SKILL.md) is fixed.** Improve wording and
@@ -108,12 +213,16 @@ Every version bump gets a [CHANGELOG.md](CHANGELOG.md) entry under a new heading
 2. Keep the change focused — one class, one playbook, or one doc per pull request.
 3. Run the repo's own checks before pushing:
    ```bash
+   python -m unittest discover -s tests
+   python -m unittest discover -s validation
    python scripts/check_repo.py   # links, anchors, class parity, secret shapes
+   ruff check --isolated --select F sentinel scripts tests validation
+   sentinel gate . --changed-only origin/main
    ```
-   This is the same script CI runs ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). It will
+   These are the same checks CI runs ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)). It will
    fail if you add a catalog class without a remediation, or vice versa — that invariant is enforced,
    not merely requested. Also confirm no `.env*` is staged.
-4. Reference the issue you opened, and describe how you verified any code you added actually blocks
-   the attack it claims to.
+4. Reference the issue you opened, fill in the tests you ran, state any AI help, and describe how
+   you verified any code you added actually blocks the attack it claims to.
 
 Thank you — careful, defensible contributions are what keep this credible.
